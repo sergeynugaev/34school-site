@@ -158,7 +158,11 @@
   });
 
   var wrap = document.querySelector('.nav-wrap');
-  function onScroll() { wrap.classList.toggle('scrolled', window.scrollY > 24); }
+  function onScroll() {
+    var on = window.scrollY > 24;
+    wrap.classList.toggle('scrolled', on);
+    document.documentElement.classList.toggle('is-scrolled', on);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
