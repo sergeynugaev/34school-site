@@ -18,9 +18,13 @@
   ok('второй абзац: делимся экспертизой', /^Мы втроём.*ведём каждую встречу, делимся экспертизой/.test(lead[1] || ''));
   ok('антиква — Source Serif', /^"?Source Serif 4/.test(getComputedStyle(h1).fontFamily));
   const btn = document.querySelector('.hero .btn:not(.btn--ghost)'), s = getComputedStyle(btn);
-  ok('кнопка плоская: без теней и бликов', s.boxShadow === 'none' && s.textShadow === 'none');
-  ok('перелив медь–титан анимирован', /gradient/.test(s.backgroundImage) && s.animationName !== 'none');
-  const g = getComputedStyle(document.querySelector('.hero .btn--ghost'));
-  ok('вторая кнопка плоская', g.boxShadow === 'none' && !/gradient/.test(g.backgroundImage));
+  const glass = x => /blur/.test(x.backdropFilter || x.webkitBackdropFilter || '');
+  const rgba = x => (x.backgroundColor.match(/[\d.]+/g) || []).map(Number);
+  const [R, G, B, A] = rgba(s);
+  ok('основная кнопка — стекло', glass(s) && A < 1);
+  ok('основная кнопка синеватая', B > R + 60 && B > G + 40);
+  ok('без перелива и градиента', s.animationName === 'none' && !/gradient/.test(s.backgroundImage));
+  const g = getComputedStyle(document.querySelector('.hero .btn--ghost')), [r2, g2, b2, a2] = rgba(g);
+  ok('вторая кнопка — прозрачное стекло', glass(g) && a2 < 1 && Math.abs(r2 - b2) < 20);
   return r;
 })()

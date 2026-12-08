@@ -316,16 +316,17 @@ p{margin:0}
   -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .person .person-info{position:relative;left:auto;right:auto;bottom:auto;flex:1;margin:-96px 12px 12px}
 
-/* Кнопки: плоские. Основная — бензиновый перелив между медью и титаном */
-.btn{box-shadow:none;text-shadow:none}
-.btn:not(.btn--ghost){background-color:#6A5A5E;
-  background-image:linear-gradient(115deg,#8F4F2B 0%,#A35F36 16%,#8A5560 34%,#5F5A78 50%,#3F6672 66%,#5A6169 82%,#8F4F2B 100%);
-  background-size:400% 100%;animation:petrol 14s linear infinite}
-.btn:not(.btn--ghost):hover{filter:brightness(1.08) saturate(1.1)}
-@keyframes petrol{from{background-position:0% 50%}to{background-position:100% 50%}}
-.btn--ghost,.btn--ghost:hover{background:transparent;box-shadow:none;border:1px solid rgba(22,22,26,.2);color:var(--ink)}
-.btn--ghost:hover{background:rgba(22,22,26,.04)}
-@media (prefers-reduced-motion:reduce){.btn:not(.btn--ghost){animation:none;background-position:30% 50%}}
+/* Кнопки: liquid glass. Основная — синеватое стекло, вторая — прозрачное */
+.btn{-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);text-shadow:none;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .25s}
+.btn:not(.btn--ghost){color:#fff;background:rgba(52,84,240,.82);border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 28px -14px rgba(52,84,240,.7)}
+.btn:not(.btn--ghost):hover{color:#fff;background:rgba(52,84,240,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.1),0 14px 32px -14px rgba(52,84,240,.8)}
+.btn--ghost{color:var(--ink);background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(22,22,26,.1),0 10px 26px -16px rgba(22,22,40,.35)}
+.btn--ghost:hover{color:var(--ink);background:rgba(255,255,255,.72)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .btn:not(.btn--ghost){background:rgb(52,84,240)}.btn--ghost{background:rgba(255,255,255,.92)}}
 
 /* Заголовок: третья строка меняется раз в 5 секунд */
 .rot{display:grid;justify-items:center}
