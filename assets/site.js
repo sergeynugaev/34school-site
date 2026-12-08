@@ -166,3 +166,31 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
+
+// Бургер-меню: открыть, закрыть по Esc, клику мимо и клику по пункту.
+(function () {
+  'use strict';
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('site-menu');
+  if (!burger || !menu) return;
+
+  function setOpen(open, returnFocus) {
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню сайта');
+    menu.classList.toggle('open', open);
+    if (open) {
+      var first = menu.querySelector('a');
+      setTimeout(function () { first.focus({ preventScroll: true }); }, 30);
+    } else if (returnFocus) {
+      burger.focus();
+    }
+  }
+  function isOpen() { return burger.getAttribute('aria-expanded') === 'true'; }
+
+  burger.addEventListener('click', function () { setOpen(!isOpen(), false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false, false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !menu.contains(e.target) && !burger.contains(e.target)) setOpen(false, false);
+  });
+})();
