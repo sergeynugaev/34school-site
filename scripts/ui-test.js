@@ -3,7 +3,7 @@
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const wait = ms => new Promise(x => setTimeout(x, ms));
   const h1 = document.querySelector('h1');
-  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Месяц, чтобы лучше понять, куда двигаться');
+  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Месяц, чтобы понять, куда двигаться');
   const w = document.querySelector('.nav .brand');
   ok('Welcome to the 3/4 school в шапке', w && /Welcome to the\s*3\/4 school/.test(w.textContent.replace(/\s+/g, ' ')));
   ok('3/4 School шрифтом Journey Now', w && /Journey Now/.test(getComputedStyle(w.querySelector('.brand-name')).fontFamily));
