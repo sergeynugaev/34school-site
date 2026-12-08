@@ -352,5 +352,9 @@ i,em,cite,address{font-style:normal}
   .lg{background-color:rgba(255,255,255,.95)}.lg--dark{background-color:rgba(22,22,28,.88)}}
 
 /* Подзаголовки («12 мест», цифры, заголовки карточек, цена) — Lack Line */
-.stat b,.big,.price-value,.h3,.person h3{font-family:var(--sub);font-weight:400;font-synthesis:none;letter-spacing:-.01em}
-.h3{font-size:30px}
+.stat b,#team .big,.price-value{font-family:var(--sub);font-weight:400;font-synthesis:none;letter-spacing:-.01em}
+/* Остальные подзаголовки — Helvetica, крупнее и плотнее */
+.big{font-family:var(--ui);font-weight:500;font-size:48px;line-height:1;letter-spacing:-.04em}
+.h3{font-family:var(--ui);font-weight:500;font-size:32px;line-height:1.08;letter-spacing:-.035em}
+.person h3{font-family:var(--ui);font-weight:500;font-size:31px;letter-spacing:-.035em}
+#team .big{font-size:44px;line-height:1.05}
