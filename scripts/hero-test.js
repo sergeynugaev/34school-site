@@ -19,12 +19,22 @@
   ok('антиква — Source Serif', /^"?Source Serif 4/.test(getComputedStyle(h1).fontFamily));
   const btn = document.querySelector('.hero .btn:not(.btn--ghost)'), s = getComputedStyle(btn);
   const glass = x => /blur/.test(x.backdropFilter || x.webkitBackdropFilter || '');
-  const rgba = x => (x.backgroundColor.match(/[\d.]+/g) || []).map(Number);
-  const [R, G, B, A] = rgba(s);
-  ok('основная кнопка — стекло', glass(s) && A < 1);
-  ok('основная кнопка синеватая', B > R + 60 && B > G + 40);
-  ok('без перелива и градиента', s.animationName === 'none' && !/gradient/.test(s.backgroundImage));
-  const g = getComputedStyle(document.querySelector('.hero .btn--ghost')), [r2, g2, b2, a2] = rgba(g);
-  ok('вторая кнопка — прозрачное стекло', glass(g) && a2 < 1 && Math.abs(r2 - b2) < 20);
+  const rgba = x => (x.match(/[\d.]+/g) || []).map(Number);
+  const hue = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
+    if (!d) return 0; let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return Math.round(h * 60 + 360) % 360; };
+  const bg = rgba(s.backgroundColor);
+  ok('синий, а не фиолетовый: оттенок ' + hue(bg) + '°', hue(bg) >= 205 && hue(bg) <= 220);
+  ok('акцент тоже синий: ' + hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color)) + '°', (h => h >= 205 && h <= 220)(hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color))));
+  ok('основная — стекло, сквозь неё видно (alpha ' + bg[3] + ')', glass(s) && bg[3] <= 0.88);
+  const rim = getComputedStyle(btn, '::after');
+  ok('световая грань по краю', rim.content !== 'none' && /gradient/.test(rim.backgroundImage));
+  ok('без перелива', s.animationName === 'none');
+  const gEl = document.querySelector('.hero .btn--ghost'), g = getComputedStyle(gEl), gb = rgba(g.backgroundColor);
+  ok('вторая — прозрачное стекло (alpha ' + gb[3] + ')', glass(g) && gb[3] <= 0.4 && getComputedStyle(gEl, '::after').content !== 'none');
+  // контраст белого текста на синем стекле поверх фона страницы
+  const page = [250, 250, 248], al = bg[3], mix = bg.slice(0, 3).map((c, k) => c * al + page[k] * (1 - al));
+  const L = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+  const lum = mix.map(L), Y = .2126 * lum[0] + .7152 * lum[1] + .0722 * lum[2], cr = 1.05 / (Y + .05);
+  ok('белый текст читается: контраст ' + cr.toFixed(2), cr >= 4.5);
   return r;
 })()
