@@ -23,8 +23,8 @@
   const hue = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
     if (!d) return 0; let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return Math.round(h * 60 + 360) % 360; };
   const bg = rgba(s.backgroundColor);
-  ok('основная — прозрачное стекло, не заливка (alpha ' + bg[3] + ')', glass(s) && bg[3] <= 0.6 && (bg[0] + bg[1] + bg[2]) / 3 > 200);
-  ok('синеватый текст: оттенок ' + hue(rgba(s.color)) + '°', (h => h >= 214 && h <= 228)(hue(rgba(s.color))));
+  ok('основная — тёмно-синее стекло (alpha ' + bg[3] + ', ' + hue(bg) + '°)', glass(s) && bg[3] >= 0.8 && bg[3] < 1 && (h => h >= 214 && h <= 228)(hue(bg)) && (bg[0] + bg[1] + bg[2]) / 3 < 110);
+  ok('белый текст', s.color === 'rgb(255, 255, 255)');
   ok('акцент синий: ' + hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color)) + '°', (h => h >= 214 && h <= 228)(hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color))));
   const ring = getComputedStyle(btn, '::after'), shine = getComputedStyle(btn, '::before');
   ok('стеклянный контур с бликами (conic)', ring.content !== 'none' && /conic-gradient/.test(ring.backgroundImage));
@@ -34,7 +34,10 @@
   ok('вторая — прозрачное стекло', glass(g) && gb[3] <= 0.6 && /conic-gradient/.test(getComputedStyle(gEl, '::after').backgroundImage));
   const L = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
   const Y = c => { const l = c.map(L); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
-  const cr = 1.05 / (Y(rgba(s.color)) + .05);
-  ok('текст читается: контраст ' + cr.toFixed(1), cr >= 4.5);
+  const al = bg[3], mix = bg.slice(0, 3).map((c, k) => c * al + [250, 250, 248][k] * (1 - al));
+  const cr = 1.05 / (Y(mix) + .05);
+  ok('белый текст читается: контраст ' + cr.toFixed(1), cr >= 4.5);
+  const hoverRules = [...document.styleSheets[0].cssRules].filter(x => x.selectorText && x.selectorText.split(',').some(sel => /\.btn[^,]*:hover/.test(sel) && !/:not\(\.btn\)/.test(sel)));
+  ok('ховер плоский: без подъёма и перелива', hoverRules.length > 0 && hoverRules.every(x => !x.style.transform && !x.style.backgroundPosition));
   return r;
 })()

@@ -68,9 +68,9 @@ p{margin:0}
 /* Кнопки */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;
   background:var(--ink);color:#fff;font:500 16px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{color:#fff;transform:translateY(-1px)}
+
 .btn--ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px -14px rgba(22,22,40,.3)}
-.btn--ghost:hover{background:#fff;color:var(--ink)}
+
 .btn--sm{min-height:44px;padding:0 20px;font-size:15px}
 .btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.55;cursor:progress;transform:none}
@@ -316,37 +316,37 @@ p{margin:0}
   -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .person .person-info{position:relative;left:auto;right:auto;bottom:auto;flex:1;margin:-96px 12px 12px}
 
-/* Кнопки: liquid glass. Почти прозрачное тело, стеклянный контур с бликами на углах, лёгкий отлив, внутреннее свечение */
+/* Кнопки: liquid glass. Стеклянный контур с отражениями, статичный отлив, внутреннее свечение.
+   Ховер плоский: кнопка просто высвечивается, без подъёма и движения. */
 .btn{position:relative;isolation:isolate;border:0;text-shadow:none;font-weight:500;color:var(--ink);
   background-color:rgba(255,255,255,.5);
   background-image:linear-gradient(-75deg,rgba(255,255,255,.08),rgba(255,255,255,.32),rgba(255,255,255,.08));
   -webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15);
   box-shadow:inset 0 1px 4px rgba(255,255,255,.7),inset 0 -4px 4px rgba(255,255,255,.85),inset 0 0 14px rgba(214,216,224,.6),
     0 12px 24px -12px rgba(22,24,40,.22),0 2px 4px -2px rgba(22,24,40,.1);
-  transition:transform .3s cubic-bezier(.25,1,.5,1),box-shadow .3s,background-color .3s}
-/* контур: тонкое кольцо, на двух углах тёмные отражения, как в кромке стекла */
+  transition:background-color .25s ease,filter .25s ease}
 .btn::after{content:"";position:absolute;inset:-.5px;border-radius:inherit;padding:1px;pointer-events:none;
   background:conic-gradient(from -75deg,rgba(0,0,0,.42),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 94%,rgba(0,0,0,.42)),
     linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55));
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-/* отлив: диагональная полоса света, при наведении смещается */
 .btn::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
-  background:linear-gradient(-45deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.5) 40%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 55%);
-  background-size:220% 220%;background-position:0% 50%;transition:background-position .6s cubic-bezier(.25,1,.5,1)}
-.btn:hover{color:var(--ink);transform:translateY(-1px);
-  box-shadow:inset 0 1px 4px rgba(255,255,255,.8),inset 0 -4px 4px rgba(255,255,255,.9),inset 0 0 14px rgba(214,216,224,.5),
-    0 16px 28px -12px rgba(22,24,40,.26),0 2px 4px -2px rgba(22,24,40,.1)}
-.btn:hover::before{background-position:30% 50%}
-/* основная: то же стекло, чуть синеватое, текст синий */
-.btn:not(.btn--ghost),.btn:not(.btn--ghost):hover{color:var(--accent);background-color:rgba(226,233,248,.55)}
-.btn:not(.btn--ghost){box-shadow:inset 0 1px 4px rgba(255,255,255,.7),inset 0 -4px 4px rgba(255,255,255,.85),inset 0 0 14px rgba(150,170,215,.45),
-    0 12px 24px -12px rgba(30,50,100,.3),0 2px 4px -2px rgba(30,50,100,.12)}
-.btn:not(.btn--ghost)::after{background:conic-gradient(from -75deg,rgba(30,48,95,.5),rgba(30,48,95,0) 6%,rgba(30,48,95,0) 40%,rgba(30,48,95,.5) 50%,rgba(30,48,95,0) 60%,rgba(30,48,95,0) 94%,rgba(30,48,95,.5)),
-    linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55))}
+  background:linear-gradient(-45deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 40%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 55%);
+  background-size:220% 220%;background-position:0% 50%}
+.btn:active{transform:none}
+.btn--ghost:hover{color:var(--ink);background-color:rgba(255,255,255,.85)}
+
+/* Основная: тёмно-синее стекло, белый текст. Контур — светлые блики по краю */
+.btn:not(.btn--ghost){color:#fff;background-color:rgba(40,66,124,.9);
+  background-image:linear-gradient(-75deg,rgba(255,255,255,0),rgba(255,255,255,.08),rgba(255,255,255,0));
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.08),inset 0 0 14px rgba(120,150,220,.25),
+    0 12px 24px -12px rgba(30,50,100,.45),0 2px 4px -2px rgba(30,50,100,.2)}
+.btn:not(.btn--ghost)::after{background:conic-gradient(from -75deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 8%,rgba(255,255,255,.1) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.1) 92%,rgba(255,255,255,.75));box-shadow:none}
+.btn:not(.btn--ghost)::before{background-image:linear-gradient(-45deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 40%,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 55%)}
+.btn:not(.btn--ghost):hover{color:#fff;background-color:rgba(58,90,160,.9)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .btn{background-color:rgba(255,255,255,.92)}.btn:not(.btn--ghost){background-color:#EEF2FA}}
+  .btn{background-color:rgba(255,255,255,.92)}.btn:not(.btn--ghost){background-color:#28427C}}
 
 /* Заголовок: третья строка меняется раз в 5 секунд */
 .rot{display:grid;justify-items:center}
