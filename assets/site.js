@@ -194,3 +194,22 @@
     if (isOpen() && !menu.contains(e.target) && !burger.contains(e.target)) setOpen(false, false);
   });
 })();
+
+// Заголовок: третья строка меняется раз в 5 секунд.
+(function () {
+  'use strict';
+  var items = document.querySelectorAll('.rot-item');
+  if (items.length < 2) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    var prev = items[i];
+    i = (i + 1) % items.length;
+    prev.classList.remove('is-on');
+    prev.classList.add('is-out');
+    items[i].classList.remove('is-out');
+    items[i].classList.add('is-on');
+    setTimeout(function () { prev.classList.remove('is-out'); }, 900);
+  }, 5000);
+})();

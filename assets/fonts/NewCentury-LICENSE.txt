@@ -1,6 +1,0 @@
-New Century Schoolbook (C095)
-Designed by URW
-Licence: AGPL 3.0 (https://github.com/ArtifexSoftware/urw-base35-fonts/blob/master/LICENSE)
-Source: https://github.com/ArtifexSoftware/urw-base35-fonts
-
-Downloaded from typedump.com. The copyright notice of each font is in its own metadata.
