@@ -20,6 +20,8 @@
 
   var MSG = {
     invalid: 'Заполните, пожалуйста, отмеченные поля и поставьте галочку согласия.',
+    ageApply: 'Первый поток для подростков 13–17 лет. Если вам 18–22, оставьте заявку в блоке для студентов ниже.',
+    ageOlder: 'Эта заявка для тех, кому 18–22. Если вам 13–17, заполните заявку на первый поток выше.',
     soon: 'Приём заявок скоро откроется. Спасибо за интерес!',
     fail: 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',
     sending: 'Отправляем…'
@@ -74,10 +76,16 @@
       e.preventDefault();
       if (busy) return;
 
-      if (form.website && form.website.value) { showDone(form); return; } // ловушка для ботов
+      if (form.botcheck && form.botcheck.value) { showDone(form); return; } // ловушка для ботов
 
       var bad = invalidFields(form);
-      if (bad.length) { say(form, MSG.invalid); bad[0].focus(); return; }
+      if (bad.length) {
+        var age = form.age;
+        var ageOut = age && bad.indexOf(age) !== -1 && age.value.trim() && age.validity.rangeOverflow + age.validity.rangeUnderflow;
+        say(form, ageOut && bad.length === 1 ? (form.getAttribute('data-form') === 'older' ? MSG.ageOlder : MSG.ageApply) : MSG.invalid);
+        bad[0].focus();
+        return;
+      }
 
       var url = endpoint();
       if (!url) { say(form, MSG.soon); return; }
@@ -85,7 +93,7 @@
       var data = new URLSearchParams(new FormData(form));
       data.set('form', form.getAttribute('data-form'));
       data.set('page', location.href);
-      data.delete('website');
+      data.delete('botcheck');
 
       var btn = form.querySelector('button[type="submit"]');
       busy = true;

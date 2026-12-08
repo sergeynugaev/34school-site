@@ -31,6 +31,9 @@ for css in re.findall(r'href="([^"]+\.css)"', src):
             ref = ref.strip('\'"')
             if not ref.startswith(('data:', 'http')) and not os.path.exists(os.path.join(os.path.dirname(p), ref)):
                 fails.append(f'нет файла из CSS: {ref}')
+for m in re.finditer(r'<form\b[^>]*>', src):
+    if 'method="post"' not in m.group(0): fails.append('форма без method="post" (без JS данные уйдут в URL)')
+if re.search(r'name="website"', src): fails.append('ловушка для ботов называется website (браузер может её автозаполнить)')
 if fails:
     print('FAIL'); [print(' -', x) for x in fails]; sys.exit(1)
 print('PASS')

@@ -172,13 +172,13 @@
     </div>
     <div class="split mt-l">
       <div><h3 class="h3">Подробная программа по неделям</h3><p class="muted" style="margin-top:8px">Пришлём PDF на почту: что происходит на каждой неделе, какие темы и задания.</p></div>
-      <form class="form glass" data-form="pdf" novalidate>
+      <form class="form glass" method="post" data-form="pdf" novalidate>
         <div class="inline-form">
           <label class="field" style="flex:1 1 240px"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
           <button class="btn" type="submit" style="align-self:end">Получить программу</button>
         </div>
         <label class="consent"><input type="checkbox" name="consent" required><span>Хочу получать письма от 3/4 school. Отписаться можно в любой момент.</span></label>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-note" role="status" hidden></p>
       </form>
     </div>
@@ -312,7 +312,7 @@
         <p class="sub">Старт 1 февраля 2027, на потоке 12 мест. После заявки мы напишем, ответим на вопросы и пришлём ссылку на оплату.</p>
         <p class="sub">Вам 18–22? Для студентов есть <a href="#older">отдельная заявка</a> ниже.</p>
       </div>
-      <form class="form glass" data-form="apply" novalidate>
+      <form class="form glass" method="post" data-form="apply" novalidate>
         <div class="row">
           <label class="field"><span>Имя родителя</span><input type="text" name="parent" autocomplete="name" required></label>
           <label class="field"><span>Имя подростка</span><input type="text" name="teen" required></label>
@@ -324,7 +324,7 @@
         <label class="field"><span>Страна и город</span><input type="text" name="country" autocomplete="country-name" required></label>
         <label class="field"><span>Что хочется сделать (необязательно)</span><textarea name="idea" rows="3"></textarea></label>
         <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Отправить заявку</button>
         <p class="form-note" role="status" hidden></p>
       </form>
@@ -341,7 +341,7 @@
         <h2 class="h2">Вам 18–22? Оставьте заявку на поток для студентов</h2>
         <p class="sub">Первый поток для подростков 13–17 лет. Если вам 18–22 и формат откликается, оставьте контакт: напишем, когда откроем поток для студентов.</p>
       </div>
-      <form class="form glass" data-form="older" novalidate>
+      <form class="form glass" method="post" data-form="older" novalidate>
         <div class="row">
           <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
           <label class="field"><span>Возраст</span><input type="number" name="age" min="18" max="22" inputmode="numeric" required></label>
@@ -349,7 +349,7 @@
         <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
         <label class="field"><span>Что интересно (необязательно)</span><textarea name="interest" rows="3"></textarea></label>
         <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Оставить заявку</button>
         <p class="form-note" role="status" hidden></p>
       </form>
@@ -367,7 +367,7 @@
       <details><summary>Сколько времени это занимает в неделю?</summary><p>Две встречи в неделю и домашка по проекту между ними.</p></details>
       <details><summary>Какие инструменты и подписки нужны?</summary><p>Ноутбук, Zoom, Telegram и одна оплаченная подписка на AI-инструмент, около $20 в месяц. Какой именно, напишем после заявки.</p></details>
       <details><summary>Почему всего 12 человек?</summary><p>Чтобы у каждой группы из четырёх был свой ведущий и чтобы мы успевали разобраться в проекте и интересах каждого участника.</p></details>
-      <details><summary>Подростку меньше 13 или больше 17. Что делать?</summary><p>Если вам 18–22, оставьте заявку в блоке для студентов выше. Если меньше 13, напишите нам через форму заявки, и мы сообщим, когда появится подходящий поток.</p></details>
+      <details><summary>Подростку меньше 13 или больше 17. Что делать?</summary><p>Первый поток только для подростков 13–17 лет. Если вам 18–22, оставьте заявку в блоке для студентов выше. Для тех, кто младше 13, потока пока нет.</p></details>
       <details><summary>Как проходит оплата и можно ли вернуть деньги?</summary><p>Оплата одним платежом до старта занятий, в рублях или в валюте. Если не понравится в течение первых 7 полных дней (это 2 первые встречи), вернём деньги полностью.</p></details>
       <details><summary>Что если пропустить встречу?</summary><p>Все встречи записываем и выкладываем на платформу, записи доступны год, их можно скачать. Вопросы по пропущенной теме можно задать на working hours.</p></details>
     </div>

@@ -14,12 +14,12 @@ var SHEETS = {
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
-  if (p.website) return json({ ok: true });          // ловушка для ботов
+  if (p.botcheck) return json({ ok: true });          // ловушка для ботов
   var cfg = SHEETS[p.form];
   if (!cfg) return json({ ok: false, error: 'unknown form' });
 
   var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  if (!lock.tryLock(20000)) { console.error('lock timeout', JSON.stringify(p)); return json({ ok: false, error: 'busy' }); }
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(cfg.name);

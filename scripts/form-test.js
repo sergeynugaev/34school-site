@@ -29,7 +29,7 @@
   ok('success: thank-you shown', !!done && /спасибо/i.test(done.textContent));
   // 4. Ловушка → без запроса, но «спасибо»
   const g = document.querySelector('form[data-form="older"]');
-  g.name.value='Бот'; g.age.value='19'; g.contact.value='x'; g.consent.checked=true; g.website.value='spam';
+  g.name.value='Бот'; g.age.value='19'; g.contact.value='x'; g.consent.checked=true; g.botcheck.value='spam';
   g.requestSubmit(); await new Promise(r=>setTimeout(r,100));
   ok('honeypot: no request', calls === 1);
   // 5. Сеть упала → ошибка, поля на месте
