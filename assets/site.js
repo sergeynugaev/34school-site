@@ -6,12 +6,32 @@
   var PRICES = { rub: '50 000 ₽', eur: '€550', usd: '$640' };
   var buttons = document.querySelectorAll('.cur');
   var price = document.getElementById('price-value');
+  var thumb = document.querySelector('.cur-thumb');
+
+  function moveThumb(b) {
+    if (!thumb) return;
+    thumb.style.setProperty('--x', b.offsetLeft + 'px');
+    thumb.style.setProperty('--w', b.offsetWidth + 'px');
+  }
+
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      moveThumb(b);
       price.textContent = PRICES[b.getAttribute('data-cur')];
+      price.classList.remove('swap');
+      void price.offsetWidth; // перезапуск анимации
+      price.classList.add('swap');
     });
   });
+
+  function placeThumb() {
+    var on = document.querySelector('.cur[aria-pressed="true"]');
+    if (on) moveThumb(on);
+  }
+  placeThumb();
+  window.addEventListener('resize', placeThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
 })();
 
 // Формы → Google-таблица через Apps Script. Адрес — в <meta name="forms-endpoint">.
@@ -41,6 +61,9 @@
     var n = form.querySelector('.form-note');
     n.textContent = text;
     n.hidden = false;
+    n.classList.remove('show');
+    void n.offsetWidth;
+    n.classList.add('show');
   }
 
   function invalidFields(form) {
@@ -107,4 +130,35 @@
         .then(function () { busy = false; btn.disabled = false; });
     });
   });
+})();
+
+// Плавное раскрытие FAQ и тень у шапки при прокрутке.
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var summary = d.querySelector('summary');
+    var anim = null;
+    summary.addEventListener('click', function (e) {
+      if (calm || !d.animate) return; // браузер откроет сам, без анимации
+      e.preventDefault();
+      var from = d.offsetHeight;
+      if (anim) anim.cancel();
+      var opening = !d.open || d.classList.contains('closing');
+      d.classList.toggle('closing', !opening);
+      if (opening) d.open = true;
+      var to = opening ? d.scrollHeight : summary.offsetHeight;
+      anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      anim.onfinish = function () {
+        anim = null;
+        if (!opening) { d.open = false; d.classList.remove('closing'); }
+      };
+    });
+  });
+
+  var wrap = document.querySelector('.nav-wrap');
+  function onScroll() { wrap.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();

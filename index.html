@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3/4 school — онлайн-буткэмп для подростков 13–17 лет</title>
-<meta name="description" content="Месяц проектной работы с AI, после которого подросток лучше понимает, куда двигаться. 12 мест, группы по 4, старт 1 февраля 2027.">
+<meta name="description" content="Месяц, чтобы лучше понять, куда двигаться: проектная работа с AI для подростков 13–17 лет. 12 мест, группы по 4, старт 1 февраля 2027.">
 <link rel="canonical" href="https://34school.com/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FAFAF8">
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://34school.com/">
 <meta property="og:site_name" content="3/4 school">
 <meta property="og:title" content="3/4 school — онлайн-буткэмп для подростков 13–17 лет">
-<meta property="og:description" content="Месяц проектной работы с AI, после которого подросток лучше понимает, куда двигаться. 12 мест, старт 1 февраля 2027.">
+<meta property="og:description" content="Месяц, чтобы лучше понять, куда двигаться: проектная работа с AI для подростков 13–17 лет. 12 мест, старт 1 февраля 2027.">
 <meta property="og:image" content="https://34school.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,10 +21,12 @@
 <!-- Адрес веб-приложения Google Apps Script для заявок: см. apps-script/README.md -->
 <meta name="forms-endpoint" content="">
 <link rel="preload" href="assets/fonts/SourceSerif4-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/BricolageGrotesque-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div class="scroll-blur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <div class="nav-wrap">
   <nav class="nav glass" aria-label="Основное меню">
@@ -45,10 +47,11 @@
 <section class="hero section">
   <div class="glow glow--blue" style="width:980px;height:620px;left:50%;top:-180px;margin-left:-640px"></div>
   <div class="glow glow--peach" style="width:640px;height:520px;left:50%;top:260px;margin-left:120px"></div>
-  <div class="container">
+  <div class="container hero-inner">
     <p class="eyebrow">Онлайн-буткэмп для подростков 13–17 лет · старт 1 февраля 2027</p>
-    <h1 class="h1">Месяц проектной работы с AI, после которого подросток лучше понимает, <em>куда двигаться</em></h1>
-    <p class="lead">За четыре недели подросток собирает свой сайт, приложение, тулзу или игру и пробует себя в продукте, дизайне и маркетинге. Мы втроём ведём каждую встречу и помогаем увидеть, что ему по-настоящему интересно и в чём он силён.</p>
+    <p class="welcome" lang="en"><span class="welcome-lead">Welcome to the</span> <span class="welcome-brand">3/4 school</span></p>
+    <h1 class="h1">Месяц, чтобы лучше понять, <em>куда двигаться</em></h1>
+    <p class="lead">Месяц проектной работы с AI: участники собирают сайт, приложение, инструмент или игру и пробуют себя в разных ролях. <span class="nowrap">Мы втроём<span class="facepile"><a href="#team" class="face ph--1" aria-label="Серёжа"><span aria-hidden="true">С</span></a><a href="#team" class="face ph--2" aria-label="Юра"><span aria-hidden="true">Ю</span></a><a href="#team" class="face ph--3" aria-label="Янис"><span aria-hidden="true">Я</span></a></span> ведём</span> каждую встречу, делимся перспективой и поддерживаем в том, что по-настоящему интересно.</p>
     <div class="hero-cta">
       <a class="btn" href="#apply">Подать заявку</a>
       <a class="btn btn--ghost" href="#program">Как устроен месяц</a>
@@ -270,6 +273,7 @@
     <div class="split mt-l">
       <div class="price glass">
         <div class="cur-switch" role="group" aria-label="Валюта">
+          <span class="cur-thumb" aria-hidden="true"></span>
           <button class="cur" type="button" data-cur="rub" aria-pressed="true">₽ RUB</button>
           <button class="cur" type="button" data-cur="eur" aria-pressed="false">€ EUR</button>
           <button class="cur" type="button" data-cur="usd" aria-pressed="false">$ USD</button>

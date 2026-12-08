@@ -1,5 +1,15 @@
 /* Шрифты: самохостинг, latin + cyrillic */
 @font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/BricolageGrotesque-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400 600;
@@ -53,6 +63,7 @@
   --bg:#FAFAF8; --paper:#FFFFFF; --ink:#16161A; --ink-2:#45454D; --ink-3:#64646D;
   --line:#E7E7E2; --accent:#3B5BFD; --accent-ink:#2A44D6;
   --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --display:'Bricolage Grotesque', var(--sans);
   --sans:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --r-lg:32px; --r-md:22px; --r-sm:14px;
   --shadow:0 24px 60px -32px rgba(22,22,40,.28);
@@ -103,6 +114,7 @@ p{margin:0}
 .btn--ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px -14px rgba(22,22,40,.3)}
 .btn--ghost:hover{background:#fff;color:var(--ink)}
 .btn--sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.55;cursor:progress;transform:none}
 
 /* Шапка */
@@ -197,7 +209,10 @@ p{margin:0}
 .price{padding:40px;border-radius:var(--r-lg)}
 .cur-switch{display:inline-flex;padding:4px;border-radius:999px;background:rgba(22,22,26,.06);gap:2px}
 .cur{min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px var(--sans);cursor:pointer}
-.cur[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cur{position:relative;z-index:1;transition:color .25s}
+.cur[aria-pressed="true"]{color:var(--ink)}
+.cur-switch{position:relative}
+.cur-thumb{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,4px));border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1)}
 .price-value{font:400 clamp(56px,7vw,88px)/1 var(--serif);letter-spacing:-.03em;margin:28px 0 6px}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
@@ -238,3 +253,60 @@ p{margin:0}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .field [aria-invalid="true"],.consent input[aria-invalid="true"]{border-color:#C4352B;box-shadow:0 0 0 3px rgba(196,53,43,.12)}
+
+/* Welcome to the 3/4 school */
+.hero .h1{font-size:clamp(32px,4.4vw,56px);margin-top:28px}
+.welcome{margin:8px 0 0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.welcome-lead{font:italic 400 clamp(24px,3vw,38px)/1.1 var(--serif);color:var(--ink-2)}
+.welcome-brand{font:800 clamp(56px,10vw,132px)/.95 var(--display);letter-spacing:-.045em;margin-top:6px;
+  background:linear-gradient(100deg,#16161A 0%,#16161A 40%,#3B5BFD 50%,#16161A 60%,#16161A 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 1.8s .4s cubic-bezier(.4,0,.2,1) both}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+
+/* Аватарки в тексте, как «кто в документе» */
+.facepile{display:inline-flex;vertical-align:middle;margin:-4px 4px 0 8px}
+.face{position:relative;width:34px;height:34px;border-radius:50%;margin-left:-10px;border:2.5px solid var(--bg);display:inline-flex;align-items:center;justify-content:center;
+  font:500 15px/1 var(--serif);color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.4,.5,1),margin .3s cubic-bezier(.3,1.4,.5,1);overflow:visible}
+.face:first-child{margin-left:0}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.facepile:hover .face{margin-left:-2px}
+.facepile:hover .face:first-child{margin-left:0}
+.face:hover,.face:focus-visible{transform:translateY(-4px) scale(1.08);color:#fff;z-index:2}
+.face::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:5px 10px;border-radius:999px;
+  background:var(--ink);color:#fff;font:500 13px/1.2 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.face:hover::after,.face:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+
+/* Размытие сверху: контент мягко уходит под шапку */
+.scroll-blur{position:fixed;top:0;left:0;right:0;height:120px;z-index:15;pointer-events:none}
+.scroll-blur i{position:absolute;inset:0}
+.scroll-blur i:nth-child(1){-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);-webkit-mask:linear-gradient(#000 25%,transparent 100%);mask:linear-gradient(#000 25%,transparent 100%)}
+.scroll-blur i:nth-child(2){-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask:linear-gradient(#000 15%,transparent 75%);mask:linear-gradient(#000 15%,transparent 75%)}
+.scroll-blur i:nth-child(3){-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(#000 5%,transparent 55%);mask:linear-gradient(#000 5%,transparent 55%)}
+.scroll-blur i:nth-child(4){background:linear-gradient(rgba(250,250,248,.85),rgba(250,250,248,0));-webkit-mask:none;mask:none}
+@media (max-width:640px){.scroll-blur{height:96px}}
+
+/* Первый экран растворяется, уходя вверх */
+@supports (animation-timeline:view()){
+  .hero-inner{animation:hero-out linear both;animation-timeline:view();animation-range:exit 10% exit 90%}
+  @keyframes hero-out{to{opacity:0;filter:blur(14px);transform:translateY(-60px) scale(.97)}}
+}
+
+/* Плавные переключения */
+.price-value.swap{animation:price-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes price-in{from{opacity:0;filter:blur(6px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+.form-note.show{animation:fade-up .35s ease-out}
+.form-done{animation:fade-up .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade-up{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.faq details{overflow:hidden}
+.faq summary::after{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.faq summary:hover{color:var(--accent)}
+.nav{transition:box-shadow .3s,background .3s}
+.nav-wrap.scrolled .nav{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px -18px rgba(22,22,40,.28)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-inner,.welcome-brand,.price-value.swap,.form-note.show,.form-done{animation:none!important}
+  .welcome-brand{background:none;color:var(--ink)}
+  .cur-thumb,.face{transition:none}
+}
+.nowrap{white-space:nowrap}
+.h1,.h2,.lead,.sub{text-wrap:balance}
