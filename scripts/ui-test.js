@@ -6,7 +6,7 @@
   ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Месяц, чтобы лучше понять, куда двигаться');
   const w = document.querySelector('.nav .brand');
   ok('Welcome to the 3/4 school в шапке', w && /Welcome to the\s*3\/4 school/.test(w.textContent.replace(/\s+/g, ' ')));
-  ok('3/4 school шрифтом Bricolage', w && /Bricolage/.test(getComputedStyle(w.querySelector('.brand-name')).fontFamily));
+  ok('3/4 School шрифтом Journey Now', w && /Journey Now/.test(getComputedStyle(w.querySelector('.brand-name')).fontFamily));
   const lead = document.querySelector('.hero .lead');
   const faces = lead && lead.querySelectorAll('.facepile a[href="#team"]');
   ok('3 аватарки в лиде ведут к команде', faces && faces.length === 3);
