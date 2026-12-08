@@ -1,4 +1,5 @@
 /* Шрифты: весь текст — Helvetica Neue (системная), логотип — Journey Now */
+@font-face{font-family:'Lack Line';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/LackLine-Regular.woff2) format('woff2')}
 @font-face{font-family:'Journey Now';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/JourneyNow.woff2) format('woff2')}
 
 /* Токены */
@@ -9,6 +10,7 @@
   --display:'Journey Now', var(--ui);
   --sans:var(--ui);
   --ui:'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sub:'Lack Line', var(--ui);
   --r-lg:32px; --r-md:22px; --r-sm:14px;
   --shadow:0 24px 60px -32px rgba(22,22,40,.28);
 }
@@ -348,3 +350,7 @@ i,em,cite,address{font-style:normal}
 .menu-pop.lg{position:absolute;background-color:rgba(255,255,255,.78)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .lg{background-color:rgba(255,255,255,.95)}.lg--dark{background-color:rgba(22,22,28,.88)}}
+
+/* Подзаголовки («12 мест», цифры, заголовки карточек, цена) — Lack Line */
+.stat b,.big,.price-value,.h3,.person h3{font-family:var(--sub);font-weight:400;font-synthesis:none;letter-spacing:-.01em}
+.h3{font-size:30px}
