@@ -195,13 +195,19 @@
   });
 })();
 
-// Заголовок: третья строка меняется раз в 5 секунд.
+// Заголовок: фраза меняется раз в 5 секунд; на десктопе ширина места подстраивается под фразу.
 (function () {
   'use strict';
+  var rot = document.querySelector('.rot');
   var items = document.querySelectorAll('.rot-item');
-  if (items.length < 2) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!rot || items.length < 2) return;
+  var desk = window.matchMedia('(min-width: 900px)');
   var i = 0;
+  function fit() { rot.style.width = desk.matches ? items[i].getBoundingClientRect().width + 'px' : ''; }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function () {
     if (document.hidden) return;
     var prev = items[i];
@@ -210,6 +216,7 @@
     prev.classList.add('is-out');
     items[i].classList.remove('is-out');
     items[i].classList.add('is-on');
+    fit();
     setTimeout(function () { prev.classList.remove('is-out'); }, 900);
   }, 5000);
 })();

@@ -358,3 +358,11 @@ i,em,cite,address{font-style:normal}
 .h3{font-family:var(--ui);font-weight:500;font-size:32px;line-height:1.08;letter-spacing:-.035em}
 .person h3{font-family:var(--ui);font-weight:500;font-size:31px;letter-spacing:-.035em}
 #team .big{font-size:44px;line-height:1.05}
+
+/* Заголовок: на десктопе вторая строка «понять + фраза», место под фразу подстраивается под её ширину */
+@media (min-width:900px){
+  .rot{display:inline-grid;justify-items:start;vertical-align:baseline;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .rot-item{white-space:nowrap}
+}
+@media (max-width:899px){.br-d{display:none}}
+@media (prefers-reduced-motion:reduce){.rot{transition:none}}
