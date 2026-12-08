@@ -360,3 +360,8 @@ p{margin:0}
 /* Без курсива */
 i,em,cite,address{font-style:normal}
 .hero .lead--2{margin-top:14px}
+
+/* Микроплашки над заголовком: информация, не кнопки — плоские, без рамки, тени и ховера */
+.chips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chips li{padding:5px 10px;border-radius:7px;background:rgba(22,22,26,.055);color:var(--ink-2);
+  font:500 13px/1.2 var(--ui);letter-spacing:0;cursor:default;user-select:text}
