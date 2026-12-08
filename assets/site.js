@@ -13,3 +13,90 @@
     });
   });
 })();
+
+// Формы → Google-таблица через Apps Script. Адрес — в <meta name="forms-endpoint">.
+(function () {
+  'use strict';
+
+  var MSG = {
+    invalid: 'Заполните, пожалуйста, отмеченные поля и поставьте галочку согласия.',
+    soon: 'Приём заявок скоро откроется. Спасибо за интерес!',
+    fail: 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',
+    sending: 'Отправляем…'
+  };
+  var DONE = {
+    apply: ['Спасибо, заявка у нас', 'Скоро напишем вам, ответим на вопросы и пришлём ссылку на оплату.'],
+    older: ['Спасибо, вы в списке', 'Напишем, когда откроем поток для студентов.'],
+    pdf: ['Спасибо!', 'Пришлём программу на почту, как только она будет готова.']
+  };
+
+  function endpoint() {
+    var m = document.querySelector('meta[name="forms-endpoint"]');
+    return m ? m.content.trim() : '';
+  }
+
+  function say(form, text) {
+    var n = form.querySelector('.form-note');
+    n.textContent = text;
+    n.hidden = false;
+  }
+
+  function invalidFields(form) {
+    var bad = [];
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var empty = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+      var wrong = !empty && el.checkValidity && !el.checkValidity();
+      el.setAttribute('aria-invalid', empty || wrong ? 'true' : 'false');
+      if (empty || wrong) bad.push(el);
+    });
+    return bad;
+  }
+
+  function showDone(form) {
+    var kind = form.getAttribute('data-form');
+    var box = document.createElement('div');
+    box.className = 'form-done glass';
+    box.setAttribute('data-form-done', kind);
+    box.setAttribute('role', 'status');
+    var h = document.createElement('h3');
+    h.textContent = DONE[kind][0];
+    var p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = DONE[kind][1];
+    box.appendChild(h);
+    box.appendChild(p);
+    form.replaceWith(box);
+  }
+
+  document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var busy = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+
+      if (form.website && form.website.value) { showDone(form); return; } // ловушка для ботов
+
+      var bad = invalidFields(form);
+      if (bad.length) { say(form, MSG.invalid); bad[0].focus(); return; }
+
+      var url = endpoint();
+      if (!url) { say(form, MSG.soon); return; }
+
+      var data = new URLSearchParams(new FormData(form));
+      data.set('form', form.getAttribute('data-form'));
+      data.set('page', location.href);
+      data.delete('website');
+
+      var btn = form.querySelector('button[type="submit"]');
+      busy = true;
+      btn.disabled = true;
+      say(form, MSG.sending);
+
+      // no-cors: ответ Apps Script прочитать нельзя, но запрос доходит; ошибка сети всё равно отклоняет промис.
+      fetch(url, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () { showDone(form); })
+        .catch(function () { say(form, MSG.fail); })
+        .then(function () { busy = false; btn.disabled = false; });
+    });
+  });
+})();

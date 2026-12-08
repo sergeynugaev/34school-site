@@ -237,3 +237,4 @@ p{margin:0}
 .footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.field [aria-invalid="true"],.consent input[aria-invalid="true"]{border-color:#C4352B;box-shadow:0 0 0 3px rgba(196,53,43,.12)}
