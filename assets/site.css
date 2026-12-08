@@ -53,16 +53,9 @@ p{margin:0}
 /* Мягкий свет за стеклом */
 .section > .container{position:relative;z-index:1}
 
-/* Стекло */
-.glass{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),var(--shadow)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background:rgba(255,255,255,.94)}
-  .glass--dark{background:rgba(22,22,28,.86)!important}
-}
-.glass--dark{background:rgba(22,22,28,.5);border-color:rgba(255,255,255,.18);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+/* Плоские поверхности: карточки, плитки, формы */
+.glass{background:var(--paper);border:1px solid var(--line)}
+.glass--dark{background:rgba(22,22,28,.86);border-color:rgba(255,255,255,.12);color:#fff}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow)}
 
 /* Кнопки */
@@ -267,7 +260,7 @@ p{margin:0}
 .faq summary::after{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .faq summary:hover{color:var(--accent)}
 .nav{transition:box-shadow .3s,background .3s}
-.nav-wrap.scrolled .nav{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px -18px rgba(22,22,40,.28)}
+.nav-wrap.scrolled .nav{background-color:rgba(255,255,255,.62)}
 
 @media (prefers-reduced-motion:reduce){
   .hero-inner,.brand-name,.price-value.swap,.form-note.show,.form-done{animation:none!important}
@@ -316,37 +309,16 @@ p{margin:0}
   -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .person .person-info{position:relative;left:auto;right:auto;bottom:auto;flex:1;margin:-96px 12px 12px}
 
-/* Кнопки: liquid glass. Стеклянный контур с отражениями, статичный отлив, внутреннее свечение.
-   Ховер плоский: кнопка просто высвечивается, без подъёма и движения. */
-.btn{position:relative;isolation:isolate;border:0;text-shadow:none;font-weight:500;color:var(--ink);
-  background-color:rgba(255,255,255,.5);
-  background-image:linear-gradient(-75deg,rgba(255,255,255,.08),rgba(255,255,255,.32),rgba(255,255,255,.08));
-  -webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15);
-  box-shadow:inset 0 1px 4px rgba(255,255,255,.7),inset 0 -4px 4px rgba(255,255,255,.85),inset 0 0 14px rgba(214,216,224,.6),
-    0 12px 24px -12px rgba(22,24,40,.22),0 2px 4px -2px rgba(22,24,40,.1);
-  transition:background-color .25s ease,filter .25s ease}
-.btn::after{content:"";position:absolute;inset:-.5px;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from -75deg,rgba(0,0,0,.42),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 94%,rgba(0,0,0,.42)),
-    linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55));
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.btn::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
-  background:linear-gradient(-45deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 40%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 55%);
-  background-size:220% 220%;background-position:0% 50%}
+/* Кнопки: плоские. Ховер — только подсветка */
+.btn{border:0;box-shadow:none;text-shadow:none;font-weight:500;background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .2s ease}
+.btn::before,.btn::after{content:none}
 .btn:active{transform:none}
-.btn--ghost:hover{color:var(--ink);background-color:rgba(255,255,255,.85)}
-
-/* Основная: тёмно-синее стекло, белый текст. Контур — светлые блики по краю */
-.btn:not(.btn--ghost){color:#fff;background-color:rgba(40,66,124,.9);
-  background-image:linear-gradient(-75deg,rgba(255,255,255,0),rgba(255,255,255,.08),rgba(255,255,255,0));
-  box-shadow:inset 0 1px 3px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.08),inset 0 0 14px rgba(120,150,220,.25),
-    0 12px 24px -12px rgba(30,50,100,.45),0 2px 4px -2px rgba(30,50,100,.2)}
-.btn:not(.btn--ghost)::after{background:conic-gradient(from -75deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 8%,rgba(255,255,255,.1) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.1) 92%,rgba(255,255,255,.75));box-shadow:none}
-.btn:not(.btn--ghost)::before{background-image:linear-gradient(-45deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 40%,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 55%)}
-.btn:not(.btn--ghost):hover{color:#fff;background-color:rgba(58,90,160,.9)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .btn{background-color:rgba(255,255,255,.92)}.btn:not(.btn--ghost){background-color:#28427C}}
+.btn:not(.btn--ghost),.btn:not(.btn--ghost):hover{color:#fff}
+.btn:not(.btn--ghost){background-color:#28427C}
+.btn:not(.btn--ghost):hover{background-color:#36559A}
+.btn--ghost,.btn--ghost:hover{color:var(--ink)}
+.btn--ghost{background-color:rgba(22,22,26,.06)}
+.btn--ghost:hover{background-color:rgba(22,22,26,.1)}
 
 /* Заголовок: третья строка меняется раз в 5 секунд */
 .rot{display:grid;justify-items:center}
@@ -365,3 +337,21 @@ i,em,cite,address{font-style:normal}
 .chips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .chips li{padding:5px 10px;border-radius:7px;background:rgba(22,22,26,.055);color:var(--ink-2);
   font:500 13px/1.2 var(--ui);letter-spacing:0;cursor:default;user-select:text}
+
+/* Liquid glass — только на том, что лежит поверх контента: шапка, меню, плашки на фото команды */
+.lg{position:relative;border:0;background-color:rgba(255,255,255,.55);
+  background-image:linear-gradient(-75deg,rgba(255,255,255,.1),rgba(255,255,255,.3),rgba(255,255,255,.1));
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 1px 4px rgba(255,255,255,.7),inset 0 -4px 4px rgba(255,255,255,.55),inset 0 0 16px rgba(214,216,224,.45),0 18px 40px -22px rgba(22,22,40,.28)}
+.lg::after{content:"";position:absolute;inset:-.5px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from -75deg,rgba(0,0,0,.28),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 40%,rgba(0,0,0,.28) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 94%,rgba(0,0,0,.28)),
+    linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lg--dark{color:#fff;background-color:rgba(20,20,26,.42);background-image:linear-gradient(-75deg,rgba(255,255,255,0),rgba(255,255,255,.06),rgba(255,255,255,0));
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.22),inset 0 0 18px rgba(255,255,255,.06)}
+.lg--dark::after{background:conic-gradient(from -75deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 8%,rgba(255,255,255,.12) 40%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.12) 60%,rgba(255,255,255,.12) 92%,rgba(255,255,255,.7))}
+.menu-pop.lg{position:absolute;background-color:rgba(255,255,255,.78)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .lg{background-color:rgba(255,255,255,.95)}.lg--dark{background-color:rgba(22,22,28,.88)}}
