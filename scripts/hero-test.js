@@ -16,7 +16,7 @@
   const lead = [...document.querySelectorAll('.hero .lead')].map(p => p.textContent.replace(/\s+/g, ' ').trim());
   ok('первый абзац', lead[0] === 'За 4 недели участники собирают свой сайт, приложение, инструмент или игру и пробуют себя в разных ролях вокруг построения продукта.');
   ok('второй абзац: делимся экспертизой', /^Мы втроём.*ведём каждую встречу, делимся экспертизой/.test(lead[1] || ''));
-  ok('антиква — Source Serif', /^"?Source Serif 4/.test(getComputedStyle(h1).fontFamily));
+  ok('заголовок — Helvetica Neue', /^"?Helvetica Neue/.test(getComputedStyle(h1).fontFamily));
   // кнопки и стекло проверяет surface-test.js
   return r;
 })()
