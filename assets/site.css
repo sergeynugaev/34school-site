@@ -119,14 +119,30 @@ p{margin:0}
 
 /* Шапка */
 .nav-wrap{position:sticky;top:0;z-index:20;padding:14px 16px}
-.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;
-  padding:8px 8px 8px 22px;border-radius:999px}
-.logo{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.nav-links{display:flex;gap:22px;font-size:15px}
-.nav-links a{color:var(--ink-2);text-decoration:none}
+.nav{position:relative;max-width:1180px;min-height:60px;margin:0 auto;display:flex;align-items:center;justify-content:flex-end;padding:8px;border-radius:999px}
+/* Шапка: наверху по центру «Welcome to the 3/4 school», при скролле остаётся логотип слева и появляется меню */
+.brand{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:baseline;white-space:nowrap;text-decoration:none;color:var(--ink);
+  transition:left .6s cubic-bezier(.65,0,.25,1),transform .6s cubic-bezier(.65,0,.25,1)}
+.brand:hover{color:var(--ink)}
+.brand-lead{display:inline-block;max-width:9em;overflow:hidden;font:italic 400 19px/1 var(--serif);color:var(--ink-2);
+  transition:max-width .6s cubic-bezier(.65,0,.25,1),opacity .35s ease}
+.brand-name{font:800 23px/1 var(--display);letter-spacing:-.035em;
+  background:linear-gradient(100deg,#16161A 0%,#16161A 40%,#3B5BFD 50%,#16161A 60%,#16161A 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 1.8s .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.nav-links{position:absolute;top:50%;left:50%;transform:translate(-50%,calc(-50% + 8px));display:flex;gap:22px;font-size:15px;
+  opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav-links a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
+.nav-wrap.scrolled .brand{left:22px;transform:translate(0,-50%)}
+.nav-wrap.scrolled .brand-lead{max-width:0;opacity:0}
+.nav-wrap.scrolled .nav-links{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);transition-delay:.4s}
 @media (max-width:860px){.nav-links{display:none}}
-
+@media (max-width:640px){
+  .brand-lead{font-size:16px}.brand-name{font-size:19px}
+  .nav-cta{opacity:0;pointer-events:none;transform:translateX(8px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .nav-wrap.scrolled .nav-cta{opacity:1;pointer-events:auto;transform:none;transition-delay:.25s}
+}
 /* Первый экран */
 .hero{padding:88px 0 112px;text-align:center;overflow:hidden}
 .hero .h1{max-width:980px;margin:0 auto}
@@ -254,15 +270,6 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .field [aria-invalid="true"],.consent input[aria-invalid="true"]{border-color:#C4352B;box-shadow:0 0 0 3px rgba(196,53,43,.12)}
 
-/* Welcome to the 3/4 school */
-.hero .h1{font-size:clamp(32px,4.4vw,56px);margin-top:28px}
-.welcome{margin:8px 0 0;display:flex;flex-direction:column;align-items:center;line-height:1}
-.welcome-lead{font:italic 400 clamp(24px,3vw,38px)/1.1 var(--serif);color:var(--ink-2)}
-.welcome-brand{font:800 clamp(56px,10vw,132px)/.95 var(--display);letter-spacing:-.045em;margin-top:6px;
-  background:linear-gradient(100deg,#16161A 0%,#16161A 40%,#3B5BFD 50%,#16161A 60%,#16161A 100%);background-size:250% 100%;background-position:100% 0;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 1.8s .4s cubic-bezier(.4,0,.2,1) both}
-@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
-
 /* Аватарки в тексте, как «кто в документе» */
 .facepile{display:inline-flex;vertical-align:middle;margin:-4px 4px 0 8px}
 .face{position:relative;width:34px;height:34px;border-radius:50%;margin-left:-10px;border:2.5px solid var(--bg);display:inline-flex;align-items:center;justify-content:center;
@@ -304,8 +311,9 @@ p{margin:0}
 .nav-wrap.scrolled .nav{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px -18px rgba(22,22,40,.28)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-inner,.welcome-brand,.price-value.swap,.form-note.show,.form-done{animation:none!important}
-  .welcome-brand{background:none;color:var(--ink)}
+  .hero-inner,.brand-name,.price-value.swap,.form-note.show,.form-done{animation:none!important}
+  .brand-name{background:none;color:var(--ink)}
+  .brand,.brand-lead,.nav-links,.nav-cta{transition:none!important}
   .cur-thumb,.face{transition:none}
 }
 .nowrap{white-space:nowrap}
