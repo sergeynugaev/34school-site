@@ -23,18 +23,18 @@
   const hue = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
     if (!d) return 0; let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return Math.round(h * 60 + 360) % 360; };
   const bg = rgba(s.backgroundColor);
-  ok('синий, а не фиолетовый: оттенок ' + hue(bg) + '°', hue(bg) >= 205 && hue(bg) <= 220);
-  ok('акцент тоже синий: ' + hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color)) + '°', (h => h >= 205 && h <= 220)(hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color))));
-  ok('основная — стекло, сквозь неё видно (alpha ' + bg[3] + ')', glass(s) && bg[3] <= 0.88);
-  const rim = getComputedStyle(btn, '::after');
-  ok('световая грань по краю', rim.content !== 'none' && /gradient/.test(rim.backgroundImage));
-  ok('без перелива', s.animationName === 'none');
+  ok('основная — прозрачное стекло, не заливка (alpha ' + bg[3] + ')', glass(s) && bg[3] <= 0.6 && (bg[0] + bg[1] + bg[2]) / 3 > 200);
+  ok('синеватый текст: оттенок ' + hue(rgba(s.color)) + '°', (h => h >= 214 && h <= 228)(hue(rgba(s.color))));
+  ok('акцент синий: ' + hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color)) + '°', (h => h >= 214 && h <= 228)(hue(rgba(getComputedStyle(document.querySelector('.rot-item')).color))));
+  const ring = getComputedStyle(btn, '::after'), shine = getComputedStyle(btn, '::before');
+  ok('стеклянный контур с бликами (conic)', ring.content !== 'none' && /conic-gradient/.test(ring.backgroundImage));
+  ok('лёгкий отлив поверх', shine.content !== 'none' && /linear-gradient/.test(shine.backgroundImage));
+  ok('без перелива по кругу', s.animationName === 'none');
   const gEl = document.querySelector('.hero .btn--ghost'), g = getComputedStyle(gEl), gb = rgba(g.backgroundColor);
-  ok('вторая — прозрачное стекло (alpha ' + gb[3] + ')', glass(g) && gb[3] <= 0.4 && getComputedStyle(gEl, '::after').content !== 'none');
-  // контраст белого текста на синем стекле поверх фона страницы
-  const page = [250, 250, 248], al = bg[3], mix = bg.slice(0, 3).map((c, k) => c * al + page[k] * (1 - al));
+  ok('вторая — прозрачное стекло', glass(g) && gb[3] <= 0.6 && /conic-gradient/.test(getComputedStyle(gEl, '::after').backgroundImage));
   const L = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
-  const lum = mix.map(L), Y = .2126 * lum[0] + .7152 * lum[1] + .0722 * lum[2], cr = 1.05 / (Y + .05);
-  ok('белый текст читается: контраст ' + cr.toFixed(2), cr >= 4.5);
+  const Y = c => { const l = c.map(L); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
+  const cr = 1.05 / (Y(rgba(s.color)) + .05);
+  ok('текст читается: контраст ' + cr.toFixed(1), cr >= 4.5);
   return r;
 })()
