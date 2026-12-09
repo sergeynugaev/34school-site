@@ -590,7 +590,7 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .person .person-top .role{position:absolute;top:1px;right:0}
 .creators-label{color:var(--ink-3)}
 @media (max-width:899px){.hero .lead--2{margin-top:20px}}
-/* Шапка наверху: только «Welcome to the 3/4 school» по центру, без стеклянной плашки и кнопок; плашка проявляется со скроллом */
+/* Шапка наверху: только «Welcome to the 3/4» по центру, без стеклянной плашки и кнопок; плашка проявляется со скроллом */
 .nav{transition:background-color .45s ease,box-shadow .45s ease,-webkit-backdrop-filter .45s ease,backdrop-filter .45s ease}
 .nav::after{transition:opacity .45s ease}
 .nav-wrap:not(.scrolled) .nav{background-color:transparent;background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
@@ -598,9 +598,6 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .nav-cta,.burger{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s}
 .nav-wrap:not(.scrolled) .nav-cta,.nav-wrap:not(.scrolled) .burger{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(8px);transition:opacity .25s ease,transform .3s ease,visibility 0s linear .3s}
 .nav-wrap.scrolled .nav-cta,.nav-wrap.scrolled .burger{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:.25s,.25s,0s}
-.brand,.nav-wrap:not(.scrolled) .brand{transform:translate(calc((100cqw - 28px - var(--lw) - var(--lg) - var(--q) - var(--sw)) / 2), -50%)}
-.nav-wrap.scrolled .brand{transform:translate(calc(-1 * (var(--lw) + var(--lg))), -50%)}
-.brand-school,.nav-wrap.scrolled .brand-school{opacity:1;transform:none}
 /* Засвет сверху: размытый круг в цветах чипа «Для подростков» (бронза → синий), центр выше края экрана */
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-560px;width:720px;height:720px;border-radius:50%;pointer-events:none;
