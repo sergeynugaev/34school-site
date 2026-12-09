@@ -143,10 +143,10 @@ p{margin:0}
 .rules{list-style:none;padding:0}
 /* Правила: свой фон, список сначала свёрнут, пояснения под спойлером как в Telegram */
 .section--rules{position:relative;overflow:hidden}
-/* бежевый шар с шумом на фоне, как у знаков в блоке про проект */
-.section--rules::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,130%);height:min(900px,110%);transform:translate(-50%,-50%);z-index:0;pointer-events:none;
-  background:url(noise.svg) 0 0/160px 160px,#D6B98F;background-blend-mode:soft-light;opacity:.38;
-  -webkit-mask-image:radial-gradient(closest-side,#000 0%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0%,transparent 100%)}
+/* Фон как у пунктов в «Как всё устроено»: размытый серый прямоугольник и мягкий шум поверх */
+.section--rules::before{content:"";position:absolute;left:12%;right:12%;top:26%;bottom:26%;z-index:0;pointer-events:none;background:#A9B1B3;filter:blur(64px);mix-blend-mode:multiply}
+.section--rules::after{content:"";position:absolute;left:0;right:0;top:12%;bottom:12%;z-index:0;pointer-events:none;background:url(noise.svg) 0 0/160px 160px;mix-blend-mode:soft-light;opacity:.2;
+  -webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 0%,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.52) 72%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.07) 94%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 0%,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.52) 72%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.07) 94%,transparent 100%)}
 .section--rules .rules li{border-bottom:0}
 .rules-fold{margin-top:48px;transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
 .rules-fold .rules{margin-top:0}
@@ -744,3 +744,4 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .section--buy .form{gap:14px}
 .form-foot{font-size:14px;line-height:1.45;color:var(--ink-3)}
 #apply{scroll-margin-top:96px}
+.price-value .price-draw{display:block;height:clamp(64px,7.4vw,96px);width:auto;overflow:visible}
