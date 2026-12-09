@@ -13,8 +13,9 @@
   const mk = cr.map(x => x.querySelector('.creator-mark'));
   ok('логотипы в рамках одной высоты над описанием', mk.every(m => { if (!m) return false; const r = m.getBoundingClientRect(), i = m.querySelector('img').getBoundingClientRect(), d = m.parentElement.querySelector('.creator-desc').getBoundingClientRect(); return Math.abs(r.height - mk[0].getBoundingClientRect().height) < 1 && i.top >= r.top - 1 && i.bottom <= r.bottom + 1 && r.bottom <= d.top + 1; }));
   ok('Средневековье — горизонтальный логотип', /stradayushchee-h/.test(cr[2].querySelector('img').src) && cr[2].querySelector('img').naturalWidth > cr[2].querySelector('img').naturalHeight * 3);
-  const sm = cr[2].querySelector('a.creator-link');
-  ok('Средневековье ведёт в Instagram в новой вкладке', sm && sm.href === 'https://www.instagram.com/medieval_suffering/' && sm.target === '_blank' && /noopener/.test(sm.rel));
+  const urls = ['https://kruzhok.io/', 'https://stradarium.ru/', 'https://www.instagram.com/medieval_suffering/', 'https://practicum.yandex.ru/'];
+  ok('каждый проект — ссылка в новой вкладке', cr.every((x, k) => { const a = x.querySelector('a.creator-link'); return a && a.href === urls[k] && a.target === '_blank' && /noopener/.test(a.rel); }));
+  ok('Практикум — горизонтальный логотип', /practicum-h\.svg/.test(cr[3].querySelector('img').src) && cr[3].querySelector('img').naturalWidth > cr[3].querySelector('img').naturalHeight * 4);
   const lab = document.querySelector('#creators .creators-label');
   ok('заголовок по центру', getComputedStyle(lab).textAlign === 'center' && Math.abs((lab.getBoundingClientRect().left + lab.getBoundingClientRect().right) / 2 - innerWidth / 2) < 2);
   const bc = getComputedStyle(document.querySelector('#creators')).borderTopColor.match(/[\d.]+/g).map(Number);
