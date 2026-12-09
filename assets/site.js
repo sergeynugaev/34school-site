@@ -502,3 +502,36 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   if (location.hash === '#older') open();
 })();
+
+// Пресса: логотипы — вкладки. Наведение (мышью) или клик выбирает издание, справа меняется превью статьи.
+(function () {
+  var box = document.querySelector('.press');
+  if (!box) return;
+  var tabs = [].slice.call(box.querySelectorAll('.press-logo'));
+  var cur = 0;
+  function pick(i, focus) {
+    if (i === cur && !focus) return;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
+    });
+    cur = i;
+    if (focus) tabs[i].focus();
+  }
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { pick(k); });
+    t.addEventListener('mouseenter', function () { if (fine.matches) pick(k); });
+    t.addEventListener('keydown', function (e) {
+      var n = tabs.length, d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); pick((k + d + n) % n, true); }
+      else if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); pick(n - 1, true); }
+    });
+  });
+  box.classList.add('is-js');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-ready'); }); });
+})();
