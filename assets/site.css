@@ -575,3 +575,7 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .hero > .container{position:relative;z-index:1}
 @media (max-width:720px){.hero::before{width:440px;height:440px;top:-340px;filter:blur(56px)}}
 @media (max-width:720px){.hero::before{width:560px;height:560px;top:-400px;filter:blur(52px);opacity:.6}}
+/* Засвет: мягче, светлее, выше; медь вместо коричневого */
+.hero::before{top:-640px;background-image:linear-gradient(115deg,#B87333 0%,#D29A62 32%,#1F4FC4 70%,#2B5FD6 100%);filter:blur(110px);opacity:.25}
+@media (max-width:720px){.hero::before{top:-450px;filter:blur(70px);opacity:.3}}
+@media (min-width:721px){.hero::before{top:-610px;filter:blur(100px);opacity:.3}}
