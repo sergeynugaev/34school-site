@@ -548,3 +548,9 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .creator-desc .nw{white-space:nowrap}
 @media (min-width:1000px){.creator-link{padding:18px 10px}}
 @media (max-width:720px){.creators-list{grid-template-columns:1fr;gap:2px}.creator-link{padding:12px 8px;gap:8px}.creator-mark{height:48px}}
+/* team cards: chip top-right, name on two lines */
+.person .person-top{flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:31px}
+.person h3 > span{display:block}
+.person .person-info{padding-bottom:36px}
+.person .person-top{position:relative;display:block}
+.person .person-top .role{position:absolute;top:1px;right:0}
