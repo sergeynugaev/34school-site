@@ -21,8 +21,8 @@
 
   var MSG = {
     invalid: 'Заполните, пожалуйста, отмеченные поля и поставьте галочку согласия.',
-    ageApply: 'Первый поток для подростков 13–17 лет. Если вам 18–22, оставьте заявку в блоке для студентов ниже.',
-    ageOlder: 'Эта заявка для тех, кому 18–22. Если вам 13–17, заполните заявку на первый поток выше.',
+    ageApply: 'Первый поток для подростков 13–17 лет. Если вам 18–23, оставьте заявку на поток для студентов.',
+    ageOlder: 'Эта заявка для тех, кому 18–23. Если вам 13–17, заполните основную заявку.',
     soon: 'Приём заявок скоро откроется. Спасибо за интерес!',
     fail: 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',
     sending: 'Отправляем…'
@@ -30,7 +30,7 @@
   var DONE = {
     apply: ['Спасибо, заявка у нас', 'Скоро напишем вам, ответим на вопросы и пришлём ссылку на оплату.'],
     older: ['Спасибо, вы в списке', 'Напишем, когда откроем поток для студентов.'],
-    pdf: ['Спасибо!', 'Пришлём программу на почту, как только она будет готова.']
+    pdf: ['Спасибо, вы подписаны', 'Будем присылать новости 3/4 school.']
   };
 
   function endpoint() {
@@ -474,4 +474,31 @@
   ind.style.transition = '';
   window.addEventListener('resize', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+
+// Заявка для 18–23: форма открывается поверх основной и закрывается крестиком или Esc
+(function () {
+  'use strict';
+  var wrap = document.querySelector('.apply-wrap');
+  var pop = document.getElementById('older');
+  if (!wrap || !pop) return;
+  wrap.classList.add('is-js');
+  var back = null;
+  function open(e) {
+    if (e) e.preventDefault();
+    back = document.activeElement;
+    wrap.classList.add('is-older');
+    var top = wrap.getBoundingClientRect().top;
+    if (top < 80 || top > innerHeight * 0.6) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { var f = pop.querySelector('input,select,textarea'); if (f) f.focus({ preventScroll: true }); }, 260);
+  }
+  function close() {
+    if (!wrap.classList.contains('is-older')) return;
+    wrap.classList.remove('is-older');
+    if (back && back.focus) back.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('a[href="#older"]').forEach(function (a) { a.addEventListener('click', open); });
+  pop.querySelector('.older-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  if (location.hash === '#older') open();
 })();

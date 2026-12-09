@@ -285,20 +285,6 @@
     </article>
   </div>
   <noscript><style>.band-fold{grid-template-rows:1fr!important}</style></noscript>
-  <div class="container">
-    <div class="split mt-l">
-      <div><h3 class="h3">Подробная программа по неделям</h3><p class="muted" style="margin-top:8px">Пришлём PDF на почту: что происходит на каждой неделе, какие темы и задания.</p></div>
-      <form class="form glass" method="post" data-form="pdf" novalidate>
-        <div class="inline-form">
-          <label class="field" style="flex:1 1 240px"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-          <button class="btn" type="submit" style="align-self:end">Получить программу</button>
-        </div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Хочу получать письма от 3/4 school. Отписаться можно в любой момент.</span></label>
-        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="form-note" role="status" hidden></p>
-      </form>
-    </div>
-  </div>
 </section>
 
 
@@ -307,36 +293,33 @@
     <div class="split buy">
       <div class="buy-info">
         <p class="eyebrow">Цена и заявка</p>
-        <h2 class="h2">Первый поток стартует 1 февраля 2027</h2>
-        <div class="pills" role="tablist" aria-label="Валюта" data-pills="price">
-          <span class="pills-ind" aria-hidden="true"></span>
-          <button class="pill is-on" type="button" role="tab" data-cur="rub" aria-selected="true">₽ RUB</button>
-          <button class="pill" type="button" role="tab" data-cur="eur" aria-selected="false">€ EUR</button>
-          <button class="pill" type="button" role="tab" data-cur="usd" aria-selected="false">$ USD</button>
+        <ul class="chips buy-chips" aria-label="Первый поток"><li>Старт 1 февраля 2027</li><li class="chip-metal">Для подростков 13–17 лет</li><li>12 человек на поток</li><li>14 часов занятий</li><li>1:1 личная сессия</li></ul>
+        <div class="buy-price">
+          <p class="price-value" id="price-value" aria-live="polite">50 000 ₽</p>
+          <div class="pills" role="tablist" aria-label="Валюта" data-pills="price">
+            <span class="pills-ind" aria-hidden="true"></span>
+            <button class="pill is-on" type="button" role="tab" data-cur="rub" aria-selected="true">RUB</button>
+            <button class="pill" type="button" role="tab" data-cur="eur" aria-selected="false">EUR</button>
+            <button class="pill" type="button" role="tab" data-cur="usd" aria-selected="false">USD</button>
+          </div>
         </div>
-        <p class="price-value" id="price-value" aria-live="polite">50 000 ₽</p>
-        <p class="muted">за всю программу, одним платежом до старта, в рублях или в валюте</p>
+        <p class="buy-sub">За всю программу, одним платежом до старта. Если в первые 7 дней станет понятно, что программа не подходит, вернём деньги.</p>
         <ul class="checks buy-checks">
           <li>Две встречи в неделю с тремя ведущими</li>
           <li>Группа из 4 человек со своим ведущим</li>
           <li>Фидбэк по проекту каждую неделю</li>
-          <li>Личная сессия один на один</li>
           <li>Демо-день с приглашёнными экспертами</li>
-          <li>Записи встреч и материалы на год</li>
+          <li>Записи встреч и материалы на год</li><li class="is-q">Вам понадобится подписка на один AI-инструмент, около $20 в месяц: в идеале Claude, но мы поможем разобраться после заявки. Встречи проходят в Zoom, переписка идёт в Telegram.</li><li class="is-older"><span><b>Хотите присоединиться, и вам от 18 до 23?</b> <a href="#older" class="older-link">Оставьте заявку</a> на будущий поток для старших студентов.</span></li>
         </ul>
-        <p class="buy-note">На потоке 12 мест. Если в первые 7 дней, то есть после двух встреч, станет понятно, что программа не подходит, вернём деньги полностью.</p>
-        <details class="buy-more">
-          <summary>Что понадобится до старта</summary>
-          <p>Подписка на один AI-инструмент, около $20 в месяц: какой именно, подскажем после заявки. Встречи проходят в Zoom, вся переписка идёт в Telegram.</p>
-        </details>
       </div>
+      <div class="apply-wrap">
       <form class="form glass" id="apply" method="post" data-form="apply" novalidate>
         <div class="row">
           <label class="field"><span>Имя родителя</span><input type="text" name="parent" autocomplete="name" required></label>
           <label class="field"><span>Имя подростка</span><input type="text" name="teen" required></label>
         </div>
         <div class="row">
-          <label class="field"><span>Возраст</span><input type="number" name="age" min="13" max="17" inputmode="numeric" required></label>
+          <label class="field"><span>Возраст</span><select name="age" required><option value="" disabled selected>Выбрать</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option></select></label>
           <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
         </div>
         <label class="field"><span>Страна и город</span><input type="text" name="country" autocomplete="country-name" required></label>
@@ -345,8 +328,27 @@
         <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Отправить заявку</button>
         <p class="form-note" role="status" hidden></p>
-        <p class="form-foot">После заявки напишем, ответим на вопросы и пришлём ссылку на оплату. Вам 18–22? Для студентов есть <a href="#older">отдельная заявка</a>.</p>
       </form>
+      <div class="older-pop form glass" id="older" role="dialog" aria-labelledby="older-title">
+        <button class="older-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="older-head">
+          <h3 class="h3" id="older-title">Поток для старших студентов</h3>
+          <p class="muted">Если вам 18–23 и формат откликается, оставьте контакт: мы напишем, когда откроем поток для студентов старшего возраста.</p>
+        </div>
+        <form class="older-form" method="post" data-form="older" novalidate>
+          <div class="row">
+            <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Возраст</span><select name="age" required><option value="" disabled selected>Выбрать</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option></select></label>
+          </div>
+          <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
+          <label class="field"><span>Что интересно (необязательно)</span><textarea name="interest" rows="2"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
+          <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Оставить заявку</button>
+          <p class="form-note" role="status" hidden></p>
+        </form>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -371,30 +373,6 @@
   </div>
 </section>
 
-<section class="section section--tight" id="older">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Для тех, кто постарше</p>
-        <h2 class="h2">Вам 18–22? Оставьте заявку на поток для студентов</h2>
-        <p class="sub">Первый поток для подростков 13–17 лет. Если вам 18–22 и формат откликается, оставьте контакт: напишем, когда откроем поток для студентов.</p>
-      </div>
-      <form class="form glass" method="post" data-form="older" novalidate>
-        <div class="row">
-          <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="field"><span>Возраст</span><input type="number" name="age" min="18" max="22" inputmode="numeric" required></label>
-        </div>
-        <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
-        <label class="field"><span>Что интересно (необязательно)</span><textarea name="interest" rows="3"></textarea></label>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
-        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Оставить заявку</button>
-        <p class="form-note" role="status" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>
-
 <section class="section section--rules" id="faq">
   <div class="container">
     <div class="seg" role="tablist" aria-label="Вопросы и правила">
@@ -410,7 +388,7 @@
       <details><summary>Сколько времени это занимает в неделю?</summary><p>Две встречи в неделю и домашка по проекту между ними.</p></details>
       <details><summary>Какие инструменты и подписки нужны?</summary><p>Ноутбук, Zoom, Telegram и одна оплаченная подписка на AI-инструмент, около $20 в месяц. Какой именно, напишем после заявки.</p></details>
       <details><summary>Почему всего 12 человек?</summary><p>Чтобы у каждой группы из четырёх был свой ведущий и чтобы мы успевали разобраться в проекте и интересах каждого участника.</p></details>
-      <details><summary>Подростку меньше 13 или больше 17. Что делать?</summary><p>Первый поток только для подростков 13–17 лет. Если вам 18–22, оставьте заявку в блоке для студентов выше. Для тех, кто младше 13, потока пока нет.</p></details>
+      <details><summary>Подростку меньше 13 или больше 17. Что делать?</summary><p>Первый поток только для подростков 13–17 лет. Если вам 18–23, оставьте заявку на поток для студентов в блоке «Цена и заявка». Для тех, кто младше 13, потока пока нет.</p></details>
       <details><summary>Как проходит оплата и можно ли вернуть деньги?</summary><p>Оплата одним платежом до старта занятий, в рублях или в валюте. Если не понравится в течение первых 7 полных дней (это 2 первые встречи), вернём деньги полностью.</p></details>
       <details><summary>Что если пропустить встречу?</summary><p>Все встречи записываем и выкладываем на платформу, записи доступны год, их можно скачать. Вопросы по пропущенной теме можно задать на working hours.</p></details>
     </div>
@@ -447,6 +425,16 @@
 <footer class="footer">
   <div class="container">
     <span class="foot-logo" role="img" aria-label="3/4 School"><svg class="logo" viewBox="40 14 1600 490" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"><path d="M 70 140 L 92 100 Q 140 78 182 92 L 198 132 Q 196 176 168 196 L 118 226"/><path d="M 108 224 Q 180 226 206 268 L 214 322 Q 204 372 160 392 L 108 398 L 62 362"/><path d="M 286 470 Q 300 330 322 230 L 352 36"/><path d="M 438 82 L 414 190 L 392 286 L 470 278 L 552 260"/><path d="M 506 140 Q 500 240 498 300 L 490 474"/><g transform="translate(80 6) rotate(-1.5 1100 260)"><path d="M 690 258 L 660 236 L 620 246 L 612 284 Q 628 306 676 316 L 690 352 L 664 384 L 620 386 L 598 364"/><path d="M 868 136 L 836 108 Q 778 104 762 160 L 748 250 Q 748 340 790 372 L 868 360"/><path d="M 916 186 L 924 408"/><path d="M 1028 168 Q 1034 280 1044 412"/><path d="M 906 302 L 980 284 L 1056 266"/><path d="M 1142 120 Q 1094 124 1088 206 L 1090 320 Q 1104 372 1150 370 Q 1196 356 1198 284 L 1192 178 Q 1184 120 1136 114 L 1126 142"/><path d="M 1318 160 Q 1252 166 1244 262 L 1252 380 Q 1280 438 1336 428 Q 1392 410 1398 316 L 1388 220 Q 1374 150 1310 156 L 1294 188"/><path d="M 1462 96 L 1458 260 L 1452 420 L 1530 396 L 1614 370"/></g></g></svg></span>
+    <form class="news" method="post" data-form="pdf" novalidate>
+      <p class="news-title">Новости 3/4 school</p>
+      <div class="news-row">
+        <label class="field"><span class="sr-only">Email</span><input type="email" name="email" autocomplete="email" placeholder="Email" required></label>
+        <button class="btn btn--sm" type="submit">Подписаться</button>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" required><span>Хочу получать письма от 3/4 school. Отписаться можно в любой момент.</span></label>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-note" role="status" hidden></p>
+    </form>
     <span>Онлайн-буткэмп для подростков 13–17 лет · 2027</span>
   </div>
 </footer>
