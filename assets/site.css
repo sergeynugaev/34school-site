@@ -370,6 +370,9 @@ i,em,cite,address{font-style:normal}
 /* Первый экран: заголовок в две строки, подзаголовок в два столбца на десктопе */
 @media (max-width:899px){.br-d{display:none}}
 @media (min-width:900px){
-  .hero .leads{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:16px auto 0;text-align:left}
+  .hero .leads{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:36px auto 0;text-align:left}
   .hero .leads .lead{margin:0;max-width:none;text-wrap:pretty}
 }
+@media (min-width:900px){.hero .leads + .hero-cta,.hero .leads ~ .hero-cta{margin-top:48px}}
+/* Бургер — только на телефоне; на десктопе есть ссылки в шапке */
+@media (min-width:861px){.burger,.menu-pop{display:none!important}}
