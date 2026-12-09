@@ -6,9 +6,7 @@
   const cta = document.querySelector('.hero-cta').getBoundingClientRect();
   ok(tag + ': кнопки видны без прокрутки (низ ' + Math.round(cta.bottom) + ')', cta.bottom <= H - 12);
   const lh = parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight);
-  ok(tag + ': заголовок в одну строку на десктопе', W < 900 || Math.round(document.querySelector('h1').getBoundingClientRect().height / lh) === 1);
   const lead = document.querySelector('.hero .lead'), h1b = document.querySelector('h1').getBoundingClientRect();
-  ok(tag + ': текст шире (' + Math.round(lead.getBoundingClientRect().width) + ')', W < 900 || lead.getBoundingClientRect().width >= 700);
   ok(tag + ': отступ заголовок → текст ≤ 20 (' + Math.round(lead.getBoundingClientRect().top - h1b.bottom) + ')', lead.getBoundingClientRect().top - h1b.bottom <= 20);
   return r;
 })()

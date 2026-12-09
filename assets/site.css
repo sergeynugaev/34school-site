@@ -366,3 +366,10 @@ i,em,cite,address{font-style:normal}
 @media (max-width:720px){.creators-inner{flex-direction:column;align-items:flex-start;gap:18px}.creators-list{flex-direction:column;gap:14px}}
 /* Блок про нас: список, для кого делали программы */
 .clients-list{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 44px;font-size:15px;color:var(--ink-3)}
+
+/* Первый экран: заголовок в две строки, подзаголовок в два столбца на десктопе */
+@media (max-width:899px){.br-d{display:none}}
+@media (min-width:900px){
+  .hero .leads{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:16px auto 0;text-align:left}
+  .hero .leads .lead{margin:0;max-width:none;text-wrap:pretty}
+}
