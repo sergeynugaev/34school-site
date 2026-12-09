@@ -396,6 +396,6 @@ i,em,cite,address{font-style:normal}
 /* Заголовок первого экрана на 3 px крупнее */
 .hero .h1{font-size:clamp(35px,calc(4.4vw + 1px),61px)}
 /* Акцент в лиде: прозрачные чипы с обводкой и значком */
-.wchip{display:inline-block;padding:.385em .77em;border:1px solid rgba(22,22,26,.28);border-radius:.54em;line-height:1.2;margin:2px 0;color:var(--ink);white-space:nowrap;background:transparent}
+.wchip{display:inline;padding:.08em .42em;border:1px solid rgba(22,22,26,.28);border-radius:.45em;line-height:inherit;color:var(--ink);white-space:nowrap;background:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .wchip-i{font-size:.9em;margin-right:.05em;font-variant-emoji:text}
 @media (max-width:720px){.hero{padding-top:96px;padding-bottom:56px}.hero .chips--2{margin-bottom:22px}}

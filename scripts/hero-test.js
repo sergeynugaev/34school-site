@@ -13,7 +13,7 @@
   ok('на телефоне — один столбец', innerWidth >= 900 || ls[1].top > ls[0].bottom - 1);
   ok('без сменяющихся фраз', !document.querySelector('.rot'));
   const lead = [...document.querySelectorAll('.hero .lead')].map(p => t(p).replace(/[✌✶☯☻]\uFE0E?\s*/g, ''));
-  ok('первый абзац про AI и профессии', lead[0] === 'Месяц проектной работы, чтобы понять, как AI меняет мир и профессии. Участники собирают свой сайт, приложение, инструмент или игру и пробуют себя в разных ролях.');
+  ok('первый абзац про AI и профессии', lead[0] === 'Месяц проектной работы, чтобы понять, как AI меняет мир и профессии. Участники собирают свой сайт приложение инструмент или игру и пробуют себя в разных ролях.');
   ok('второй абзац: Мы втроём', lead[1] === 'Мы втроём ведём каждую встречу, делимся перспективой и поддерживаем в том, что по-настоящему интересно.');
   ok('заголовок — Helvetica Neue', /^"?Helvetica Neue/.test(getComputedStyle(h1).fontFamily));
   const wc = [...document.querySelectorAll('.hero .lead .wchip')];
@@ -26,7 +26,10 @@
   ok('заголовок на 1 px крупнее исходного (' + h1fs + ')', Math.abs(h1fs - (Math.min(60, Math.max(34, innerWidth * 0.044)) + 1)) < 0.6);
   const prop = e => { const s = getComputedStyle(e), f = parseFloat(s.fontSize); return [parseFloat(s.borderTopLeftRadius) / f, parseFloat(s.paddingLeft) / f, parseFloat(s.paddingTop) / f]; };
   const pc = prop(document.querySelector('.chips li')), pw = wc[0] ? prop(wc[0]) : [9, 9, 9];
-  ok('чипы в тексте в пропорциях верхних (' + pw.map(x => x.toFixed(2)) + ' vs ' + pc.map(x => x.toFixed(2)) + ')', pw.every((x, i) => Math.abs(x - pc[i]) < 0.04));
+  ok('чипы не раздвигают строки: строчные, без лишнего padding', wc.every(e => { const s = getComputedStyle(e); return s.display === 'inline' && parseFloat(s.paddingTop) <= parseFloat(s.fontSize) * 0.12 && parseFloat(s.paddingLeft) <= parseFloat(s.fontSize) * 0.5; }));
+  const L = document.querySelector('.hero .lead'), llh = parseFloat(getComputedStyle(L).lineHeight);
+  ok('высота абзаца кратна высоте строки (' + (L.getBoundingClientRect().height / llh).toFixed(2) + ')', Math.abs(L.getBoundingClientRect().height / llh - Math.round(L.getBoundingClientRect().height / llh)) < 0.05);
+  ok('между чипами нет запятых', !/[,]/.test(t(L).split('свой')[1].split('и пробуют')[0]));
   ok('колонки шире: ≥ 840 px (' + Math.round(document.querySelector('.hero .leads').getBoundingClientRect().width) + ')', innerWidth < 900 || document.querySelector('.hero .leads').getBoundingClientRect().width >= 840);
   const lb2 = document.querySelector('.hero .leads').getBoundingClientRect(), cb = document.querySelector('.hero-cta').getBoundingClientRect(), hb2 = h1.getBoundingClientRect();
   ok('колонки ближе к заголовку (' + Math.round(lb2.top - hb2.bottom) + ')', innerWidth < 900 || (lb2.top - hb2.bottom >= 24 && lb2.top - hb2.bottom <= 36));
