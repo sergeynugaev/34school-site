@@ -448,18 +448,28 @@ i,em,cite,address{font-style:normal}
   .sched-bar{padding:16px 18px}
 }
 
-/* Рисованное «Welcome to the» перед логотипом: наверху видно, при скролле поджимается и улетает влево */
-.brand-lead{display:block;height:30px;width:157px;margin-right:7px;overflow:visible;transform-origin:0 50%;
-  transition:width .6s cubic-bezier(.65,0,.25,1),margin .6s cubic-bezier(.65,0,.25,1),transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease}
-.brand-lead svg{display:block;height:100%;width:auto;overflow:visible}
-.nav-wrap.scrolled .brand-lead{width:0;margin-right:0;opacity:0;transform:translateX(-60px) scaleX(.4)}
-@media (max-width:720px){.brand-lead{height:24px;width:126px;margin-right:6px}}
-@media (prefers-reduced-motion:reduce){.brand-lead{transition:none}}
-
-/* SCHOOL в шапке: наверху скрыто («Welcome to the 3/4»), при скролле выезжает вместе с уходом Welcome */
-.brand-school{display:block;width:0;overflow:hidden;opacity:0;transform:translateX(12px);
-  transition:width .6s cubic-bezier(.65,0,.25,1),transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease .15s}
-.brand-school .logo{width:66px;height:30px;overflow:visible}
-.nav-wrap.scrolled .brand-school{width:66px;opacity:1;transform:none;overflow:visible}
-@media (max-width:720px){.brand-school .logo{width:53px;height:24px}.nav-wrap.scrolled .brand-school{width:53px}}
-@media (prefers-reduced-motion:reduce){.brand-school{transition:none}}
+/* Шапка: «Welcome to the 3/4» → «3/4 school». Все части всегда в потоке и не меняют ширину:
+   движется только transform, Welcome и SCHOOL лишь гаснут/проявляются — блок не перестраивается. */
+.nav{--lw:157px;--lg:7px;--q:32.45px;--sw:66px}
+.brand{left:22px;transform:translate(calc((100cqw - 28px - var(--lw) - var(--lg) - var(--q)) / 2), -50%);
+  will-change:transform;transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.nav{container-type:inline-size}
+.nav-wrap.scrolled .brand{left:22px;transform:translate(calc(-1 * (var(--lw) + var(--lg))), -50%)}
+.brand-lead{display:block;flex:none;height:30px;width:var(--lw);margin-right:var(--lg);overflow:visible;transform-origin:100% 50%;
+  transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .45s ease}
+.brand-lead svg{display:block;height:100%;width:100%;overflow:visible}
+.nav-wrap.scrolled .brand-lead{opacity:0;transform:translateX(-24px) scaleX(.55)}
+.brand > .logo{flex:none;width:var(--q)}
+.brand-school{display:block;flex:none;width:var(--sw);opacity:0;transform:translateX(10px);
+  transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease}
+.brand-school .logo{width:var(--sw);height:30px;overflow:visible}
+.nav-wrap.scrolled .brand-school{opacity:1;transform:none;transition-delay:.12s}
+@media (max-width:860px){
+  .brand{transform:translate(0,-50%)}
+}
+@media (max-width:720px){
+  .nav{--lw:126px;--lg:6px;--q:25.96px;--sw:53px}
+  .brand-lead{height:24px}
+  .brand-school .logo{height:24px}
+}
+@media (prefers-reduced-motion:reduce){.brand,.brand-lead,.brand-school{transition:none}}
