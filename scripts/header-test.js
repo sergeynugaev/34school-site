@@ -28,7 +28,10 @@
   ok('после скролла: 3/4 school у левого края', q.getBoundingClientRect().left - nav.getBoundingClientRect().left < 30);
   ok('после скролла: навигация видна (на широком экране)', innerWidth < 860 || (op(links) > 0.9 && getComputedStyle(links).pointerEvents !== 'none'));
   ok('ссылка-логотип ведёт наверх', brand.getAttribute('href') === '#top');
-  scrollTo(0, 0); await wait(1100);
+  scrollTo(0, 0); await wait(150);
+  const nl = nav.getBoundingClientRect().left;
+  ok('обратно: Welcome проявляется не сразу (пока за краем шапки)', op(lead) < 0.15 || lead.getBoundingClientRect().left >= nl);
+  await wait(950);
   ok('вернулись наверх: Welcome снова видно', op(lead) > 0.9);
   ok('вернулись наверх: снова по центру (на широком экране)', innerWidth <= 860 || Math.abs((lead.getBoundingClientRect().left + q.getBoundingClientRect().right) / 2 - (nb.left + nb.width / 2)) < 6);
   return r;

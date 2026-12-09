@@ -456,9 +456,9 @@ i,em,cite,address{font-style:normal}
 .nav{container-type:inline-size}
 .nav-wrap.scrolled .brand{left:22px;transform:translate(calc(-1 * (var(--lw) + var(--lg))), -50%)}
 .brand-lead{display:block;flex:none;height:30px;width:var(--lw);margin-right:var(--lg);overflow:visible;transform-origin:100% 50%;
-  transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .45s ease}
+  transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .35s ease .32s}
 .brand-lead svg{display:block;height:100%;width:100%;overflow:visible}
-.nav-wrap.scrolled .brand-lead{opacity:0;transform:translateX(-24px) scaleX(.55)}
+.nav-wrap.scrolled .brand-lead{opacity:0;transform:translateX(-24px) scaleX(.55);transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .3s ease}
 .brand > .logo{flex:none;width:var(--q)}
 .brand-school{display:block;flex:none;width:var(--sw);opacity:0;transform:translateX(10px);
   transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease}
