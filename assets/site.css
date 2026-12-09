@@ -1,13 +1,11 @@
-/* Шрифты: весь текст — Helvetica Neue (системная), логотип — Journey Now */
+/* Шрифты: весь текст — Helvetica Neue (системная), логотип — рисованный SVG */
 @font-face{font-family:'Lack Line';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/LackLine-Regular.woff2) format('woff2')}
-@font-face{font-family:'Journey Now';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/JourneyNow.woff2) format('woff2')}
 
 /* Токены */
 :root{
   --bg:#FAFAF8; --paper:#FFFFFF; --ink:#16161A; --ink-2:#45454D; --ink-3:#64646D;
   --line:#E7E7E2; --accent:#2F4C8C; --accent-ink:#263F76;
   --serif:var(--ui);
-  --display:'Journey Now', var(--ui);
   --sans:var(--ui);
   --ui:'Helvetica Neue', Helvetica, Arial, sans-serif;
   --sub:'Lack Line', var(--ui);
@@ -59,23 +57,16 @@ p{margin:0}
 .brand{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:baseline;white-space:nowrap;text-decoration:none;color:var(--ink);
   transition:left .6s cubic-bezier(.65,0,.25,1),transform .6s cubic-bezier(.65,0,.25,1)}
 .brand:hover{color:var(--ink)}
-.brand-lead{display:inline-block;max-width:16em;overflow:hidden;font:500 13px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
-  transition:max-width .6s cubic-bezier(.65,0,.25,1),opacity .35s ease}
-.brand-name{font:400 28px/1 var(--display);letter-spacing:-.01em;
-  background:linear-gradient(100deg,#16161A 0%,#16161A 40%,#2F4C8C 50%,#16161A 60%,#16161A 100%);background-size:250% 100%;background-position:100% 0;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 1.8s .3s cubic-bezier(.4,0,.2,1) both}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 .nav-links{position:absolute;top:50%;left:50%;transform:translate(-50%,calc(-50% + 8px));display:flex;gap:22px;font-size:15px;
   opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .nav-links a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
 .nav-wrap.scrolled .brand{left:22px;transform:translate(0,-50%)}
-.nav-wrap.scrolled .brand-lead{max-width:0;opacity:0}
 .nav-wrap.scrolled .nav-links{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);transition-delay:.4s}
 @media (max-width:860px){.nav-links{display:none}}
 @media (max-width:640px){
-  .brand-lead{font-size:11px;letter-spacing:.08em}.brand-name{font-size:22px}
-  .nav-cta{opacity:0;pointer-events:none;transform:translateX(8px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+    .nav-cta{opacity:0;pointer-events:none;transform:translateX(8px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
   .nav-wrap.scrolled .nav-cta{opacity:1;pointer-events:auto;transform:none;transition-delay:.25s}
 }
 /* Первый экран */
@@ -247,9 +238,8 @@ p{margin:0}
 .nav-wrap.scrolled .nav{background-color:rgba(255,255,255,.62)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-inner,.brand-name,.price-value.swap,.form-note.show,.form-done{animation:none!important}
-  .brand-name{background:none;color:var(--ink)}
-  .brand,.brand-lead,.nav-links,.nav-cta{transition:none!important}
+  .hero-inner,.price-value.swap,.form-note.show,.form-done{animation:none!important}
+    .brand,.nav-links,.nav-cta{transition:none!important}
   .cur-thumb,.face{transition:none}
 }
 .nowrap{white-space:nowrap}
@@ -359,10 +349,8 @@ i,em,cite,address{font-style:normal}
 .person h3{font-family:var(--ui);font-weight:500;font-size:31px;letter-spacing:-.035em}
 #team .big{font-size:44px;line-height:1.05}
 
-/* Заголовок: на десктопе вторая строка «понять + фраза», место под фразу подстраивается под её ширину */
-@media (min-width:900px){
-  .rot{display:inline-grid;justify-items:start;vertical-align:baseline;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-  .rot-item{white-space:nowrap}
-}
-@media (max-width:899px){.br-d{display:none}}
-@media (prefers-reduced-motion:reduce){.rot{transition:none}}
+/* Логотип 3/4 School — рисованная линия */
+.logo{display:block;height:30px;width:auto;overflow:visible}
+.brand{align-items:center}
+.foot-logo{display:inline-block;color:var(--ink)}.foot-logo .logo{height:34px}
+@media (max-width:720px){.nav .logo{height:24px}}

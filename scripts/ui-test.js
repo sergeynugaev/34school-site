@@ -5,8 +5,7 @@
   const h1 = document.querySelector('h1');
   ok('h1 = короткий заголовок', h1 && h1.querySelector('.sr-only').textContent.trim() === 'Месяц проектной работы, чтобы понять, куда двигаться, как AI меняет мир и профессии и в чём моя сила');
   const w = document.querySelector('.nav .brand');
-  ok('Welcome to the 3/4 school в шапке', w && /Welcome to the\s*3\/4 school/.test(w.textContent.replace(/\s+/g, ' ')));
-  ok('3/4 School шрифтом Journey Now', w && /Journey Now/.test(getComputedStyle(w.querySelector('.brand-name')).fontFamily));
+  ok('логотип 3/4 School — SVG', w && !!w.querySelector('svg.logo'));
   const lead = document.querySelector('.hero .lead');
   const faces = lead && lead.querySelectorAll('.facepile a[href="#team"]');
   ok('3 аватарки в лиде ведут к команде', faces && faces.length === 3);

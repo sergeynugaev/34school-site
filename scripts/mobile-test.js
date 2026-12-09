@@ -3,12 +3,11 @@
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const wait = ms => new Promise(x => setTimeout(x, ms));
   document.documentElement.style.scrollBehavior = 'auto';
-  const nav = document.querySelector('.nav'), brand = nav.querySelector('.brand'), lead = brand.querySelector('.brand-lead');
+  const nav = document.querySelector('.nav'), brand = nav.querySelector('.brand');
   const op = el => +getComputedStyle(el).opacity;
   scrollTo(0, 0); await wait(900);
   const nl = nav.getBoundingClientRect().left;
   ok('телефон наверху: надпись слева', brand.getBoundingClientRect().left - nl < 30);
-  ok('телефон наверху: «Welcome to the» видно', op(lead) > 0.9);
   const burger = nav.querySelector('.burger');
   ok('бургер есть и виден', burger && burger.offsetWidth >= 44 && op(burger) > 0.9);
   ok('бургер правее кнопки заявки', burger && burger.getBoundingClientRect().left >= nav.querySelector('.nav-cta').getBoundingClientRect().right - 1);
@@ -27,7 +26,6 @@
   ok('клик по пункту закрывает меню', burger.getAttribute('aria-expanded') === 'false');
   ok('и прокручивает к разделу', Math.abs(document.getElementById('price').getBoundingClientRect().top) < 140);
   await wait(400);
-  ok('после скролла: «Welcome to the» схлопнулось', op(lead) < 0.1);
   scrollTo(0, 0); await wait(800);
   // Цвета у краёв экрана
   const W = innerWidth, blobs = [...document.querySelectorAll('.hero .aurora > i')];
