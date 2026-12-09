@@ -23,11 +23,15 @@
   const lfs = parseFloat(getComputedStyle(document.querySelector('.hero .lead')).fontSize), h1fs = parseFloat(getComputedStyle(h1).fontSize);
   const probe = document.body.appendChild(Object.assign(document.createElement('p'), { className: 'lead' })); const base = parseFloat(getComputedStyle(probe).fontSize); probe.remove();
   ok('текст колонок обычного размера лида (' + lfs + ' = ' + base + ')', lfs === base);
-  ok('заголовок на 3 px крупнее прежнего (' + h1fs + ')', Math.abs(h1fs - (Math.min(60, Math.max(34, innerWidth * 0.044)) + 3)) < 0.6);
+  ok('заголовок на 1 px крупнее исходного (' + h1fs + ')', Math.abs(h1fs - (Math.min(60, Math.max(34, innerWidth * 0.044)) + 1)) < 0.6);
+  const prop = e => { const s = getComputedStyle(e), f = parseFloat(s.fontSize); return [parseFloat(s.borderTopLeftRadius) / f, parseFloat(s.paddingLeft) / f, parseFloat(s.paddingTop) / f]; };
+  const pc = prop(document.querySelector('.chips li')), pw = wc[0] ? prop(wc[0]) : [9, 9, 9];
+  ok('чипы в тексте в пропорциях верхних (' + pw.map(x => x.toFixed(2)) + ' vs ' + pc.map(x => x.toFixed(2)) + ')', pw.every((x, i) => Math.abs(x - pc[i]) < 0.04));
+  ok('колонки шире: ≥ 840 px (' + Math.round(document.querySelector('.hero .leads').getBoundingClientRect().width) + ')', innerWidth < 900 || document.querySelector('.hero .leads').getBoundingClientRect().width >= 840);
   const lb2 = document.querySelector('.hero .leads').getBoundingClientRect(), cb = document.querySelector('.hero-cta').getBoundingClientRect(), hb2 = h1.getBoundingClientRect();
   ok('колонки ближе к заголовку (' + Math.round(lb2.top - hb2.bottom) + ')', innerWidth < 900 || (lb2.top - hb2.bottom >= 24 && lb2.top - hb2.bottom <= 36));
   ok('кнопки дальше от колонок (' + Math.round(cb.top - lb2.bottom) + ')', innerWidth < 900 || cb.top - lb2.bottom >= 64);
-  ok('боковые поля у колонок ≥ 18% ширины (' + Math.round(lb2.left) + ')', innerWidth < 900 || lb2.left >= innerWidth * 0.18);
+  ok('боковые поля у колонок ≥ 14% ширины (' + Math.round(lb2.left) + ')', innerWidth < 900 || lb2.left >= innerWidth * 0.14);
   ok('кнопка «Как устроена программа»', t(document.querySelector('.hero .btn--ghost')) === 'Как устроена программа');
   const rows = [...document.querySelectorAll('.hero .chips')].map(u => [...u.children].map(t).join('|'));
   ok('два ряда чипов', rows.join(' / ') === 'Онлайн-буткэмп|Для подростков 13–17 лет|Старт 1 февраля 2027 / 12 человек на поток|14 часов занятий|1:1 личная сессия');
