@@ -797,6 +797,12 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .press-shot{display:block;aspect-ratio:16/9;background:#EDEDEA;overflow:hidden}
 .press-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .press-card:hover .press-shot img{transform:scale(1.025)}
+/* у видео — кнопка «play» по центру обложки */
+.press-shot--video{position:relative}
+.press-shot--video::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
+  background:rgba(255,255,255,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%2316161A'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s}
+.press-card:hover .press-shot--video::after{transform:scale(1.06)}
 .press-text{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px}
 .press-text small{font-size:13.5px;color:var(--ink-3)}
 .press-title{font:400 22px/1.28 var(--ui);letter-spacing:-.015em;text-wrap:balance}
@@ -808,10 +814,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .press-more small{font-size:12.5px;color:var(--ink-3)}
 @media (max-width:860px){
   .press{grid-template-columns:1fr}
-  .press-logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .press-logo{height:64px;padding:0 10px}
-  .press-logo img{width:calc(var(--w) * .72);max-height:30px}
-  #press-t-afisha img{width:100%}
+  .press-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .press-logo{height:60px;padding:0 8px}
+  .press-logo img{width:calc(var(--w) * .62);max-height:26px}
+  #press-t-afisha img,#press-t-practicum img{width:100%;max-height:none}
 }
-@media (max-width:480px){.press-text{padding:18px 18px 20px}.press-title{font-size:19px}.press-logo{height:56px;padding:0 8px}}
+@media (max-width:480px){.press-text{padding:18px 18px 20px}.press-title{font-size:19px}.press-logo{height:52px;padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.press-panel,.press-shot img,.press-card{transition:none!important}}
