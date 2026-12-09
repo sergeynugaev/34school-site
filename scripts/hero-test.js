@@ -16,6 +16,13 @@
   ok('первый абзац про AI и профессии', lead[0] === 'Месяц проектной работы, чтобы понять, как AI меняет мир и профессии. Участники собирают свой сайт, приложение, инструмент или игру и пробуют себя в разных ролях.');
   ok('второй абзац: Мы втроём', lead[1] === 'Мы втроём ведём каждую встречу, делимся перспективой и поддерживаем в том, что по-настоящему интересно.');
   ok('заголовок — Helvetica Neue', /^"?Helvetica Neue/.test(getComputedStyle(h1).fontFamily));
+  const rows = [...document.querySelectorAll('.hero .chips')].map(u => [...u.children].map(t).join('|'));
+  ok('два ряда чипов', rows.join(' / ') === 'Онлайн-буткэмп|Для подростков 13–17 лет|Старт 1 февраля 2027 / 12 человек на поток|14 часов занятий|1:1 личная сессия');
+  ok('плашек 12 мест / по 4 / 1:1 нет', !document.querySelector('.hero .stats, .hero .stat'));
+  const hb = document.querySelector('.hero').getBoundingClientRect(), ib = document.querySelector('.hero-inner').getBoundingClientRect(), navb = document.querySelector('.nav').getBoundingClientRect().bottom;
+  ok('первый экран на всю высоту окна (' + Math.round(hb.height) + ')', hb.height >= innerHeight - 1);
+  const mid = (navb + innerHeight) / 2, cmid = (ib.top + ib.bottom) / 2;
+  ok('текст по центру экрана (сдвиг ' + Math.round(cmid - mid) + ')', Math.abs(cmid - mid) < 40);
   const hero = document.querySelector('.hero'), band = hero.nextElementSibling;
   ok('сразу после первого экрана — «От создателей»', band && band.id === 'creators' && /^От создателей/i.test(t(band.querySelector('.creators-label'))));
   const items = band ? [...band.querySelectorAll('.creator')].map(e => t(e.querySelector('b')) + ' — ' + t(e.querySelector('span'))) : [];

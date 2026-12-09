@@ -376,3 +376,13 @@ i,em,cite,address{font-style:normal}
 @media (min-width:900px){.hero .leads + .hero-cta,.hero .leads ~ .hero-cta{margin-top:48px}}
 /* Бургер — только на телефоне; на десктопе есть ссылки в шапке */
 @media (min-width:861px){.burger,.menu-pop{display:none!important}}
+
+/* Первый экран: без плашек, текст по центру экрана, больше воздуха */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:112px 0 72px;box-sizing:border-box}
+.hero .hero-inner{width:100%}
+.hero .chips{margin-bottom:8px}
+.hero .chips--2{margin-bottom:28px}
+@media (min-width:900px){
+  .hero .leads{margin-top:44px}
+  .hero .leads ~ .hero-cta{margin-top:56px}
+}
