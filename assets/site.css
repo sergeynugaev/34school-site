@@ -400,10 +400,10 @@ i,em,cite,address{font-style:normal}
 .wchip-i{font-size:.9em;margin-right:.05em;font-variant-emoji:text}
 @media (max-width:720px){.hero{padding-top:96px;padding-bottom:56px}.hero .chips--2{margin-bottom:22px}}
 
-/* Чип «Для подростков»: плоский перелив медь — титан, без объёма */
-.chips li.chip-metal{color:#2A2320;background-color:#D9C4B8;
-  background-image:linear-gradient(115deg,#E2B79A 0%,#E8C6AE 18%,#D8C2C4 34%,#C3C8D4 50%,#B9CBCF 66%,#CBCED3 82%,#E2B79A 100%);
-  background-size:200% 100%;animation:petrol 12s ease-in-out infinite alternate;box-shadow:none}
+/* Чип «Для подростков»: плоский перелив — тёмная бронза, шоколад и Panasonic blue */
+.chips li.chip-metal{color:#F4ECE0;background-color:#3B2612;
+  background-image:linear-gradient(115deg,#3B2612 0%,#57400F 22%,#4A2E14 40%,#1F4FC4 62%,#2B5FD6 74%,#4A3A12 90%,#3B2612 100%);
+  background-size:220% 100%;animation:petrol 12s ease-in-out infinite alternate;box-shadow:none}
 @keyframes petrol{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){.chips li.chip-metal{animation:none}}
 @media (min-width:900px){.wchip{padding-top:calc(.08em - 1px)}}
@@ -415,3 +415,8 @@ i,em,cite,address{font-style:normal}
   .team::-webkit-scrollbar{display:none}
   .team .person{flex:0 0 min(82vw,320px);scroll-snap-align:start}
 }
+
+/* Команда: имя с фамилией мельче, роль — чип */
+.person h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.person .person-top{flex-direction:column;align-items:flex-start;gap:8px}
+.person .role{display:inline-block;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.14);color:#fff;font:500 12.5px/1.2 var(--ui);opacity:1;white-space:nowrap}
