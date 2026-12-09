@@ -509,3 +509,24 @@ i,em,cite,address{font-style:normal}
 .creators-list .creator-logo[src$="practicum.svg"]{width:66px}
 @media (max-width:720px){.creators-list .creator{--lb:60px;column-gap:14px}.creators-list .creator-logo{height:54px}
   .creators-list .creator-logo[src$="kruzhok.svg"]{width:54px}.creators-list .creator-logo[src$="stradarium.svg"]{width:47px}.creators-list .creator-logo[src$="stradayushchee.png"]{width:34px}.creators-list .creator-logo[src$="practicum.svg"]{width:56px}}
+/* creators v3: centred label, logo above description, links */
+.creators{border-top-color:rgba(22,22,26,.12);border-bottom-color:rgba(22,22,26,.12)}
+.creators-label{text-align:center;align-self:stretch;width:100%}
+.creators-list .creator{display:block}
+.creator-link{display:flex;flex-direction:column;align-items:center;gap:14px;height:100%;padding:18px 14px;border-radius:14px;color:inherit;text-decoration:none;text-align:center;transition:background-color .25s ease}
+a.creator-link:hover,a.creator-link:focus-visible{background:rgba(22,22,26,.045)}
+a.creator-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.creator-mark{display:flex;align-items:center;justify-content:center;height:60px;width:100%}
+.creators-list .creator-logo{grid-area:auto;margin:0;width:auto;max-width:100%;height:48px;object-fit:contain;object-position:center;mix-blend-mode:multiply}
+.creators-list .creator-logo[src$="kruzhok.svg"]{width:auto;height:42px}
+.creators-list .creator-logo[src$="stradarium.svg"]{width:auto;height:54px}
+.creators-list .creator-logo[src$="stradayushchee-h.png"]{width:auto;height:40px}
+.creators-list .creator-logo[src$="practicum.svg"]{width:auto;height:56px}
+.creator-desc{font-size:16px;line-height:1.35;color:var(--ink-2);max-width:22ch}
+@media (min-width:1000px){.creators-list{gap:8px 16px}}
+@media (max-width:720px){.creators-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.creator-link{padding:14px 8px;gap:10px}.creator-desc{font-size:14.5px}
+  .creator-mark{height:50px}
+  .creators-list .creator-logo[src$="kruzhok.svg"]{height:36px}.creators-list .creator-logo[src$="stradarium.svg"]{height:46px}.creators-list .creator-logo[src$="stradayushchee-h.png"]{height:30px}.creators-list .creator-logo[src$="practicum.svg"]{height:48px}}
+a.creator-link:hover,a.creator-link:focus-visible{background:rgba(22,22,26,.06)}
+.creator-mark{height:64px}
+.creators-list .creator-logo[src$="practicum.svg"]{height:64px}
