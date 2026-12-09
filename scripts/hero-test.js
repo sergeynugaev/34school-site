@@ -49,7 +49,7 @@
   const hero = document.querySelector('.hero'), band = hero.nextElementSibling;
   ok('сразу после первого экрана — «От создателей»', band && band.id === 'creators' && /^От создателей/i.test(t(band.querySelector('.creators-label'))));
   const items = band ? [...band.querySelectorAll('.creator')].map(e => t(e.querySelector('b')) + ' — ' + t(e.querySelector('span'))) : [];
-  ok('три проекта: ' + items.length, items.join('|') === 'Кружок — Обучили 400+ подростков 13–17 лет|Страдариум — 50 000+ прошедших курсы|Страдающее Средневековье — Медиа-проект, 1 000 000+ подписчиков');
+  ok('четыре проекта: ' + items.length, items.join('|') === 'Кружок — Обучили 400+ подростков 13–17 лет|Страдариум — 50 000+ прошедших курсы|Страдающее Средневековье — Медиа-проект, 1 000 000+ подписчиков|Яндекс Практикум — 20 000+ человек получили новую IT-профессию');
   const team = band && band.nextElementSibling;
   ok('дальше блок про нас', team && team.id === 'team');
   ok('он открывается текстом про программы', t(team && team.querySelector('h2')) === 'Делали образовательные программы для онлайн-платформ, школ, музеев и университетов');
