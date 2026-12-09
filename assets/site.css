@@ -490,3 +490,12 @@ i,em,cite,address{font-style:normal}
 @media (min-width:721px){.creators-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}}
 @media (min-width:1000px){.creators-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px}}
 @media (min-width:1000px){.creators-inner{flex-direction:column;align-items:stretch;gap:18px}.creators-list{width:100%}}
+
+/* Логотипы проектов в «От создателей»: общая коробка 80px, логотип прижат к низу; ширина подобрана, чтобы по весу они были ровными */
+.creator-logo{display:block;height:80px;width:64px;margin-bottom:12px;object-fit:contain;object-position:left bottom}
+.creator-logo[src$="kruzhok.svg"]{width:72px}
+.creator-logo[src$="stradarium.svg"]{width:64px}
+.creator-logo[src$="stradayushchee.png"]{width:46px}
+.creator-logo[src$="practicum.svg"]{width:72px}
+@media (max-width:720px){.creator-logo{height:64px;margin-bottom:8px;transform-origin:left bottom}
+  .creator-logo[src$="kruzhok.svg"]{width:58px}.creator-logo[src$="stradarium.svg"]{width:51px}.creator-logo[src$="stradayushchee.png"]{width:37px}.creator-logo[src$="practicum.svg"]{width:58px}}

@@ -6,6 +6,9 @@
   const pr = cr.find(x => t(x.querySelector('b')) === 'Яндекс Практикум');
   ok('в «От создателей» есть Яндекс Практикум', !!pr);
   ok('подпись Практикума про 20 000+ и IT-профессию', pr && /20 000\+ .*новую IT-профессию/.test(t(pr.querySelector('span'))));
+  const imgs = cr.map(x => x.querySelector('img.creator-logo'));
+  ok('у каждого проекта логотип', cr.length === 4 && imgs.every(i => i && i.complete && i.naturalWidth > 0 && i.alt === ''));
+  ok('логотипы одной высоты и над названием', imgs.every(i => i && Math.abs(i.getBoundingClientRect().height - imgs[0].getBoundingClientRect().height) < 1 && i.getBoundingClientRect().bottom <= i.parentElement.querySelector('b').getBoundingClientRect().top));
   const cl = [...document.querySelectorAll('#team .clients-list .client')];
   const names = cl.map(t);
   ok('в клиентах нет Практикума', !names.some(n => /Практикум/.test(n)));
