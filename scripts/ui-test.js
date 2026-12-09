@@ -3,7 +3,7 @@
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const wait = ms => new Promise(x => setTimeout(x, ms));
   const h1 = document.querySelector('h1');
-  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Месяц, чтобы понять, куда двигаться');
+  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Помогаем подросткам найти свой интерес и то, куда двигаться');
   const w = document.querySelector('.nav .brand');
   ok('логотип 3/4 School — SVG', w && !!w.querySelector('svg.logo'));
   const lead = document.querySelector('.hero .lead');
