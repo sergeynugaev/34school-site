@@ -11,6 +11,7 @@
   ok('«Подать заявку» чёрная с белым текстом', s.backgroundColor === 'rgb(22, 22, 26)' && s.color === 'rgb(255, 255, 255)');
   const g = document.querySelector('.hero .btn--ghost'), gs = cs(g);
   ok('«Как устроена программа» — liquid glass', blur(gs) && /conic-gradient/.test(cs(g, '::after').backgroundImage) && (rgba(gs.backgroundColor)[3] ?? 1) < 0.8);
+  scrollTo(0, 500); await new Promise(x => setTimeout(x, 900)); // наверху плашки шапки нет, проверяем стекло после скролла
   for (const sel of ['.nav', '.menu-pop', '.person-info']) {
     const el = document.querySelector(sel);
     ok('liquid glass: ' + sel, el && blur(cs(el)) && /conic-gradient/.test(cs(el, '::after').backgroundImage));

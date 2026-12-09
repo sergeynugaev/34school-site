@@ -16,9 +16,15 @@
   scrollTo(0, 0); await wait(900);
   ok('наверху: Welcome to the видно', lw() > 80 && op(lead) > 0.9);
   const sch = brand.querySelector('.brand-school'); const sw = () => sch ? sch.getBoundingClientRect().width : 0;
-  ok('наверху: SCHOOL скрыто', sch && op(sch) < 0.1);
+  ok('наверху: SCHOOL видно', sch && op(sch) > 0.9);
   const nb = nav.getBoundingClientRect();
-  ok('наверху: «Welcome to the 3/4» по центру шапки (на широком экране)', innerWidth <= 860 || Math.abs((lead.getBoundingClientRect().left + q.getBoundingClientRect().right) / 2 - (nb.left + nb.width / 2)) < 6);
+  const mid = () => Math.abs((lead.getBoundingClientRect().left + sch.getBoundingClientRect().right) / 2 - (nb.left + nb.width / 2));
+  ok('наверху: «Welcome to the 3/4 school» по центру (и на телефоне)', mid() < 6);
+  const ns = getComputedStyle(nav), alpha = c => { const m = c.match(/[\d.]+/g) || []; return m.length > 3 ? +m[3] : (m.length ? 1 : 0); };
+  const cta = nav.querySelector('.nav-cta'), bur = nav.querySelector('.burger');
+  const hidden = el => !el || getComputedStyle(el).display === 'none' || getComputedStyle(el).visibility === 'hidden' || op(el) < 0.05;
+  ok('наверху: стеклянной плашки нет', alpha(ns.backgroundColor) < 0.05 && ns.boxShadow === 'none' && +getComputedStyle(nav, '::after').opacity < 0.05);
+  ok('наверху: кнопок нет', hidden(cta) && hidden(bur));
   ok('наверху: навигация скрыта', op(links) < 0.1 && getComputedStyle(links).pointerEvents === 'none');
   ok('в первом экране нет второго приветствия', !document.querySelector('.hero .welcome'));
   scrollTo(0, 400); await wait(800);
@@ -26,6 +32,10 @@
   ok('блок не меняет ширину (без перестройки)', brand.offsetWidth === bw0);
   ok('после скролла: SCHOOL появилось вплотную к 3/4', sw() > 40 && op(sch) > 0.9 && sch.getBoundingClientRect().left - q.getBoundingClientRect().right < 2);
   ok('после скролла: 3/4 school у левого края', q.getBoundingClientRect().left - nav.getBoundingClientRect().left < 30);
+  const ns2 = getComputedStyle(nav);
+  ok('после скролла: стеклянная плашка видна', alpha(ns2.backgroundColor) > 0.3 && +getComputedStyle(nav, '::after').opacity > 0.9);
+  ok('после скролла: кнопка заявки видна', !hidden(cta) && getComputedStyle(cta).pointerEvents !== 'none');
+  ok('после скролла: бургер виден (на узком экране)', innerWidth > 860 || !hidden(bur));
   ok('после скролла: навигация видна (на широком экране)', innerWidth < 860 || (op(links) > 0.9 && getComputedStyle(links).pointerEvents !== 'none'));
   ok('ссылка-логотип ведёт наверх', brand.getAttribute('href') === '#top');
   scrollTo(0, 0); await wait(150);
@@ -33,6 +43,7 @@
   ok('обратно: Welcome проявляется не сразу (пока за краем шапки)', op(lead) < 0.15 || lead.getBoundingClientRect().left >= nl);
   await wait(950);
   ok('вернулись наверх: Welcome снова видно', op(lead) > 0.9);
-  ok('вернулись наверх: снова по центру (на широком экране)', innerWidth <= 860 || Math.abs((lead.getBoundingClientRect().left + q.getBoundingClientRect().right) / 2 - (nb.left + nb.width / 2)) < 6);
+  ok('вернулись наверх: снова по центру', mid() < 6);
+  ok('вернулись наверх: плашка и кнопки снова скрыты', alpha(getComputedStyle(nav).backgroundColor) < 0.05 && hidden(cta) && hidden(bur));
   return r;
 })()
