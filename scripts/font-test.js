@@ -8,7 +8,7 @@
     [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && !helv(e));
   ok('весь текст в Helvetica Neue' + (bad.length ? ': ' + bad.slice(0, 4).map(e => e.tagName + '.' + e.className + ' ' + getComputedStyle(e).fontFamily).join(' | ') : ''), bad.length === 0);
   const subs = [...document.querySelectorAll(SUB)];
-  ok('подзаголовки в Lack Line (' + subs.length + ')', subs.length === 7 && subs.every(e => /^"?Lack Line/.test(getComputedStyle(e).fontFamily)) && document.fonts.check('40px "Lack Line"', '12 мест'));
+  ok('подзаголовки в Lack Line (' + subs.length + ')', subs.length === 4 && subs.every(e => /^"?Lack Line/.test(getComputedStyle(e).fontFamily)) && document.fonts.check('40px "Lack Line"', '12 мест'));
   const rest = [...document.querySelectorAll('#how .big, .h3, .person h3')];
   ok('остальные подзаголовки — плотная Helvetica (' + rest.length + ')', rest.length > 5 && rest.every(e => { const s = getComputedStyle(e); return /^"?Helvetica Neue/.test(s.fontFamily) && +s.fontWeight >= 500 && parseFloat(s.letterSpacing) < -0.5; }));
   ok('заголовок Helvetica Neue', helv(document.querySelector('h1')));

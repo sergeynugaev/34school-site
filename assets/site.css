@@ -354,3 +354,15 @@ i,em,cite,address{font-style:normal}
 .brand{align-items:center}
 .foot-logo{display:inline-block;color:var(--ink)}.foot-logo .logo{height:34px}
 @media (max-width:720px){.nav .logo{height:24px}}
+
+/* Полоса «От создателей» сразу после первого экрана */
+.creators{background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.creators-inner{display:flex;align-items:center;gap:20px 56px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
+.creators-label{margin:0;font:600 13px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.creators-list{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+.creator{display:flex;flex-direction:column;gap:4px}
+.creator b{font:600 18px/1.2 var(--ui);letter-spacing:-.015em;color:var(--ink)}
+.creator span{font-size:16px;line-height:1.3;color:var(--ink-2)}
+@media (max-width:720px){.creators-inner{flex-direction:column;align-items:flex-start;gap:18px}.creators-list{flex-direction:column;gap:14px}}
+/* Блок про нас: список, для кого делали программы */
+.clients-list{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 44px;font-size:15px;color:var(--ink-3)}
