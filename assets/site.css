@@ -814,10 +814,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .press-more small{font-size:12.5px;color:var(--ink-3)}
 @media (max-width:860px){
   .press{grid-template-columns:1fr}
-  .press-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .press-logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .press-logo{height:60px;padding:0 8px}
-  .press-logo img{width:calc(var(--w) * .62);max-height:26px}
-  #press-t-afisha img,#press-t-practicum img{width:100%;max-height:none}
+  .press-logo img{width:calc(var(--w) * .7);max-height:28px}
+  #press-t-practicum img{width:100%;max-height:none}
 }
 @media (max-width:480px){.press-text{padding:18px 18px 20px}.press-title{font-size:19px}.press-logo{height:52px;padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.press-panel,.press-shot img,.press-card{transition:none!important}}
