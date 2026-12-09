@@ -533,3 +533,14 @@ a.creator-link:hover,a.creator-link:focus-visible{background:rgba(22,22,26,.06)}
 .person p.bio + p.bio{margin-top:8px}
 .creators-list .creator-logo[src$="practicum-h.svg"]{width:auto;height:26px}
 @media (max-width:720px){.creators-list .creator-logo[src$="practicum-h.svg"]{height:20px}}
+/* creators: liquid glass on hover */
+a.creator-link{position:relative;isolation:isolate}
+a.creator-link:hover,a.creator-link:focus-visible{background:transparent}
+a.creator-link::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background-color:rgba(255,255,255,.55);background-image:linear-gradient(-75deg,rgba(255,255,255,.1),rgba(255,255,255,.45),rgba(255,255,255,.1));
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 1px 4px rgba(255,255,255,.9),inset 0 -4px 4px rgba(255,255,255,.6),inset 0 0 18px rgba(200,204,216,.55),0 14px 32px -20px rgba(22,22,40,.3)}
+a.creator-link::after{content:"";position:absolute;inset:-.5px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:conic-gradient(from -75deg,rgba(0,0,0,.22),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 94%,rgba(0,0,0,.22)),linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-visible::before,a.creator-link:focus-visible::after{opacity:1}

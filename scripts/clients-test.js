@@ -1,5 +1,6 @@
 // «От создателей» и список клиентов. Вставить в консоль. Ожидается: все PASS.
 (async () => {
+  const cl_names = () => [...document.querySelectorAll('#team .clients-list .client')].map(e => e.textContent.trim());
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const t = e => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const cr = [...document.querySelectorAll('#creators .creator')];
@@ -16,6 +17,10 @@
   const urls = ['https://kruzhok.io/', 'https://stradarium.ru/', 'https://www.instagram.com/medieval_suffering/', 'https://practicum.yandex.ru/'];
   ok('каждый проект — ссылка в новой вкладке', cr.every((x, k) => { const a = x.querySelector('a.creator-link'); return a && a.href === urls[k] && a.target === '_blank' && /noopener/.test(a.rel); }));
   ok('Практикум — горизонтальный логотип', /practicum-h\.svg/.test(cr[3].querySelector('img').src) && cr[3].querySelector('img').naturalWidth > cr[3].querySelector('img').naturalHeight * 4);
+  const ln = document.querySelector('#creators a.creator-link');
+  const hov = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules]; } catch (e) { return []; } }).filter(q => q.selectorText && /creator-link:hover::(before|after)/.test(q.selectorText));
+  ok('ховер проектов — liquid glass: стеклянный ободок появляется при наведении', /conic-gradient/.test(getComputedStyle(ln, '::after').backgroundImage) && getComputedStyle(ln, '::after').opacity === '0' && hov.some(q => q.style.opacity === '1'));
+  ok('в клиентах Harbour.Space Institute', cl_names().includes('Harbour.Space Institute') && !cl_names().includes('Harbour.Space University'));
   const lab = document.querySelector('#creators .creators-label');
   ok('заголовок по центру', getComputedStyle(lab).textAlign === 'center' && Math.abs((lab.getBoundingClientRect().left + lab.getBoundingClientRect().right) / 2 - innerWidth / 2) < 2);
   const bc = getComputedStyle(document.querySelector('#creators')).borderTopColor.match(/[\d.]+/g).map(Number);
