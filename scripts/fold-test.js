@@ -8,7 +8,7 @@
   const lh = parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight);
   const h1b = document.querySelector('h1').getBoundingClientRect();
   const lb = document.querySelector('.hero .leads, .hero .lead').getBoundingClientRect();
-  ok(tag + ': воздух над колонками ≥ 32 (' + Math.round(lb.top - h1b.bottom) + ')', W < 900 || lb.top - h1b.bottom >= 32);
+  ok(tag + ': воздух над колонками ≥ 24 (' + Math.round(lb.top - h1b.bottom) + ')', W < 900 || lb.top - h1b.bottom >= 24);
   ok(tag + ': воздух под колонками ≥ 44 (' + Math.round(cta.top - lb.bottom) + ')', W < 900 || cta.top - lb.bottom >= 44);
   const bg = document.querySelector('.burger');
   ok(tag + ': бургер только на телефоне', W < 861 ? bg.offsetWidth > 0 : getComputedStyle(bg).display === 'none');

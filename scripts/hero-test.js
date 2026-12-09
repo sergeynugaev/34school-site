@@ -16,6 +16,15 @@
   ok('первый абзац про AI и профессии', lead[0] === 'Месяц проектной работы, чтобы понять, как AI меняет мир и профессии. Участники собирают свой сайт, приложение, инструмент или игру и пробуют себя в разных ролях.');
   ok('второй абзац: Мы втроём', lead[1] === 'Мы втроём ведём каждую встречу, делимся перспективой и поддерживаем в том, что по-настоящему интересно.');
   ok('заголовок — Helvetica Neue', /^"?Helvetica Neue/.test(getComputedStyle(h1).fontFamily));
+  const it = [...document.querySelectorAll('.hero .lead .ital')];
+  ok('сайт, приложение, инструмент, игру — антиквой italic', it.map(t).join('|') === 'сайт|приложение|инструмент|игру' && it.every(e => { const s = getComputedStyle(e); return /Source Serif/.test(s.fontFamily) && s.fontStyle === 'italic'; }) && document.fonts.check('italic 20px "Source Serif 4"', 'сайт'));
+  const lfs = parseFloat(getComputedStyle(document.querySelector('.hero .lead')).fontSize);
+  ok('текст колонок 19–21 px (' + lfs + ')', innerWidth < 900 || (lfs >= 19 && lfs <= 21));
+  const lb2 = document.querySelector('.hero .leads').getBoundingClientRect(), cb = document.querySelector('.hero-cta').getBoundingClientRect(), hb2 = h1.getBoundingClientRect();
+  ok('колонки ближе к заголовку (' + Math.round(lb2.top - hb2.bottom) + ')', innerWidth < 900 || (lb2.top - hb2.bottom >= 24 && lb2.top - hb2.bottom <= 36));
+  ok('кнопки дальше от колонок (' + Math.round(cb.top - lb2.bottom) + ')', innerWidth < 900 || cb.top - lb2.bottom >= 64);
+  ok('боковые поля у колонок ≥ 18% ширины (' + Math.round(lb2.left) + ')', innerWidth < 900 || lb2.left >= innerWidth * 0.18);
+  ok('кнопка «Как устроена программа»', t(document.querySelector('.hero .btn--ghost')) === 'Как устроена программа');
   const rows = [...document.querySelectorAll('.hero .chips')].map(u => [...u.children].map(t).join('|'));
   ok('два ряда чипов', rows.join(' / ') === 'Онлайн-буткэмп|Для подростков 13–17 лет|Старт 1 февраля 2027 / 12 человек на поток|14 часов занятий|1:1 личная сессия');
   ok('плашек 12 мест / по 4 / 1:1 нет', !document.querySelector('.hero .stats, .hero .stat'));
