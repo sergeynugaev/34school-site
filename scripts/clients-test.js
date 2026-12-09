@@ -35,8 +35,7 @@
   ok('в клиентах нет Практикума', !names.some(n => /Практикум/.test(n)));
   ok('в клиентах есть Strelka Institute и Учитель для России', names.includes('Strelka Institute') && names.includes('Учитель для России'));
   const cs = cl.map(e => getComputedStyle(e));
-  ok('клиенты — чипы с обводкой и скруглением', cl.length >= 8 && cs.every(s => parseFloat(s.borderTopWidth) >= 1 && parseFloat(s.borderTopLeftRadius) >= 5 && s.backgroundColor === 'rgba(0, 0, 0, 0)'));
-  ok('обводки разного цвета', new Set(cs.map(s => s.borderTopColor)).size >= 5);
+  ok('клиенты — стеклянные чипы со скруглением', cl.length >= 8 && cs.every(s => parseFloat(s.borderTopLeftRadius) >= 5 && s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.boxShadow !== 'none'));
   ok('страница не скроллится вбок', document.documentElement.scrollWidth === innerWidth);
   return r;
 })()

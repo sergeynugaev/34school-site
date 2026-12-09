@@ -29,7 +29,7 @@ for css in re.findall(r'href="([^"]+\.css)"', src):
     if os.path.exists(p):
         for ref in re.findall(r'url\(([^)]+)\)', open(p).read()):
             ref = ref.strip('\'"')
-            if not ref.startswith(('data:', 'http')) and not os.path.exists(os.path.join(os.path.dirname(p), ref)):
+            if not ref.startswith(('data:', 'http', '#')) and not os.path.exists(os.path.join(os.path.dirname(p), ref)):
                 fails.append(f'нет файла из CSS: {ref}')
 for m in re.finditer(r'<form\b[^>]*>', src):
     if 'method="post"' not in m.group(0): fails.append('форма без method="post" (без JS данные уйдут в URL)')

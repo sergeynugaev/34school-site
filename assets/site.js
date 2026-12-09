@@ -236,18 +236,10 @@
 // Правила: список сначала свёрнут, пояснение каждого пункта скрыто спойлером: открывается при наведении на пункт, по клику или тапу остаётся открытым.
 (function () {
   'use strict';
-  var section = document.getElementById('rules');
+  var section = document.querySelector('.section--rules');
   if (!section) return;
   section.classList.add('has-spoilers');
 
-  // Пока тёмная секция под шапкой, убираем светлую дымку верхнего размытия.
-  function underHeader() {
-    var r = section.getBoundingClientRect();
-    document.documentElement.classList.toggle('over-dark', r.top < 60 && r.bottom > 60);
-  }
-  window.addEventListener('scroll', underHeader, { passive: true });
-  window.addEventListener('resize', underHeader);
-  underHeader();
 
   // Спойлер как в Telegram: облако мелких частиц, каждая летит в свою сторону, вспыхивает и гаснет.
   // При открытии частицы разлетаются от точки касания, текст проявляется.
@@ -259,7 +251,7 @@
   function spawn(it, p, fresh) {
     var r = it.rects[0], k = Math.random() * it.area, i;
     for (i = 0; i < it.rects.length; i++) { r = it.rects[i]; k -= r.w * r.h; if (k <= 0) break; }
-    var a = Math.random() * 6.2832, v = 3 + Math.random() * 11;
+    var a = Math.random() * 6.2832, v = 2 + Math.random() * 4; // пыльца держится у самой строки
     p.x = r.x + Math.random() * r.w; p.y = r.y + Math.random() * r.h;
     p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v;
     p.px = 0; p.py = 0;
@@ -339,7 +331,7 @@
       var oy = e && e.clientY != null ? e.clientY - box.top : it.h / 2;
       it.ps.forEach(function (p) {
         var dx = p.x - ox, dy = p.y - oy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var f = 260 * Math.exp(-d / 160) + 40;
+        var f = 110 * Math.exp(-d / 120) + 18;
         p.px = dx / d * f; p.py = dy / d * f;
         p.max = Math.max(p.max, p.t + 0.2 + Math.random() * 0.3);
       });
@@ -397,4 +389,106 @@
     fold._t = setTimeout(function () { fold.style.maxHeight = ''; fold.classList.remove('is-moving'); }, 650);
     if (!open) section.scrollIntoView({ block: 'start' });
   });
+})();
+
+// Форматы проектов: чипы-переключатели и плашка с ответом
+(function () {
+  var pick = document.querySelector('.pick');
+  if (!pick) return;
+  var tabs = [].slice.call(pick.querySelectorAll('.pick-tab'));
+  var panels = [].slice.call(pick.querySelectorAll('.pick-panel'));
+  var ind = pick.querySelector('.pick-ind');
+  var cur = 0;
+  function place() {
+    var t = tabs[cur];
+    ind.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+    ind.style.width = t.offsetWidth + 'px';
+    ind.style.height = t.offsetHeight + 'px';
+  }
+  function select(i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === cur;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].classList.toggle('is-on', on);
+    });
+    place();
+    if (focus) tabs[cur].focus();
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { select(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(cur - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+    });
+  });
+  pick.classList.add('is-js');
+  ind.style.transition = 'none';
+  select(0);
+  void ind.offsetWidth;
+  ind.style.transition = '';
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+
+// Вопросы и правила: большой переключатель над секцией
+(function () {
+  var section = document.querySelector('.section--rules');
+  var seg = section && section.querySelector('.seg');
+  if (!seg) return;
+  var tabs = [].slice.call(seg.querySelectorAll('.seg-tab'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var ind = seg.querySelector('.seg-ind');
+  var cur = 0;
+  function place() {
+    var t = tabs[cur];
+    ind.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+    ind.style.width = t.offsetWidth + 'px';
+    ind.style.height = t.offsetHeight + 'px';
+  }
+  function select(i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === cur;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].classList.toggle('is-on', on);
+    });
+    place();
+    if (focus) tabs[cur].focus();
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { select(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(cur - 1, true); }
+    });
+  });
+  // Ссылки #faq и #rules ведут в одну секцию и включают нужную вкладку.
+  function byHash(scroll) {
+    var h = location.hash;
+    if (h !== '#rules' && h !== '#faq') return;
+    select(h === '#rules' ? 1 : 0);
+    if (scroll) section.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#rules"],a[href="#faq"]');
+    if (!a) return;
+    select(a.getAttribute('href') === '#rules' ? 1 : 0);
+    if (a.getAttribute('href') === '#rules') { e.preventDefault(); history.pushState(null, '', '#rules'); section.scrollIntoView({ block: 'start' }); }
+  });
+  window.addEventListener('hashchange', function () { byHash(true); });
+  section.classList.add('is-tabs');
+  ind.style.transition = 'none';
+  select(0);
+  byHash(location.hash === '#rules');
+  void ind.offsetWidth;
+  ind.style.transition = '';
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();

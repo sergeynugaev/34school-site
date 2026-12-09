@@ -23,6 +23,8 @@ p{margin:0}
 .container{max-width:1180px;margin:0 auto;padding:0 24px}
 .section{padding:112px 0;position:relative}
 .section--tight{padding:72px 0}
+/* Там, где нижний отступ одной светлой секции встречается с верхним отступом следующей, верхний ужимаем, чтобы не было дыры */
+.section:not(.section--rules) + .section:not(.section--rules){padding-top:28px}
 .eyebrow{font-size:15px;color:var(--ink-3);margin-bottom:16px}
 .h1{font-size:clamp(36px,5.2vw,70px);line-height:1.02;letter-spacing:-.04em}
 .h1 em{font-style:normal;color:var(--accent)}
@@ -133,36 +135,25 @@ p{margin:0}
 .step b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 
 /* Правила */
-.rules{margin-top:48px;columns:2;column-gap:56px}
+.rules{margin-top:48px;columns:3;column-gap:48px}
+@media (max-width:1000px){.rules{columns:2}}
 @media (max-width:760px){.rules{columns:1}}
 .rules li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
 .rules li b{color:var(--ink);font-weight:500}
 .rules{list-style:none;padding:0}
 /* Правила: свой фон, список сначала свёрнут, пояснения под спойлером как в Telegram */
-.section--rules{--night:#121217;padding:128px 0;color:rgba(255,255,255,.72);background:var(--night);clip-path:inset(0)}
-/* Параллакс: тёмный слой со свечением прибит к окну, секция — прорезь в светлой странице, через которую он виден */
-.section--rules::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--night);
-  background-image:
-    radial-gradient(55% 60% at 0 0,rgba(249,207,222,.5),rgba(179,169,219,.2) 55%,rgba(18,18,23,0)),
-    radial-gradient(55% 60% at 100% 100%,rgba(171,217,255,.5),rgba(140,150,230,.2) 55%,rgba(18,18,23,0)),
-    radial-gradient(36% 40% at 100% 0,rgba(255,248,191,.2),rgba(18,18,23,0)),
-    radial-gradient(36% 40% at 0 100%,rgba(179,169,219,.26),rgba(18,18,23,0))}
-/* Тень от краёв светлой страницы: блок лежит под ней */
-.section--rules::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  box-shadow:inset 0 22px 36px -22px rgba(0,0,0,.75),inset 0 -22px 36px -22px rgba(0,0,0,.75)}
-.section--rules .eyebrow{color:rgba(255,255,255,.55)}
-.section--rules .h2{color:#fff}
-.section--rules .rules li{color:rgba(255,255,255,.72);border-bottom:0}
-.section--rules .rules li b{color:#fff}
-.section--rules .rules-more,.section--rules .rules-more:hover{color:#fff}
-.section--rules .rules-more{background-color:rgba(255,255,255,.1)}
-.section--rules .rules-more:hover{background-color:rgba(255,255,255,.18)}
-@media (max-width:760px){.section--rules{padding:96px 0}}
+.section--rules{position:relative;overflow:hidden}
+/* бежевый шар с шумом на фоне, как у знаков в блоке про проект */
+.section--rules::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,130%);height:min(900px,110%);transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+  background:url(noise.svg) 0 0/160px 160px,#D6B98F;background-blend-mode:soft-light;opacity:.38;
+  -webkit-mask-image:radial-gradient(closest-side,#000 0%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0%,transparent 100%)}
+.section--rules .rules li{border-bottom:0}
 .rules-fold{margin-top:48px;transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
 .rules-fold .rules{margin-top:0}
-.rules-fold.is-collapsed{max-height:272px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 .rules-fold.is-moving{overflow:hidden}
-@media (max-width:760px){.rules-fold.is-collapsed{max-height:340px}}
+/* сворачиваем список только на телефоне: в три столбца он и так короткий */
+@media (max-width:760px){.rules-fold.is-collapsed{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}}
+@media (min-width:761px){.rules-more{display:none!important}}
 .rules-more{margin-top:28px;cursor:pointer}
 .has-spoilers .rules li{position:relative;cursor:pointer}
 .has-spoilers .spoiler{color:transparent;transition:color .35s ease}
@@ -293,7 +284,7 @@ p{margin:0}
   transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.3,.5,1),visibility 0s linear .4s}
 .menu-pop.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.3,.5,1),visibility 0s}
 .menu-pop nav{display:flex;flex-direction:column}
-.menu-pop a:not(.btn){display:block;padding:11px 16px;border-radius:16px;font:400 19px/1.25 var(--ui);letter-spacing:-.01em;color:var(--ink);text-decoration:none;
+.menu-pop a:not(.btn){display:block;padding:11px 16px;border-radius:16px;font:500 16px/1.25 var(--ui);color:var(--ink);text-decoration:none;
   opacity:0;transform:translateY(-6px);transition:background .2s,opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .menu-pop a:not(.btn):hover,.menu-pop a:not(.btn):focus-visible{background:rgba(22,22,26,.05);color:var(--ink)}
 .menu-pop .btn{margin-top:8px;opacity:0;transition:opacity .3s .3s}
@@ -431,9 +422,9 @@ i,em,cite,address{font-style:normal}
 .hero .h1{font-size:clamp(35px,calc(4.4vw + 1px),61px)}
 /* Акцент в лиде: прозрачные чипы с обводкой и значком */
 .wchip{display:inline;padding:.08em .42em;border:1px solid rgba(22,22,26,.28);border-radius:.45em;line-height:inherit;color:inherit;white-space:nowrap;background:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.wchip--pink{border-color:#F79C9C}
 .wchip--wrap{white-space:normal}
 .wchip-i{font-size:.9em;margin-right:.05em;font-variant-emoji:text}
+.wchip-i--end{margin:0 0 0 .05em}
 @media (max-width:720px){.hero{padding-top:96px;padding-bottom:56px}.hero .chips--2{margin-bottom:22px}}
 
 /* Чип «Для подростков»: плоский перелив — тёмная бронза, шоколад и Panasonic blue */
@@ -464,21 +455,21 @@ i,em,cite,address{font-style:normal}
 .band:first-child{margin-top:0}
 .band:nth-child(2n){--tilt:.4deg}
 .band:nth-child(3n){--tilt:-.25deg}
-.band::before{content:"";position:absolute;inset:-6px -6vw;background:var(--band);transform:rotate(var(--tilt));box-shadow:0 -12px 26px -10px rgba(22,22,40,.3);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.band::before{content:"";position:absolute;inset:-6px -6vw;background:var(--band);transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .band:hover::before{transform:rotate(var(--tilt)) translateY(-4px)}
 /* Последнюю полосу обрезает «лист» цвета страницы, как остальные обрезает следующая полоса */
 .prog::after{content:"";position:absolute;left:-6vw;right:-6vw;top:100%;height:64px;margin-top:-14px;background:var(--bg);transform:rotate(.3deg);box-shadow:0 -12px 26px -10px rgba(22,22,40,.3);pointer-events:none}
-.band--grey{--band:#E2E2DF}
-.band--pink{--band:#F9CFDE}
+.band--grey{--band:#DCE0E1}
+.band--pink{--band:#EFB5A6}
 .band--yellow{--band:#FFF8BF}
-.band--blue{--band:#ABD9FF}
-.band--violet{--band:#B3A9DB}
+.band--blue{--band:#8CAECB}
+.band--violet{--band:#8B8D7B}
 .band--coral{--band:#FF7466}
 .band--white{--band:#FFFFFF}
 .band > .container{position:relative}
 .band-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
 .band-row:first-child{padding-top:22px}
-.band-title{font:400 clamp(30px,3.5vw,46px)/1.04 var(--antiqua);letter-spacing:-.015em;text-wrap:balance}
+.band-title{font:700 clamp(28px,3.3vw,44px)/1 var(--ui);letter-spacing:-.035em;text-transform:lowercase;text-wrap:balance}
 .band-title button{all:unset;cursor:pointer}
 .band-title button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
 .band-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:start;padding-top:5px;font-size:15px;line-height:1.2;letter-spacing:0;color:var(--ink)}
@@ -543,15 +534,7 @@ i,em,cite,address{font-style:normal}
 
 /* Клиенты — прозрачные чипы с цветной обводкой (палитра: олива, бирюза, коралл, красный, синий, зелёный, горчица, бронза) */
 .clients-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 10px;margin:24px 0 44px;font-size:15px;color:var(--ink)}
-.client{padding:.18em .6em;border:1.5px solid var(--c,#6E6A1E);border-radius:.45em;background:transparent;line-height:1.3;white-space:nowrap}
-.client:nth-child(8n+1){--c:#7A7420}
-.client:nth-child(8n+2){--c:#4FA39A}
-.client:nth-child(8n+3){--c:#E7837B}
-.client:nth-child(8n+4){--c:#E24A2C}
-.client:nth-child(8n+5){--c:#4A8FE0}
-.client:nth-child(8n+6){--c:#1F6B4A}
-.client:nth-child(8n+7){--c:#D9A92E}
-.client:nth-child(8n+8){--c:#6B4423}
+.client{padding:.18em .6em;border:1.5px solid transparent;border-radius:.45em;background:transparent;line-height:1.3;white-space:nowrap}
 
 /* «От создателей»: четыре проекта в одну строку на десктопе, по два на планшете */
 @media (min-width:721px){.creators-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}}
@@ -667,3 +650,80 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 @media (min-width:721px){.hero::before{top:-610px;filter:blur(100px);opacity:.3}}
 /* Заголовки и подзаголовки — везде одинаковый межстрочный 1 (перекрывает локальные значения в блоках) */
 h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
+
+/* Знаки форматов в «Как всё устроено»: строки-плашки одного кегля, сложенные ступеньками (реф. Guan Shanyue Art Museum) */
+/* Форматы проектов: пять чипов-переключателей и плашка с ответом */
+.pick{margin-top:64px;scroll-margin-top:120px;display:flex;flex-direction:column;align-items:center}
+.pick-tabs{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
+.pick-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:.62em 1.05em;border-radius:999px;
+  font:500 19px/1.2 var(--ui);letter-spacing:-.02em;color:var(--ink-3);white-space:nowrap;transition:color .25s}
+.pick-tab:hover,.pick-tab.is-on{color:var(--ink)}
+/* Safari: пока едет «пилюля», он переносит соседние кнопки на отдельные слои и текст сдвигается на долю пикселя.
+   Держим кнопки и пилюлю на своих слоях постоянно, чтобы при переключении ничего не пересобиралось */
+.pick-tab{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pick-ind{will-change:transform,width,height}
+.pick-tabs{-webkit-font-smoothing:antialiased}
+.pick-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pick-ind,.pick:not(.is-js) .pick-tab.is-on{background:var(--paper);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(22,22,40,.16),0 10px 24px -12px rgba(22,22,40,.32)}
+.pick-ind{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;opacity:0;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+.pick.is-js .pick-ind{opacity:1}
+/* Ответ под чипами — ступенчатый знак: строки одного кегля на цветных плашках, пробелы — пустые <i class="gap"> */
+.pick-stage{display:grid;width:100%;margin-top:40px;gap:24px}
+/* Safari: на время растворения он переносит знак на отдельный слой и выравнивает его по целым пикселям, а после возвращает —
+   знак, стоящий по центру на дробной координате, от этого дёргается. Держим ответы на своих слоях постоянно */
+.pick-panel{display:flex;justify-content:center;align-items:center;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:opacity}
+.pick.is-js .pick-panel{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.pick.is-js .pick-panel.is-on{opacity:1;visibility:visible;transition:opacity .4s .15s}
+/* Знак — ступенчатая пирамида: строки растянуты на ширину знака и поджаты отступами слева (--ml) и справа (--mr);
+   отступы книзу только уменьшаются, поэтому фигура сужается снизу вверх. Слова в строке разведены по краям */
+.stack{display:flex;flex-direction:column;align-items:stretch;width:max-content;color:var(--ink);
+  font:500 clamp(15px,1.9vw,21px)/1.5 var(--ui);letter-spacing:.045em;text-transform:uppercase}
+.stack > span{display:flex;justify-content:space-between;gap:1.6em;white-space:nowrap;padding:0 .5em;
+  margin:-.5px var(--mr,0em) 0 var(--ml,0em);background:var(--c)}
+.stack i{font-style:normal}
+/* значок формата живёт внутри плашки, в свободном месте строки */
+.stack .stack-g{font-variant-emoji:text;font-weight:400;letter-spacing:0;font-size:1.2em;line-height:1;align-self:center}
+.stack--ochre{--c:#D6B98F}.stack--sky{--c:#8CAECB}.stack--rose{--c:#EFB5A6}.stack--olive{--c:#8B8D7B}.stack--grey{--c:#DCE0E1}
+.pick-note{margin-top:36px;font-size:13px;line-height:1.45;color:var(--ink-3);text-align:center;max-width:30em;text-wrap:balance}
+@media (max-width:640px){.pick{margin-top:44px}.pick-tab{font-size:16px;padding:.6em .9em}.pick-stage{margin-top:30px}.stack{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.pick-ind,.pick-panel{transition:none!important}}
+/* чипы в тексте и плашки клиентов — прозрачное стекло: тонкий контур, светлый кант и лёгкая тень вместо обводки */
+.wchip,.client{border-color:transparent;background:transparent;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.7),0 0 0 .5px rgba(22,22,40,.3),0 2px 4px -2px rgba(22,22,40,.22)}
+.how-after + .how-after{margin-top:16px}
+
+/* Вопросы и правила: одна тёмная секция, сверху большой переключатель */
+/* тот же вид, что у чипов «Сайт / Приложение / …»: без подложки, белая плашка ездит под выбранным */
+.seg{position:relative;isolation:isolate;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;-webkit-font-smoothing:antialiased}
+.seg-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:.62em 1.05em;border-radius:999px;
+  font:500 19px/1.2 var(--ui);letter-spacing:-.02em;color:var(--ink-3);white-space:nowrap;transition:color .25s;
+  transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.seg-tab:hover,.seg-tab.is-on{color:var(--ink)}
+.seg-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.seg-ind{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;will-change:transform,width,height;
+  background:var(--paper);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(22,22,40,.16),0 10px 24px -12px rgba(22,22,40,.32);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:640px){.seg-tab{font-size:16px;padding:.6em .9em}}
+.section--rules:not(.is-tabs) .seg{display:none}
+.section--rules:not(.is-tabs) .seg-panel + .seg-panel{margin-top:96px}
+.is-tabs .seg-h{display:none}
+.is-tabs .seg-panel:not(.is-on){display:none}
+.is-tabs .seg-panel.is-on{animation:seg-in .45s cubic-bezier(.2,.8,.2,1)}
+.seg-panel{position:relative;z-index:1}
+@keyframes seg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.seg-ind{transition:none!important}.is-tabs .seg-panel.is-on{animation:none}}
+/* вопросы: стеклянные карточки с круглой кнопкой */
+.section--rules .faq{margin:48px auto 0;max-width:860px;border-top:0;display:grid;gap:10px}
+.section--rules .faq details{border:0;border-radius:24px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 .5px rgba(22,22,40,.12);transition:background .3s}
+.section--rules .faq details:hover{background:rgba(255,255,255,.72)}
+.section--rules .faq details[open]:not(.closing){background:rgba(255,255,255,.9)}
+/* шрифт как в списке правил: вопрос как выделенное начало пункта, ответ как пояснение */
+.section--rules .faq summary{padding:20px 72px 20px 28px;color:var(--ink);font:inherit;font-weight:500}
+.section--rules .faq summary:hover{color:var(--ink)}
+/* плюс нарисован двумя линиями, а не буквой: буква не встаёт по центру круга */
+.section--rules .faq summary::after{content:"";right:20px;top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;color:var(--ink);
+  background:linear-gradient(currentColor,currentColor) center/13px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 13px no-repeat,rgba(22,22,40,.07);
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),background-color .3s,color .3s}
+.section--rules .faq details[open]:not(.closing) summary::after{background-color:var(--ink);color:#fff}
+.section--rules .faq details p{padding:0 72px 22px 28px;max-width:none;color:var(--ink-2);font:inherit}
+@media (max-width:560px){.section--rules .faq summary{padding:18px 60px 18px 20px}.section--rules .faq summary::after{right:14px}.section--rules .faq details p{padding:0 20px 20px}}

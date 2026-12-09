@@ -5,7 +5,8 @@
   const bands = [...document.querySelectorAll('#program .prog .band')];
   ok('7 полос: знакомство, 4 недели, демо-день, после него', bands.length === 7);
   ok('названия по порядку', bands.map(x => t(x.querySelector('.band-title'))).join('|') === 'Знакомство|Идея: зачем и для кого|Первая версия|Дизайн и упаковка|Рассказать о проекте|Демо-день с гостями|Личная сессия и стажировка');
-  ok('заголовки антиквой', /Bona Nova/.test(getComputedStyle(bands[0].querySelector('.band-title')).fontFamily) && document.fonts.check('40px "Bona Nova"', 'Идея'));
+  const ts = getComputedStyle(bands[0].querySelector('.band-title'));
+  ok('заголовки Helvetica Neue, жирные, строчными', /Helvetica Neue/.test(ts.fontFamily) && +ts.fontWeight >= 700 && ts.textTransform === 'lowercase');
   ok('все свёрнуты', bands.every(x => !x.classList.contains('is-open') && x.querySelector('.band-fold').inert && x.querySelector('.band-fold').offsetHeight < 90));
   ok('в неделях: встреча 1, домашка, встреча 2', bands.slice(1, 5).every(x => [...x.querySelectorAll('.band-label')].map(t).join('|').startsWith('90 минут|Homework|')));
   ok('демо-день: презентация; после него: личная сессия и стажировка', t(bands[5].querySelector('.band-label')) === 'Презентация' && [...bands[6].querySelectorAll('.band-label')].map(t).join('|') === 'Личная сессия|Возможна стажировка');

@@ -43,13 +43,9 @@
     <nav aria-label="Разделы сайта">
       <a href="#team">Кто ведёт</a>
       <a href="#how">Как устроено</a>
-      <a href="#program">Программа по неделям</a>
-      <a href="#result">Что останется</a>
-      <a href="#rules">Правила и безопасность</a>
-      <a href="#press">Пресса</a>
+      <a href="#program">Программа</a>
       <a href="#price">Цена</a>
       <a href="#faq">Вопросы</a>
-      <a href="#older">Для тех, кому 18–22</a>
       <a class="btn" href="#apply">Подать заявку</a>
     </nav>
   </div>
@@ -127,23 +123,41 @@
   <div class="container">
     <div class="how-head">
       <p class="eyebrow">Как всё устроено</p>
-      <h2 class="h2">Проект здесь повод, а главное — лучше понять себя</h2>
-      <p class="sub">В потоке всего <span class="wchip wchip--pink">12&nbsp;человек</span>, и мы знаем профиль каждого. По ходу программы направляем, куда смотреть и что попробовать, а в конце проводим <span class="wchip wchip--pink">1:1&nbsp;консультацию</span> про сильные стороны и перспективы.</p>
+      <h2 class="h2">Проект это хорошо, а понять себя — лучше</h2>
+      <p class="sub">В потоке всего <span class="wchip">12&nbsp;человек</span>, и мы знаем профиль каждого. По ходу программы направляем, куда смотреть и что попробовать, а в конце проводим <span class="wchip">1:1&nbsp;консультацию</span> про сильные стороны и перспективы.</p>
     </div>
     <div class="poster-panel">
       <div class="points">
-        <div class="point"><span class="num">01</span><h3>Собираешь своё</h3><p>AI, телефон и лэптоп становятся рабочими инструментами.</p></div>
-        <div class="point"><span class="num">02</span><h3>Пробуешь разное</h3><p>За месяц успеваешь побыть в продукте, дизайне и маркетинге. Видишь, как это устроено, и что тебе реально интересно.</p></div>
-        <div class="point"><span class="num">03</span><h3>Учишься</h3><p>Авторы курса уже сделали несколько успешных проектов, бизнесов и стартапов — не только в образовании.</p></div>
+        <div class="point"><span class="num">01</span><h3>Свой проект</h3><p>AI, телефон и лэптоп становятся рабочими инструментами.</p></div>
+        <div class="point"><span class="num">02</span><h3>Разные роли</h3><p>За месяц можно побыть в продукте, дизайне и маркетинге, увидеть, как это устроено, и понять, что по-настоящему интересно.</p></div>
+        <div class="point"><span class="num">03</span><h3>Учёба у практиков</h3><p>Авторы курса уже сделали несколько успешных проектов, бизнесов и стартапов — не только в образовании.</p></div>
       </div>
     </div>
-    <p class="sub how-after">На выходе у подростка не только работающий проект, но и более ясный ответ на вопрос <span class="wchip wchip--pink wchip--wrap">что мне нравится и куда двигаться дальше</span>.</p>
+    <p class="sub how-after">На выходе у студента будут <span class="wchip">работающий проект</span> и более ясное понимание о том, <span class="wchip wchip--wrap">что нравится и куда двигаться дальше</span>.</p>
+    <div class="pick" id="result">
+      <div class="pick-tabs" role="tablist" aria-label="Каким может быть проект">
+        <span class="pick-ind" aria-hidden="true"></span>
+        <button class="pick-tab is-on" type="button" role="tab" id="pick-t1" aria-controls="pick-p1" aria-selected="true">Сайт</button>
+        <button class="pick-tab" type="button" role="tab" id="pick-t2" aria-controls="pick-p2" aria-selected="false">Приложение</button>
+        <button class="pick-tab" type="button" role="tab" id="pick-t3" aria-controls="pick-p3" aria-selected="false">Инструмент</button>
+        <button class="pick-tab" type="button" role="tab" id="pick-t4" aria-controls="pick-p4" aria-selected="false">Игра</button>
+        <button class="pick-tab" type="button" role="tab" id="pick-t5" aria-controls="pick-p5" aria-selected="false">Нет идеи</button>
+      </div>
+      <div class="pick-stage">
+        <div class="pick-panel is-on" role="tabpanel" id="pick-p1" aria-labelledby="pick-t1"><div class="stack stack--ochre"><span style="--ml:4em;--mr:7em"><i>Сайт</i><i class="stack-g" aria-hidden="true">✌︎</i></span><span style="--ml:2em;--mr:2em"><i>про себя, свой класс,</i></span><span style="--mr:2em"><i>своё увлечение</i><i>или</i></span><span><i>чужую</i><i>задачу</i></span></div></div>
+        <div class="pick-panel" role="tabpanel" id="pick-p2" aria-labelledby="pick-t2"><div class="stack stack--sky"><span style="--ml:2em;--mr:7em"><i>Приложение</i></span><span style="--ml:2em;--mr:3em"><i>решает одну</i><i class="stack-g" aria-hidden="true">✶</i></span><span style="--mr:3em"><i>понятную</i><i>проблему,</i></span><span><i>свою</i><i>или чью-то ещё</i></span></div></div>
+        <div class="pick-panel" role="tabpanel" id="pick-p3" aria-labelledby="pick-t3"><div class="stack stack--rose"><span style="--ml:6em;--mr:2em"><i>Инструмент</i></span><span style="--ml:3em;--mr:2em"><i>бот или плагин,</i></span><span style="--mr:2em"><i>который</i><i>экономит</i></span><span><i>кому-то</i><i class="stack-g" aria-hidden="true">☯︎</i><i>время</i></span></div></div>
+        <div class="pick-panel" role="tabpanel" id="pick-p4" aria-labelledby="pick-t4"><div class="stack stack--olive"><span style="--ml:3em;--mr:8em"><i class="stack-g" aria-hidden="true">☻</i><i>Игра</i></span><span style="--ml:3em;--mr:3em"><i>небольшая, но</i></span><span style="--mr:3em"><i>законченная:</i><i>можно</i></span><span><i>дать поиграть</i><i>друзьям</i></span></div></div>
+        <div class="pick-panel" role="tabpanel" id="pick-p5" aria-labelledby="pick-t5"><div class="stack stack--grey"><span style="--ml:5em;--mr:5em"><i>Идеи пока нет?</i></span><span style="--ml:2em;--mr:5em"><i>Это нормально.</i><i class="stack-g" aria-hidden="true">♫</i></span><span style="--ml:2em"><i>Мы поможем</i><i>выбрать идею,</i></span><span><i>которая по-настоящему</i></span><span><i>интересна,</i><i>и сделать из неё</i></span><span><i>работающий проект</i></span></div></div>
+      </div>
+      <p class="pick-note">При необходимости поможем упаковать проект как бизнес-кейс для поступления в университет.</p>
+    </div>
   </div>
 </section>
 
 <section class="section" id="program">
   <div class="container">
-    <p class="eyebrow">Месяц по неделям</p>
+    <p class="eyebrow">Программа</p>
     <h2 class="h2">Четыре недели, восемь встреч и один свой проект</h2>
     <p class="sub">Каждая неделя устроена одинаково: тематическая встреча в начале, домашка по своему проекту, а в конце недели показ и фидбэк на working hours. Встречи в Zoom, в группах по 4 со своим ведущим, лекций минимум.</p>
   </div>
@@ -182,7 +196,7 @@
         </div></div>
       </div>
     </article>
-    <article class="band band--yellow">
+    <article class="band band--blue">
       <div class="container">
         <div class="band-row">
           <h3 class="band-title"><button type="button" aria-expanded="false">Первая версия</button></h3>
@@ -200,7 +214,7 @@
         </div></div>
       </div>
     </article>
-    <article class="band band--blue">
+    <article class="band band--yellow">
       <div class="container">
         <div class="band-row">
           <h3 class="band-title"><button type="button" aria-expanded="false">Дизайн и упаковка</button></h3>
@@ -287,51 +301,6 @@
   </div>
 </section>
 
-<section class="section" id="result">
-  <div class="container">
-    <p class="eyebrow">Что останется после месяца</p>
-    <h2 class="h2">Работающий проект, который можно показать, и понимание, что получается лучше всего</h2>
-    <p class="sub">Не обязательно стартап. Главное, чтобы это было своё и чтобы к концу месяца это работало. На первый поток четыре формата.</p>
-    <div class="grid-4 mt-l">
-      <div class="tile glass"><h3>Сайт</h3><p>Про себя, свой класс, своё увлечение или чужую задачу.</p></div>
-      <div class="tile glass"><h3>Приложение</h3><p>Решает одну понятную проблему, свою или чью-то ещё.</p></div>
-      <div class="tile glass"><h3>Тулза</h3><p>Маленький инструмент или бот, который экономит кому-то время.</p></div>
-      <div class="tile glass"><h3>Игра</h3><p>Небольшая, но законченная: можно дать поиграть друзьям.</p></div>
-    </div>
-    <div class="tile card mt-m" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline">
-      <h3 style="margin:0">Идеи пока нет? Это нормально</h3>
-      <p>Мы поможем выбрать идею, которая интересна именно тебе, и сделать из неё работающий проект.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--rules" id="rules">
-  <div class="container">
-    <p class="eyebrow">Безопасность и правила</p>
-    <h2 class="h2">Как у нас всё устроено</h2>
-    <div class="rules-fold" id="rules-fold">
-    <ul class="rules">
-      <li><b>Всё общение в общих чатах.</b> <span class="spoiler">Так проще: ничего не теряется, и все в курсе.</span></li>
-      <li><b>Записи только для своих.</b> <span class="spoiler">Их видят только участники потока. Работу в малых группах мы не записываем.</span></li>
-      <li><b>Уважаем друг друга.</b> <span class="spoiler">Травля, грубость и давление у нас не проходят. Перед стартом каждый читает короткий гайд по общению.</span></li>
-      <li><b>Не соревнуемся.</b> <span class="spoiler">У нас нет рейтингов и челленджей, все работают на общий результат.</span></li>
-      <li><b>Обсуждаем проекты, а не людей.</b> <span class="spoiler">Фидбэк даём честный, но бережный.</span></li>
-      <li><b>Можно не включать камеру.</b> <span class="spoiler">И не писать в чат, и не выступать, пока не захочется.</span></li>
-      <li><b>Понятная нагрузка.</b> <span class="spoiler">Две встречи в неделю и домашка по своему проекту. Учёбе и отдыху это не мешает.</span></li>
-      <li><b>Котам можно быть с вами в зуме.</b> <span class="spoiler">Собакам тоже.</span></li>
-      <li><b>Можно взять паузу.</b> <span class="spoiler">Если навалилась учёба, можно пропустить неделю и вернуться без последствий.</span></li>
-      <li><b>Личные данные не нужны.</b> <span class="spoiler">Мы не спрашиваем адрес, школу или номер телефона и подскажем, как скрыть номер в Telegram.</span></li>
-      <li><b>Ведущие тоже ошибаются.</b> <span class="spoiler">И радуются, когда вы это замечаете.</span></li>
-      <li><b>Ничего не публикуем без согласия.</b> <span class="spoiler">Ни лица, ни имени, ни проекта.</span></li>
-      <li><b>Работаем с AI осторожно.</b> <span class="spoiler">Не делимся с ним личным, проверяем ответы и не храним пароли в коде.</span></li>
-      <li><b>Мемы в чате приветствуются.</b> <span class="spoiler" aria-hidden="true">☻</span></li>
-      <li><b>Всегда есть кому написать.</b> <span class="spoiler">Если что-то пошло не так, ведущие ответят в течение суток.</span></li>
-      <li><b>Не оставим в беде.</b> <span class="spoiler">Если увидим, что участнику плохо, поговорим с ним, а в серьёзной ситуации с семьёй.</span></li>
-    </ul>
-    </div>
-    <button class="btn btn--ghost rules-more" type="button" aria-controls="rules-fold" aria-expanded="false" hidden>Показать все правила</button>
-  </div>
-</section>
 
 <section class="section" id="press">
   <div class="container">
@@ -447,10 +416,15 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section section--rules" id="faq">
   <div class="container">
-    <p class="eyebrow">Вопросы</p>
-    <h2 class="h2">Частые вопросы</h2>
+    <div class="seg" role="tablist" aria-label="Вопросы и правила">
+      <span class="seg-ind" aria-hidden="true"></span>
+      <button class="seg-tab is-on" type="button" role="tab" id="seg-t1" aria-controls="seg-p1" aria-selected="true">Частые вопросы</button>
+      <button class="seg-tab" type="button" role="tab" id="seg-t2" aria-controls="rules" aria-selected="false">Безопасность и правила</button>
+    </div>
+    <div class="seg-panel is-on" role="tabpanel" id="seg-p1" aria-labelledby="seg-t1">
+    <h2 class="h2 seg-h">Частые вопросы</h2>
     <div class="faq">
       <details><summary>Нужно ли уметь программировать?</summary><p>Нет. Код пишем вместе с AI и начинаем с нуля.</p></details>
       <details><summary>Идеи проекта ещё нет. Можно?</summary><p>Можно. Первая неделя как раз про это: ищем идею и разбираемся, зачем она и для кого.</p></details>
@@ -460,6 +434,31 @@
       <details><summary>Подростку меньше 13 или больше 17. Что делать?</summary><p>Первый поток только для подростков 13–17 лет. Если вам 18–22, оставьте заявку в блоке для студентов выше. Для тех, кто младше 13, потока пока нет.</p></details>
       <details><summary>Как проходит оплата и можно ли вернуть деньги?</summary><p>Оплата одним платежом до старта занятий, в рублях или в валюте. Если не понравится в течение первых 7 полных дней (это 2 первые встречи), вернём деньги полностью.</p></details>
       <details><summary>Что если пропустить встречу?</summary><p>Все встречи записываем и выкладываем на платформу, записи доступны год, их можно скачать. Вопросы по пропущенной теме можно задать на working hours.</p></details>
+    </div>
+    </div>
+    <div class="seg-panel" role="tabpanel" id="rules" aria-labelledby="seg-t2">
+    <h2 class="h2 seg-h">Безопасность и правила</h2>
+    <div class="rules-fold" id="rules-fold">
+    <ul class="rules">
+      <li><b>Всё общение в общих чатах.</b> <span class="spoiler">Так проще: ничего не теряется, и все в курсе.</span></li>
+      <li><b>Записи только для своих.</b> <span class="spoiler">Их видят только участники потока. Работу в малых группах мы не записываем.</span></li>
+      <li><b>Уважаем друг друга.</b> <span class="spoiler">Травля, грубость и давление у нас не проходят. Перед стартом каждый читает короткий гайд по общению.</span></li>
+      <li><b>Не соревнуемся.</b> <span class="spoiler">У нас нет рейтингов и челленджей, все работают на общий результат.</span></li>
+      <li><b>Обсуждаем проекты, а не людей.</b> <span class="spoiler">Фидбэк даём честный, но бережный.</span></li>
+      <li><b>Можно не включать камеру.</b> <span class="spoiler">И не писать в чат, и не выступать, пока не захочется.</span></li>
+      <li><b>Понятная нагрузка.</b> <span class="spoiler">Две встречи в неделю и домашка по своему проекту. Учёбе и отдыху это не мешает.</span></li>
+      <li><b>Котам можно быть с вами в зуме.</b> <span class="spoiler">Собакам тоже.</span></li>
+      <li><b>Можно взять паузу.</b> <span class="spoiler">Если навалилась учёба, можно пропустить неделю и вернуться без последствий.</span></li>
+      <li><b>Личные данные не нужны.</b> <span class="spoiler">Мы не спрашиваем адрес, школу или номер телефона и подскажем, как скрыть номер в Telegram.</span></li>
+      <li><b>Ведущие тоже ошибаются.</b> <span class="spoiler">И радуются, когда вы это замечаете.</span></li>
+      <li><b>Ничего не публикуем без согласия.</b> <span class="spoiler">Ни лица, ни имени, ни проекта.</span></li>
+      <li><b>Работаем с AI осторожно.</b> <span class="spoiler">Не делимся с ним личным, проверяем ответы и не храним пароли в коде.</span></li>
+      <li><b>Мемы в чате приветствуются.</b> <span class="spoiler" aria-hidden="true">☻</span></li>
+      <li><b>Всегда есть кому написать.</b> <span class="spoiler">Если что-то пошло не так, ведущие ответят в течение суток.</span></li>
+      <li><b>Не оставим в беде.</b> <span class="spoiler">Если увидим, что участнику плохо, поговорим с ним, а в серьёзной ситуации с семьёй.</span></li>
+    </ul>
+    </div>
+    <button class="btn btn--ghost rules-more" type="button" aria-controls="rules-fold" aria-expanded="false" hidden>Показать все правила</button>
     </div>
   </div>
 </section>
