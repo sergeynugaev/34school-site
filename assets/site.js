@@ -503,7 +503,7 @@
   if (location.hash === '#older') open();
 })();
 
-// Пресса: логотипы — вкладки. Наведение (мышью) или клик выбирает издание, справа меняется превью статьи.
+// Пресса: логотипы — вкладки. Клик выбирает издание, справа меняется превью статьи.
 (function () {
   var box = document.querySelector('.press');
   if (!box) return;
@@ -521,10 +521,8 @@
     cur = i;
     if (focus) tabs[i].focus();
   }
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () { pick(k); });
-    t.addEventListener('mouseenter', function () { if (fine.matches) pick(k); });
     t.addEventListener('keydown', function (e) {
       var n = tabs.length, d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (d) { e.preventDefault(); pick((k + d + n) % n, true); }
