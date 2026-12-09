@@ -13,12 +13,15 @@
   ok('в шапке рисованный логотип и рисованное Welcome to the', brand && brand.querySelector('svg.logo') && lead && lead.querySelector('svg') && brand.getAttribute('aria-label') === '3/4 School');
   scrollTo(0, 0); await wait(900);
   ok('наверху: Welcome to the видно: ' + Math.round(lw()), lw() > 80 && op(lead) > 0.9);
+  const sch = brand.querySelector('.brand-school'); const sw = () => sch ? sch.getBoundingClientRect().width : 0;
+  ok('наверху: SCHOOL скрыто', sch && sw() < 2 && op(sch) < 0.1);
   const nb = nav.getBoundingClientRect();
   ok('наверху: надпись по центру шапки (на широком экране)', innerWidth <= 860 || Math.abs(center(brand) - (nb.left + nb.width / 2)) < 6);
   ok('наверху: навигация скрыта', op(links) < 0.1 && getComputedStyle(links).pointerEvents === 'none');
   ok('в первом экране нет второго приветствия', !document.querySelector('.hero .welcome'));
   scrollTo(0, 400); await wait(800);
   ok('после скролла: Welcome поджалось и исчезло', lw() < 2 && op(lead) < 0.1);
+  ok('после скролла: SCHOOL появилось', sw() > 40 && op(sch) > 0.9);
   ok('после скролла: 3/4 school у левого края', brand.getBoundingClientRect().left - nav.getBoundingClientRect().left < 30);
   ok('после скролла: навигация видна (на широком экране)', innerWidth < 860 || (op(links) > 0.9 && getComputedStyle(links).pointerEvents !== 'none'));
   ok('ссылка-логотип ведёт наверх', brand.getAttribute('href') === '#top');
