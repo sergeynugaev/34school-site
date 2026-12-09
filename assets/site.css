@@ -567,3 +567,11 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .brand,.nav-wrap:not(.scrolled) .brand{transform:translate(calc((100cqw - 28px - var(--lw) - var(--lg) - var(--q) - var(--sw)) / 2), -50%)}
 .nav-wrap.scrolled .brand{transform:translate(calc(-1 * (var(--lw) + var(--lg))), -50%)}
 .brand-school,.nav-wrap.scrolled .brand-school{opacity:1;transform:none}
+/* Засвет сверху: размытый круг в цветах чипа «Для подростков» (бронза → синий), центр выше края экрана */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-560px;width:720px;height:720px;border-radius:50%;pointer-events:none;
+  transform:translateX(-50%);background-image:linear-gradient(115deg,#3B2612 0%,#57400F 30%,#1F4FC4 66%,#2B5FD6 100%);
+  filter:blur(80px);opacity:.5}
+.hero > .container{position:relative;z-index:1}
+@media (max-width:720px){.hero::before{width:440px;height:440px;top:-340px;filter:blur(56px)}}
+@media (max-width:720px){.hero::before{width:560px;height:560px;top:-400px;filter:blur(52px);opacity:.6}}
