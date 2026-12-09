@@ -138,6 +138,37 @@ p{margin:0}
 .rules li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
 .rules li b{color:var(--ink);font-weight:500}
 .rules{list-style:none;padding:0}
+/* Правила: свой фон, список сначала свёрнут, пояснения под спойлером как в Telegram */
+.section--rules{--night:#121217;padding:128px 0;color:rgba(255,255,255,.72);background:var(--night);clip-path:inset(0)}
+/* Параллакс: тёмный слой со свечением прибит к окну, секция — прорезь в светлой странице, через которую он виден */
+.section--rules::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--night);
+  background-image:
+    radial-gradient(55% 60% at 0 0,rgba(249,207,222,.5),rgba(179,169,219,.2) 55%,rgba(18,18,23,0)),
+    radial-gradient(55% 60% at 100% 100%,rgba(171,217,255,.5),rgba(140,150,230,.2) 55%,rgba(18,18,23,0)),
+    radial-gradient(36% 40% at 100% 0,rgba(255,248,191,.2),rgba(18,18,23,0)),
+    radial-gradient(36% 40% at 0 100%,rgba(179,169,219,.26),rgba(18,18,23,0))}
+/* Тень от краёв светлой страницы: блок лежит под ней */
+.section--rules::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  box-shadow:inset 0 22px 36px -22px rgba(0,0,0,.75),inset 0 -22px 36px -22px rgba(0,0,0,.75)}
+.section--rules .eyebrow{color:rgba(255,255,255,.55)}
+.section--rules .h2{color:#fff}
+.section--rules .rules li{color:rgba(255,255,255,.72);border-bottom:0}
+.section--rules .rules li b{color:#fff}
+.section--rules .rules-more,.section--rules .rules-more:hover{color:#fff}
+.section--rules .rules-more{background-color:rgba(255,255,255,.1)}
+.section--rules .rules-more:hover{background-color:rgba(255,255,255,.18)}
+@media (max-width:760px){.section--rules{padding:96px 0}}
+.rules-fold{margin-top:48px;transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
+.rules-fold .rules{margin-top:0}
+.rules-fold.is-collapsed{max-height:272px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.rules-fold.is-moving{overflow:hidden}
+@media (max-width:760px){.rules-fold.is-collapsed{max-height:340px}}
+.rules-more{margin-top:28px;cursor:pointer}
+.has-spoilers .rules li{position:relative;cursor:pointer}
+.has-spoilers .spoiler{color:transparent;transition:color .35s ease}
+.has-spoilers li.is-open .spoiler{color:inherit}
+.spoiler-fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rules-fold{transition:none}}
 
 /* Пресса */
 .marks{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center;margin-top:40px;font:600 24px/1 var(--sans);letter-spacing:-.02em;color:#8B8B93}
@@ -218,6 +249,9 @@ p{margin:0}
 .scroll-blur i:nth-child(3){-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(#000 5%,transparent 55%);mask:linear-gradient(#000 5%,transparent 55%)}
 .scroll-blur i:nth-child(4){background:linear-gradient(rgba(250,250,248,.85),rgba(250,250,248,0));-webkit-mask:none;mask:none}
 @media (max-width:640px){.scroll-blur{height:96px}}
+/* Над тёмной секцией светлая дымка не нужна: остаётся только размытие */
+.scroll-blur i:nth-child(4){transition:opacity .3s ease}
+.over-dark .scroll-blur i:nth-child(4){opacity:0}
 
 /* Первый экран растворяется, уходя вверх */
 @supports (animation-timeline:view()){
