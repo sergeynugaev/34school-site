@@ -447,3 +447,11 @@ i,em,cite,address{font-style:normal}
   .sched-week{padding:20px}
   .sched-bar{padding:16px 18px}
 }
+
+/* Рисованное «Welcome to the» перед логотипом: наверху видно, при скролле поджимается и улетает влево */
+.brand-lead{display:block;height:30px;width:163px;margin-right:16px;overflow:visible;transform-origin:0 50%;
+  transition:width .6s cubic-bezier(.65,0,.25,1),margin .6s cubic-bezier(.65,0,.25,1),transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease}
+.brand-lead svg{display:block;height:100%;width:auto;overflow:visible}
+.nav-wrap.scrolled .brand-lead{width:0;margin-right:0;opacity:0;transform:translateX(-60px) scaleX(.4)}
+@media (max-width:720px){.brand-lead{height:24px;width:130px;margin-right:12px}}
+@media (prefers-reduced-motion:reduce){.brand-lead{transition:none}}
