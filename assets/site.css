@@ -143,9 +143,10 @@ p{margin:0}
 .rules{list-style:none;padding:0}
 /* Правила: свой фон, список сначала свёрнут, пояснения под спойлером как в Telegram */
 .section--rules{position:relative;overflow:hidden}
-/* Фон как у пунктов в «Как всё устроено»: размытый серый прямоугольник и мягкий шум поверх */
-.section--rules::before{content:"";position:absolute;left:12%;right:12%;top:26%;bottom:26%;z-index:0;pointer-events:none;background:#A9B1B3;filter:blur(64px);mix-blend-mode:multiply}
-.section--rules::after{content:"";position:absolute;left:0;right:0;top:12%;bottom:12%;z-index:0;pointer-events:none;background:url(noise.svg) 0 0/160px 160px;mix-blend-mode:soft-light;opacity:.2;
+.section--rules{isolation:isolate}
+/* Белый круг: размытие как у .points::after; шум как у .points::before */
+.section--rules::before{content:"";position:absolute;left:50%;top:50%;width:min(760px,90vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:#fff;filter:blur(64px)}
+.section--rules::after{content:"";position:absolute;left:50%;top:50%;width:min(1060px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:url(noise.svg) 0 0/160px 160px;mix-blend-mode:soft-light;opacity:.2;
   -webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 0%,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.52) 72%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.07) 94%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 0%,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.52) 72%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.07) 94%,transparent 100%)}
 .section--rules .rules li{border-bottom:0}
 .rules-fold{margin-top:48px;transition:max-height .6s cubic-bezier(.2,.8,.2,1)}
@@ -171,17 +172,14 @@ p{margin:0}
 
 /* Цена */
 .price{padding:40px;border-radius:var(--r-lg)}
-.cur-switch{display:inline-flex;padding:4px;border-radius:999px;background:rgba(22,22,26,.06);gap:2px}
-.cur{min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px var(--ui);cursor:pointer}
-.cur{position:relative;z-index:1;transition:color .25s}
-.cur[aria-pressed="true"]{color:var(--ink)}
-.cur-switch{position:relative}
-.cur-thumb{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,4px));border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1)}
 .price-value{font:400 clamp(56px,7vw,88px)/1 var(--serif);letter-spacing:-.03em;margin:28px 0 6px}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
-.checks li::before{content:"";flex:0 0 20px;height:20px;margin-top:3px;border-radius:50%;
-  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.checks li::before{content:"";flex:0 0 24px;height:24px;margin-top:0;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 12.5l3 3 6-7' fill='none' stroke='%2316161A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat,
+    linear-gradient(-75deg,rgba(255,255,255,.12),rgba(255,255,255,.55),rgba(255,255,255,.12)) rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -2px 3px rgba(255,255,255,.6),inset 0 0 8px rgba(214,216,224,.55),0 0 0 .5px rgba(22,22,40,.18),0 6px 14px -8px rgba(22,22,40,.35)}
 
 /* Формы */
 .form{display:grid;gap:16px;padding:36px;border-radius:var(--r-lg)}
@@ -265,7 +263,7 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   .hero-inner,.price-value.swap,.form-note.show,.form-done{animation:none!important}
     .brand,.nav-links,.nav-cta{transition:none!important}
-  .cur-thumb,.face{transition:none}
+  .face{transition:none}
 }
 .nowrap{white-space:nowrap}
 .h1,.h2,.lead,.sub{text-wrap:balance}
@@ -367,7 +365,7 @@ i,em,cite,address{font-style:normal}
   .lg{background-color:rgba(255,255,255,.95)}.lg--dark{background-color:rgba(22,22,28,.88)}}
 
 /* Подзаголовки («12 мест», цифры, заголовки карточек, цена) — Lack Line */
-.stat b,#team .big,.price-value{font-family:var(--sub);font-weight:400;font-synthesis:none;letter-spacing:-.01em}
+.stat b,#team .big{font-family:var(--sub);font-weight:400;font-synthesis:none;letter-spacing:-.01em}
 /* Остальные подзаголовки — Helvetica, крупнее и плотнее */
 .big{font-family:var(--ui);font-weight:500;font-size:48px;line-height:1;letter-spacing:-.04em}
 .h3{font-family:var(--ui);font-weight:500;font-size:32px;line-height:1.08;letter-spacing:-.035em}
@@ -652,22 +650,22 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 
 /* Знаки форматов в «Как всё устроено»: строки-плашки одного кегля, сложенные ступеньками (реф. Guan Shanyue Art Museum) */
-/* Форматы проектов: пять чипов-переключателей и плашка с ответом */
+/* Переключатель-«пилюли» (.pills > .pill + .pills-ind): форматы проектов, валюты цены */
 .pick{margin-top:64px;scroll-margin-top:120px;display:flex;flex-direction:column;align-items:center}
-.pick-tabs{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
-.pick-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:.62em 1.05em;border-radius:999px;
+.pills{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
+.pill{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:.62em 1.05em;border-radius:999px;
   font:500 19px/1.2 var(--ui);letter-spacing:-.02em;color:var(--ink-3);white-space:nowrap;transition:color .25s}
-.pick-tab:hover,.pick-tab.is-on{color:var(--ink)}
+.pill:hover,.pill.is-on{color:var(--ink)}
 /* Safari: пока едет «пилюля», он переносит соседние кнопки на отдельные слои и текст сдвигается на долю пикселя.
    Держим кнопки и пилюлю на своих слоях постоянно, чтобы при переключении ничего не пересобиралось */
-.pick-tab{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.pick-ind{will-change:transform,width,height}
-.pick-tabs{-webkit-font-smoothing:antialiased}
-.pick-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.pick-ind,.pick:not(.is-js) .pick-tab.is-on{background:var(--paper);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(22,22,40,.16),0 10px 24px -12px rgba(22,22,40,.32)}
-.pick-ind{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;opacity:0;
+.pill{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pills-ind{will-change:transform,width,height}
+.pills{-webkit-font-smoothing:antialiased}
+.pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pills-ind,.pills:not(.is-js) .pill.is-on{background:var(--paper);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(22,22,40,.16),0 10px 24px -12px rgba(22,22,40,.32)}
+.pills-ind{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;opacity:0;
   transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
-.pick.is-js .pick-ind{opacity:1}
+.pills.is-js .pills-ind{opacity:1}
 /* Ответ под чипами — ступенчатый знак: строки одного кегля на цветных плашках, пробелы — пустые <i class="gap"> */
 .pick-stage{display:grid;width:100%;margin-top:40px;gap:24px}
 /* Safari: на время растворения он переносит знак на отдельный слой и выравнивает его по целым пикселям, а после возвращает —
@@ -686,8 +684,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .stack .stack-g{font-variant-emoji:text;font-weight:400;letter-spacing:0;font-size:1.2em;line-height:1;align-self:center}
 .stack--ochre{--c:#D6B98F}.stack--sky{--c:#8CAECB}.stack--rose{--c:#EFB5A6}.stack--olive{--c:#8B8D7B}.stack--grey{--c:#DCE0E1}
 .pick-note{margin-top:36px;font-size:13px;line-height:1.45;color:var(--ink-3);text-align:center;max-width:30em;text-wrap:balance}
-@media (max-width:640px){.pick{margin-top:44px}.pick-tab{font-size:16px;padding:.6em .9em}.pick-stage{margin-top:30px}.stack{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.pick-ind,.pick-panel{transition:none!important}}
+@media (max-width:640px){.pick{margin-top:44px}.pill{font-size:16px;padding:.6em .9em}.pick-stage{margin-top:30px}.stack{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.pills-ind,.pick-panel{transition:none!important}}
 /* чипы в тексте и плашки клиентов — прозрачное стекло: тонкий контур, светлый кант и лёгкая тень вместо обводки */
 .wchip,.client{border-color:transparent;background:transparent;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.7),0 0 0 .5px rgba(22,22,40,.3),0 2px 4px -2px rgba(22,22,40,.22)}
 .how-after + .how-after{margin-top:16px}
@@ -744,4 +742,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .section--buy .form{gap:14px}
 .form-foot{font-size:14px;line-height:1.45;color:var(--ink-3)}
 #apply{scroll-margin-top:96px}
-.price-value .price-draw{display:block;height:clamp(64px,7.4vw,96px);width:auto;overflow:visible}
+
+.buy .pills{justify-content:flex-start;margin-left:-.4em}
+.buy-info .price-value{font:700 clamp(56px,6vw,80px)/1 var(--ui);letter-spacing:-.045em;margin:24px 0 10px}

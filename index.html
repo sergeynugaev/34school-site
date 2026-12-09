@@ -135,13 +135,13 @@
     </div>
     <p class="sub how-after">На выходе у студента будут <span class="wchip">работающий проект</span> и более ясное понимание о том, <span class="wchip wchip--wrap">что нравится и куда двигаться дальше</span>.</p>
     <div class="pick" id="result">
-      <div class="pick-tabs" role="tablist" aria-label="Каким может быть проект">
-        <span class="pick-ind" aria-hidden="true"></span>
-        <button class="pick-tab is-on" type="button" role="tab" id="pick-t1" aria-controls="pick-p1" aria-selected="true">Сайт</button>
-        <button class="pick-tab" type="button" role="tab" id="pick-t2" aria-controls="pick-p2" aria-selected="false">Приложение</button>
-        <button class="pick-tab" type="button" role="tab" id="pick-t3" aria-controls="pick-p3" aria-selected="false">Инструмент</button>
-        <button class="pick-tab" type="button" role="tab" id="pick-t4" aria-controls="pick-p4" aria-selected="false">Игра</button>
-        <button class="pick-tab" type="button" role="tab" id="pick-t5" aria-controls="pick-p5" aria-selected="false">Нет идеи</button>
+      <div class="pills" role="tablist" aria-label="Каким может быть проект">
+        <span class="pills-ind" aria-hidden="true"></span>
+        <button class="pill is-on" type="button" role="tab" id="pick-t1" aria-controls="pick-p1" aria-selected="true">Сайт</button>
+        <button class="pill" type="button" role="tab" id="pick-t2" aria-controls="pick-p2" aria-selected="false">Приложение</button>
+        <button class="pill" type="button" role="tab" id="pick-t3" aria-controls="pick-p3" aria-selected="false">Инструмент</button>
+        <button class="pill" type="button" role="tab" id="pick-t4" aria-controls="pick-p4" aria-selected="false">Игра</button>
+        <button class="pill" type="button" role="tab" id="pick-t5" aria-controls="pick-p5" aria-selected="false">Нет идеи</button>
       </div>
       <div class="pick-stage">
         <div class="pick-panel is-on" role="tabpanel" id="pick-p1" aria-labelledby="pick-t1"><div class="stack stack--ochre"><span style="--ml:4em;--mr:7em"><i>Сайт</i><i class="stack-g" aria-hidden="true">✌︎</i></span><span style="--ml:2em;--mr:2em"><i>про себя, свой класс,</i></span><span style="--mr:2em"><i>своё увлечение</i><i>или</i></span><span><i>чужую</i><i>задачу</i></span></div></div>
@@ -308,13 +308,13 @@
       <div class="buy-info">
         <p class="eyebrow">Цена и заявка</p>
         <h2 class="h2">Первый поток стартует 1 февраля 2027</h2>
-        <div class="cur-switch" role="group" aria-label="Валюта">
-          <span class="cur-thumb" aria-hidden="true"></span>
-          <button class="cur" type="button" data-cur="rub" aria-pressed="true">₽ RUB</button>
-          <button class="cur" type="button" data-cur="eur" aria-pressed="false">€ EUR</button>
-          <button class="cur" type="button" data-cur="usd" aria-pressed="false">$ USD</button>
+        <div class="pills" role="tablist" aria-label="Валюта" data-pills="price">
+          <span class="pills-ind" aria-hidden="true"></span>
+          <button class="pill is-on" type="button" role="tab" data-cur="rub" aria-selected="true">₽ RUB</button>
+          <button class="pill" type="button" role="tab" data-cur="eur" aria-selected="false">€ EUR</button>
+          <button class="pill" type="button" role="tab" data-cur="usd" aria-selected="false">$ USD</button>
         </div>
-        <p class="price-value" id="price-value" role="img" aria-label="50 000 ₽">50 000 ₽</p>
+        <p class="price-value" id="price-value" aria-live="polite">50 000 ₽</p>
         <p class="muted">за всю программу, одним платежом до старта, в рублях или в валюте</p>
         <ul class="checks buy-checks">
           <li>Две встречи в неделю с тремя ведущими</li>

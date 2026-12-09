@@ -4,71 +4,15 @@
 
   // Цены меняются здесь. Суммы в € и $ условные, пересчитать перед запуском продаж.
   var PRICES = { rub: '50 000 ₽', eur: '€550', usd: '$640' };
-  var buttons = document.querySelectorAll('.cur');
+  var group = document.querySelector('[data-pills="price"]');
   var price = document.getElementById('price-value');
-  var thumb = document.querySelector('.cur-thumb');
-
-  // Цифры и знаки валют нарисованы от руки, тем же штрихом, что логотип.
-  // Координаты: высота знака примерно от y=100 до y=410, w — ширина.
-  var GLYPHS = {
-    '0': { w: 116, d: ['M 58 108 Q 8 112 2 196 L 4 318 Q 18 384 64 384 Q 112 370 114 288 L 108 170 Q 100 108 50 102 L 40 132'] },
-    'O': { w: 154, d: ['M 74 104 Q 8 110 0 206 L 8 324 Q 36 382 92 372 Q 148 354 154 260 L 144 164 Q 130 94 66 100 L 50 132'] },
-    '5': { w: 128, d: ['M 122 106 L 72 100 L 24 108 L 18 214 Q 62 192 102 216 Q 130 252 122 322 Q 108 386 56 392 L 8 368'] },
-    '6': { w: 124, d: ['M 112 112 Q 62 94 32 150 Q 6 222 10 320 Q 22 392 70 392 Q 118 384 122 320 Q 120 254 72 250 Q 30 254 14 292'] },
-    '4': { w: 150, d: ['M 48 100 L 28 210 L 8 292 L 80 284 L 148 268', 'M 112 142 Q 108 240 106 300 L 100 410'] },
-    '₽': { w: 140, d: ['M 32 410 L 36 252 L 40 104', 'M 40 106 Q 112 92 132 142 Q 144 204 100 230 L 34 242', 'M 4 324 L 62 320 L 104 314'] },
-    '€': { w: 146, d: ['M 142 142 Q 114 96 78 104 Q 28 120 22 232 Q 20 362 72 390 Q 114 400 142 360', 'M 2 214 L 94 206', 'M 4 286 L 84 280'] },
-    '$': { w: 128, d: ['M 120 142 Q 92 104 60 110 Q 16 120 20 172 Q 30 216 76 238 Q 126 264 120 322 Q 108 382 54 382 Q 22 376 6 346', 'M 70 66 L 64 444'] }
-  };
-  var TILT = [-2, 1.5, -1, 2.2, -1.6, 1, -2.4, 1.8];
-  var LIFT = [0, -8, 6, -4, 8, -6, 4, -2];
-
-  function draw(str) {
-    var x = 0, i = 0, zeros = 0, out = '';
-    str.split('').forEach(function (ch) {
-      if (ch === ' ') { x += 64; return; }
-      if (ch === '0' && zeros++ % 2) ch = 'O'; // нули чередуются, как две «O» в логотипе
-      var g = GLYPHS[ch];
-      if (!g) return;
-      out += '<g transform="translate(' + x + ' ' + LIFT[i % 8] + ') rotate(' + TILT[i % 8] + ' ' + (g.w / 2) + ' 256)">' +
-        g.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>';
-      x += g.w + 54; i++;
-    });
-    x -= 54;
-    return '<svg class="price-draw" viewBox="-24 40 ' + (x + 48) + ' 430" aria-hidden="true" focusable="false">' +
-      '<g fill="none" stroke="currentColor" stroke-width="31" stroke-linecap="round" stroke-linejoin="round">' + out + '</g></svg>';
-  }
-
-  function setPrice(cur) {
-    price.innerHTML = draw(PRICES[cur]);
-    price.setAttribute('aria-label', PRICES[cur]);
-  }
-  if (price) setPrice('rub');
-
-  function moveThumb(b) {
-    if (!thumb) return;
-    thumb.style.setProperty('--x', b.offsetLeft + 'px');
-    thumb.style.setProperty('--w', b.offsetWidth + 'px');
-  }
-
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      moveThumb(b);
-      setPrice(b.getAttribute('data-cur'));
-      price.classList.remove('swap');
-      void price.offsetWidth; // перезапуск анимации
-      price.classList.add('swap');
-    });
+  if (!group || !price) return;
+  group.addEventListener('pills:change', function (e) {
+    price.textContent = PRICES[e.detail.tab.getAttribute('data-cur')];
+    price.classList.remove('swap');
+    void price.offsetWidth; // перезапуск анимации
+    price.classList.add('swap');
   });
-
-  function placeThumb() {
-    var on = document.querySelector('.cur[aria-pressed="true"]');
-    if (on) moveThumb(on);
-  }
-  placeThumb();
-  window.addEventListener('resize', placeThumb);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
 })();
 
 // Формы → Google-таблица через Apps Script. Адрес — в <meta name="forms-endpoint">.
@@ -422,48 +366,56 @@
   });
 })();
 
-// Форматы проектов: чипы-переключатели и плашка с ответом
+// Переключатель-«пилюли»: .pills > .pill + .pills-ind. Панели (role=tabpanel из aria-controls) переключает сам,
+// остальным сообщает событием pills:change с { index, tab }.
 (function () {
-  var pick = document.querySelector('.pick');
-  if (!pick) return;
-  var tabs = [].slice.call(pick.querySelectorAll('.pick-tab'));
-  var panels = [].slice.call(pick.querySelectorAll('.pick-panel'));
-  var ind = pick.querySelector('.pick-ind');
-  var cur = 0;
-  function place() {
-    var t = tabs[cur];
-    ind.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
-    ind.style.width = t.offsetWidth + 'px';
-    ind.style.height = t.offsetHeight + 'px';
-  }
-  function select(i, focus) {
-    cur = (i + tabs.length) % tabs.length;
+  [].forEach.call(document.querySelectorAll('.pills'), function (group) {
+    var tabs = [].slice.call(group.querySelectorAll('.pill'));
+    var ind = group.querySelector('.pills-ind');
+    if (!tabs.length || !ind) return;
+    var panels = tabs.map(function (t) {
+      var el = document.getElementById(t.getAttribute('aria-controls') || '');
+      return el && el.getAttribute('role') === 'tabpanel' ? el : null;
+    });
+    var cur = Math.max(0, tabs.findIndex(function (t) { return t.classList.contains('is-on'); }));
+    function place() {
+      var t = tabs[cur];
+      ind.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+      ind.style.width = t.offsetWidth + 'px';
+      ind.style.height = t.offsetHeight + 'px';
+    }
+    function select(i, focus, silent) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        var on = k === cur;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panels[k]) panels[k].classList.toggle('is-on', on);
+      });
+      place();
+      if (focus) tabs[cur].focus();
+      if (!silent) group.dispatchEvent(new CustomEvent('pills:change', { detail: { index: cur, tab: tabs[cur] } }));
+    }
     tabs.forEach(function (t, k) {
-      var on = k === cur;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      panels[k].classList.toggle('is-on', on);
+      t.addEventListener('click', function () { if (k !== cur) select(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(cur - 1, true); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+      });
     });
-    place();
-    if (focus) tabs[cur].focus();
-  }
-  tabs.forEach(function (t, k) {
-    t.addEventListener('click', function () { select(k); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(cur + 1, true); }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(cur - 1, true); }
-      else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
-      else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
-    });
+    group.classList.add('is-js');
+    var holder = group.closest('.pick');
+    if (holder) holder.classList.add('is-js'); // панели форматов прячутся только при живом JS
+    ind.style.transition = 'none';
+    select(cur, false, true);
+    void ind.offsetWidth;
+    ind.style.transition = '';
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   });
-  pick.classList.add('is-js');
-  ind.style.transition = 'none';
-  select(0);
-  void ind.offsetWidth;
-  ind.style.transition = '';
-  window.addEventListener('resize', place);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 
 // Вопросы и правила: большой переключатель над секцией
