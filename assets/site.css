@@ -554,3 +554,4 @@ a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-vi
 .person .person-info{padding-bottom:36px}
 .person .person-top{position:relative;display:block}
 .person .person-top .role{position:absolute;top:1px;right:0}
+.creators-label{color:var(--ink-3)}

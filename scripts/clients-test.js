@@ -24,7 +24,9 @@
   const ds = cr.map(x => x.querySelector('.creator-desc'));
   ok('подписи не длиннее двух строк', ds.every(d => d.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(d).lineHeight) + 1));
   ok('«IT-профессию» не разрывается', (() => { const rg = document.createRange(), n = [...ds[3].querySelectorAll('*'), ds[3]].find(e => /IT-профессию/.test(e.textContent) && e.children.length === 0); return n && n.getClientRects().length === 1; })());
+  ok('в подписях предлоги не висят', ds.every(d => !/(^| )(в|и|по|для|на|с|к|о|из|у|от|до) /i.test(d.textContent)));
   const lab = document.querySelector('#creators .creators-label');
+  ok('заголовок серый', (() => { const c = getComputedStyle(lab).color.match(/[\d.]+/g).map(Number); return c[0] > 80 && c[0] < 180; })());
   ok('заголовок по центру', getComputedStyle(lab).textAlign === 'center' && Math.abs((lab.getBoundingClientRect().left + lab.getBoundingClientRect().right) / 2 - innerWidth / 2) < 2);
   const bc = getComputedStyle(document.querySelector('#creators')).borderTopColor.match(/[\d.]+/g).map(Number);
   ok('обводка полосы серая и деликатная', !(bc[0] < 60 && bc[1] < 60 && bc[2] < 60 && (bc[3] ?? 1) > .6));
