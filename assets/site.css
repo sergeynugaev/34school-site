@@ -530,3 +530,4 @@ a.creator-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a.creator-link:hover,a.creator-link:focus-visible{background:rgba(22,22,26,.06)}
 .creator-mark{height:64px}
 .creators-list .creator-logo[src$="practicum.svg"]{height:64px}
+.person p.bio + p.bio{margin-top:8px}
