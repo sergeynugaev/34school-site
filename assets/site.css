@@ -499,3 +499,13 @@ i,em,cite,address{font-style:normal}
 .creator-logo[src$="practicum.svg"]{width:72px}
 @media (max-width:720px){.creator-logo{height:64px;margin-bottom:8px;transform-origin:left bottom}
   .creator-logo[src$="kruzhok.svg"]{width:58px}.creator-logo[src$="stradarium.svg"]{width:51px}.creator-logo[src$="stradayushchee.png"]{width:37px}.creator-logo[src$="practicum.svg"]{width:58px}}
+/* creators: logo left, text right */
+.creators-list .creator{display:grid;grid-template-columns:var(--lb,72px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;align-items:start}
+.creators-list .creator-logo{grid-column:1;grid-row:1 / span 2;height:64px;width:var(--lb,72px);margin:0;object-position:left top}
+.creators-list .creator b,.creators-list .creator span{grid-column:2}
+.creators-list .creator-logo[src$="kruzhok.svg"]{width:64px}
+.creators-list .creator-logo[src$="stradarium.svg"]{width:56px}
+.creators-list .creator-logo[src$="stradayushchee.png"]{width:40px}
+.creators-list .creator-logo[src$="practicum.svg"]{width:66px}
+@media (max-width:720px){.creators-list .creator{--lb:60px;column-gap:14px}.creators-list .creator-logo{height:54px}
+  .creators-list .creator-logo[src$="kruzhok.svg"]{width:54px}.creators-list .creator-logo[src$="stradarium.svg"]{width:47px}.creators-list .creator-logo[src$="stradayushchee.png"]{width:34px}.creators-list .creator-logo[src$="practicum.svg"]{width:56px}}
