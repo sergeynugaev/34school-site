@@ -82,6 +82,7 @@
     var box = document.createElement('div');
     box.className = 'form-done glass';
     box.setAttribute('data-form-done', kind);
+    if (form.id) box.id = form.id;
     box.setAttribute('role', 'status');
     var h = document.createElement('h3');
     h.textContent = DONE[kind][0];

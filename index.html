@@ -302,6 +302,55 @@
 </section>
 
 
+<section class="section section--buy" id="price">
+  <div class="container">
+    <div class="split buy">
+      <div class="buy-info">
+        <p class="eyebrow">Цена и заявка</p>
+        <h2 class="h2">Первый поток стартует 1 февраля 2027</h2>
+        <div class="cur-switch" role="group" aria-label="Валюта">
+          <span class="cur-thumb" aria-hidden="true"></span>
+          <button class="cur" type="button" data-cur="rub" aria-pressed="true">₽ RUB</button>
+          <button class="cur" type="button" data-cur="eur" aria-pressed="false">€ EUR</button>
+          <button class="cur" type="button" data-cur="usd" aria-pressed="false">$ USD</button>
+        </div>
+        <p class="price-value" id="price-value">50 000 ₽</p>
+        <p class="muted">за всю программу, одним платежом до старта, в рублях или в валюте</p>
+        <ul class="checks buy-checks">
+          <li>Две встречи в неделю с тремя ведущими</li>
+          <li>Группа из 4 человек со своим ведущим</li>
+          <li>Фидбэк по проекту каждую неделю</li>
+          <li>Личная сессия один на один</li>
+          <li>Демо-день с приглашёнными экспертами</li>
+          <li>Записи встреч и материалы на год</li>
+        </ul>
+        <p class="buy-note">На потоке 12 мест. Если в первые 7 дней, то есть после двух встреч, станет понятно, что программа не подходит, вернём деньги полностью.</p>
+        <details class="buy-more">
+          <summary>Что понадобится до старта</summary>
+          <p>Подписка на один AI-инструмент, около $20 в месяц: какой именно, подскажем после заявки. Встречи проходят в Zoom, вся переписка идёт в Telegram.</p>
+        </details>
+      </div>
+      <form class="form glass" id="apply" method="post" data-form="apply" novalidate>
+        <div class="row">
+          <label class="field"><span>Имя родителя</span><input type="text" name="parent" autocomplete="name" required></label>
+          <label class="field"><span>Имя подростка</span><input type="text" name="teen" required></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Возраст</span><input type="number" name="age" min="13" max="17" inputmode="numeric" required></label>
+          <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
+        </div>
+        <label class="field"><span>Страна и город</span><input type="text" name="country" autocomplete="country-name" required></label>
+        <label class="field"><span>Что хочется сделать (необязательно)</span><textarea name="idea" rows="2"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Отправить заявку</button>
+        <p class="form-note" role="status" hidden></p>
+        <p class="form-foot">После заявки напишем, ответим на вопросы и пришлём ссылку на оплату. Вам 18–22? Для студентов есть <a href="#older">отдельная заявка</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="press">
   <div class="container">
     <p class="eyebrow">Пресса</p>
@@ -319,76 +368,6 @@
       <a class="article card" href="https://www.techinsider.ru/technologies/448652-proekt-kruzhok-kak-sdelat-znaniya-dostupnymi/" target="_blank" rel="noopener"><small>TechInsider · про «Кружок»</small><span>Проект «Кружок»: как сделать знания доступными</span><em>Читать →</em></a>
     </div>
     <p class="muted mt-m">А ещё: Сноб, Вокруг света, Skillbox Media, Colta, Theory&amp;Practice, Buro 24/7, SRSLY, Теплица социальных технологий.</p>
-  </div>
-</section>
-
-<section class="section" id="price">
-  <div class="container">
-    <p class="eyebrow">Цена</p>
-    <h2 class="h2">Первый поток: 12 мест</h2>
-    <div class="split mt-l">
-      <div class="price glass">
-        <div class="cur-switch" role="group" aria-label="Валюта">
-          <span class="cur-thumb" aria-hidden="true"></span>
-          <button class="cur" type="button" data-cur="rub" aria-pressed="true">₽ RUB</button>
-          <button class="cur" type="button" data-cur="eur" aria-pressed="false">€ EUR</button>
-          <button class="cur" type="button" data-cur="usd" aria-pressed="false">$ USD</button>
-        </div>
-        <p class="price-value" id="price-value">50 000 ₽</p>
-        <p class="muted">за всю программу: 4 недели, 8 встреч и личная сессия</p>
-        <p class="muted" style="margin-top:16px">Оплата одним платежом до старта занятий. Принимаем оплату в рублях и в валюте, любым удобным способом.</p>
-        <a class="btn" href="#apply" style="margin-top:28px">Подать заявку</a>
-        <p class="muted" style="margin-top:20px;font-size:15px">Если не понравится в течение первых 7 полных дней (это 2 первые встречи), вернём деньги полностью.</p>
-      </div>
-      <div>
-        <h3 class="h3">Что входит</h3>
-        <ul class="checks mt-m">
-          <li>Две встречи в неделю с тремя ведущими</li>
-          <li>Группа из 4 человек со своим ведущим</li>
-          <li>Фидбэк по проекту на каждой неделе</li>
-          <li>Личная сессия один на один</li>
-          <li>Поток до 12 человек</li>
-          <li>Демо-день с приглашёнными экспертами</li>
-          <li>Записи встреч и материалы</li>
-        </ul>
-        <h3 class="h3 mt-l">Что понадобится до старта</h3>
-        <ul class="checks mt-m">
-          <li>Подписка на один AI-инструмент, около $20 в месяц. Какой именно, напишем после заявки.</li>
-          <li>Zoom: встречи проходят там.</li>
-          <li>Telegram: вся коммуникация идёт в нём.</li>
-          <li>Записи встреч доступны год на нашей платформе, их можно скачать.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="apply">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Заявка</p>
-        <h2 class="h2">Подать заявку на первый поток</h2>
-        <p class="sub">Старт 1 февраля 2027, на потоке 12 мест. После заявки мы напишем, ответим на вопросы и пришлём ссылку на оплату.</p>
-        <p class="sub">Вам 18–22? Для студентов есть <a href="#older">отдельная заявка</a> ниже.</p>
-      </div>
-      <form class="form glass" method="post" data-form="apply" novalidate>
-        <div class="row">
-          <label class="field"><span>Имя родителя</span><input type="text" name="parent" autocomplete="name" required></label>
-          <label class="field"><span>Имя подростка</span><input type="text" name="teen" required></label>
-        </div>
-        <div class="row">
-          <label class="field"><span>Возраст</span><input type="number" name="age" min="13" max="17" inputmode="numeric" required></label>
-          <label class="field"><span>Email или Telegram</span><input type="text" name="contact" required></label>
-        </div>
-        <label class="field"><span>Страна и город</span><input type="text" name="country" autocomplete="country-name" required></label>
-        <label class="field"><span>Что хочется сделать (необязательно)</span><textarea name="idea" rows="3"></textarea></label>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных, чтобы мы могли связаться по заявке.</span></label>
-        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Отправить заявку</button>
-        <p class="form-note" role="status" hidden></p>
-      </form>
-    </div>
   </div>
 </section>
 
