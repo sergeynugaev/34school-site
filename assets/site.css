@@ -406,3 +406,4 @@ i,em,cite,address{font-style:normal}
   background-size:200% 100%;animation:petrol 12s ease-in-out infinite alternate;box-shadow:none}
 @keyframes petrol{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){.chips li.chip-metal{animation:none}}
+@media (min-width:900px){.wchip{padding-top:calc(.08em - 1px)}}
