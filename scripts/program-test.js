@@ -1,20 +1,28 @@
-// Расписание: недели строками, встречи и домашка — в одну строку. Вставить в консоль. Ожидается: все PASS.
+// Программа: цветные полосы внахлёст, свёрнуты, раскрываются по клику. Вставить в консоль. Ожидается: все PASS.
 (async () => {
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const t = e => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
-  const s = document.querySelector('#program .sched');
-  ok('есть расписание', !!s);
-  const rows = [...s.querySelectorAll('.sched-row')];
-  ok('4 недели', rows.length === 4);
-  ok('названия недель', rows.map(x => t(x.querySelector('.sched-week h3'))).join('|') === 'Идея: зачем и для кого|Первая версия|Дизайн и упаковка|Рассказать о проекте');
-  ok('в каждой неделе: встреча 1, домашка, встреча 2', rows.every(x => [...x.querySelectorAll('.sched-cell .sched-label')].map(t).join('|').startsWith('Встреча 1') && x.querySelectorAll('.sched-cell').length === 3));
-  ok('финал — демо-день выделен', /Демо-день/.test(t(rows[3].querySelector('.sched-cell--final'))));
-  const bars = [...document.querySelectorAll('#program .sched-bar')].map(t);
-  ok('до старта и после демо-дня — отдельные плашки', bars.length === 2 && /^До старта Знакомство/.test(bars[0]) && /^После демо-дня Личная сессия/.test(bars[1]));
+  const bands = [...document.querySelectorAll('#program .prog .band')];
+  ok('7 полос: знакомство, 4 недели, демо-день, после него', bands.length === 7);
+  ok('названия по порядку', bands.map(x => t(x.querySelector('.band-title'))).join('|') === 'Знакомство|Идея: зачем и для кого|Первая версия|Дизайн и упаковка|Рассказать о проекте|Демо-день с гостями|Личная сессия и стажировка');
+  ok('заголовки антиквой', /Bona Nova/.test(getComputedStyle(bands[0].querySelector('.band-title')).fontFamily) && document.fonts.check('40px "Bona Nova"', 'Идея'));
+  ok('все свёрнуты', bands.every(x => !x.classList.contains('is-open') && x.querySelector('.band-fold').inert && x.querySelector('.band-fold').offsetHeight < 90));
+  ok('в неделях: встреча 1, домашка, встреча 2', bands.slice(1, 5).every(x => [...x.querySelectorAll('.band-label')].map(t).join('|').startsWith('90 минут|Homework|')));
+  ok('демо-день: презентация; после него: личная сессия и стажировка', t(bands[5].querySelector('.band-label')) === 'Презентация' && [...bands[6].querySelectorAll('.band-label')].map(t).join('|') === 'Личная сессия|Возможна стажировка');
+  ok('у каждой полосы свой цвет', new Set(bands.map(x => getComputedStyle(x, '::before').backgroundColor)).size === 7);
+  ok('полосы лежат внахлёст', bands.slice(1).every(x => parseFloat(getComputedStyle(x).marginTop) < 0));
+  bands[1].querySelector('.band-title button').click();
+  await new Promise(f => setTimeout(f, 900));
+  ok('клик раскрывает полосу', bands[1].classList.contains('is-open') && bands[1].querySelector('.band-fold').offsetHeight > 120 && bands[1].querySelector('.band-title button').getAttribute('aria-expanded') === 'true');
+  const d = bands[1];
+  const tops = [...d.querySelectorAll('.band-cell')].map(e => e.getBoundingClientRect().top);
   const wide = innerWidth >= 900;
-  const oneLine = x => { const b = [x.querySelector('.sched-week'), ...x.querySelectorAll('.sched-cell')].map(e => e.getBoundingClientRect().top); return b.every(v => Math.abs(v - b[0]) < 2); };
-  ok(wide ? 'десктоп: неделя и три ячейки в одну строку' : 'телефон: ячейки друг под другом', wide ? rows.every(oneLine) : rows.every(x => !oneLine(x)));
+  ok(wide ? 'десктоп: три ячейки в одну строку' : 'телефон: ячейки в две колонки', wide ? tops.every(v => Math.abs(v - tops[0]) < 2) : Math.abs(tops[1] - tops[0]) < 2 && tops[2] > tops[0] + 10);
+  ok('тема справа по-английски, в заголовке тегов нет', !document.querySelector('.band-tag') && bands.map(x => t(x.querySelector('.band-meta p[lang=en]'))).join('|') === '|Entrepreneurship|AI & vibe coding|Design|Marketing and communication|Pitch|1:1 session, internship');
+  ok('английская тема стоит над второй колонкой', Math.abs(d.querySelector('.band-meta p[lang=en]').getBoundingClientRect().left - d.querySelectorAll('.band-cell')[1].getBoundingClientRect().left) < 1.5);
+  ok('в каждой полосе картинка', bands.every(x => x.querySelector('.band-img')));
+  d.click();
   ok('страница не скроллится вбок', document.documentElement.scrollWidth === innerWidth);
-  ok('старой вертикальной ленты нет', !document.querySelector('#program .timeline'));
+  ok('старой таблицы и дубля про стажировку нет', !document.querySelector('#program .sched') && !document.querySelector('#result .voice'));
   return r;
 })()

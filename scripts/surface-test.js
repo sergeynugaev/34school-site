@@ -16,7 +16,7 @@
     const el = document.querySelector(sel);
     ok('liquid glass: ' + sel, el && blur(cs(el)) && /conic-gradient/.test(cs(el, '::after').backgroundImage));
   }
-  for (const sel of ['.tile', '.form', '.price', '.voice', '.creators']) {
+  for (const sel of ['.tile', '.form', '.price', '.creators']) {
     const el = document.querySelector(sel);
     ok('плоская карточка без стекла: ' + sel, el && !blur(cs(el)));
   }

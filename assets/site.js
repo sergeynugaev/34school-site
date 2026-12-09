@@ -214,6 +214,25 @@
   }, 5000);
 })();
 
+// Программа: полосы свёрнуты, раскрываются по клику на любую часть полосы.
+(function () {
+  'use strict';
+  document.querySelectorAll('.prog .band').forEach(function (band) {
+    var btn = band.querySelector('.band-title button');
+    var fold = band.querySelector('.band-fold');
+    function set(open) {
+      band.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fold.inert = !open;
+    }
+    set(false);
+    band.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      set(!band.classList.contains('is-open'));
+    });
+  });
+})();
+
 // Правила: список сначала свёрнут, пояснение каждого пункта скрыто спойлером: открывается при наведении на пункт, по клику или тапу остаётся открытым.
 (function () {
   'use strict';
