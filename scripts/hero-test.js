@@ -4,7 +4,7 @@
   const t = e => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   await document.fonts.ready; scrollTo(0, 0); await new Promise(x => setTimeout(x, 400));
   const h1 = document.querySelector('h1');
-  ok('заголовок: Месяц практики и поддержки: чему учиться и куда двигаться', t(h1) === 'Месяц практики и поддержки: чему учиться и куда двигаться');
+  ok('заголовок: Школа практики и поддержки: чему учиться и куда двигаться', t(h1) === 'Школа практики и поддержки: чему учиться и куда двигаться');
   ok('весь заголовок чёрный, без выделения', !h1.querySelector('em') && [...h1.querySelectorAll('*')].every(e => getComputedStyle(e).color === getComputedStyle(h1).color));
   const lh = parseFloat(getComputedStyle(h1).lineHeight);
   ok('на десктопе «чему учиться и куда двигаться» во второй строке', innerWidth < 900 || Math.round(h1.getBoundingClientRect().height / lh) === 2 && /поддержки:$/.test(h1.innerText.split('\n')[0].trim()));
@@ -14,7 +14,7 @@
   ok('без сменяющихся фраз', !document.querySelector('.rot'));
   const lead = [...document.querySelectorAll('.hero .lead')].map(p => t(p).replace(/[✌✶☯☻]\uFE0E?\s*/g, ''));
   ok('первый абзац про AI и профессии', lead[0] === 'Проектная работа, чтобы понять, как AI меняет мир и профессии. Участники собирают свой сайт приложение инструмент или игру и пробуют себя в разных ролях.');
-  ok('второй абзац: Мы втроём', lead[1] === 'Мы втроём ведём каждую встречу, делимся перспективой и поддерживаем в том, что по-настоящему интересно.');
+  ok('второй абзац: Три эксперта', lead[1] === 'Три эксперта ведут каждую встречу, делятся перспективой и поддерживают в том, что по-настоящему интересно.');
   ok('заголовок — Helvetica Neue', /^"?Helvetica Neue/.test(getComputedStyle(h1).fontFamily));
   const wc = [...document.querySelectorAll('.hero .lead .wchip')];
   ok('слова-чипы: ' + wc.map(t).join(' · '), wc.map(t).join('|') === '✌︎ сайт|✶ приложение|☯︎ инструмент|☻ игру');
@@ -36,6 +36,9 @@
   ok('кнопки дальше от колонок (' + Math.round(cb.top - lb2.bottom) + ')', innerWidth < 900 || cb.top - lb2.bottom >= 64);
   ok('боковые поля у колонок ≥ 14% ширины (' + Math.round(lb2.left) + ')', innerWidth < 900 || lb2.left >= innerWidth * 0.14);
   ok('кнопка «Как устроена программа»', t(document.querySelector('.hero .btn--ghost')) === 'Как устроена программа');
+  const teen = [...document.querySelectorAll('.hero .chips li')].find(e => /подростков/.test(e.textContent));
+  const ts = teen && getComputedStyle(teen);
+  ok('чип «Для подростков» — плоский медно-титановый перелив', !!ts && /linear-gradient/.test(ts.backgroundImage) && ts.boxShadow === 'none' && (ts.animationName === 'petrol' || matchMedia('(prefers-reduced-motion: reduce)').matches) && teen.classList.contains('chip-metal'));
   const rows = [...document.querySelectorAll('.hero .chips')].map(u => [...u.children].map(t).join('|'));
   ok('два ряда чипов', rows.join(' / ') === 'Онлайн-буткэмп|Для подростков 13–17 лет|Старт 1 февраля 2027 / 12 человек на поток|14 часов занятий|1:1 личная сессия');
   ok('плашек 12 мест / по 4 / 1:1 нет', !document.querySelector('.hero .stats, .hero .stat'));

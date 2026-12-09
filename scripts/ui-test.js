@@ -3,13 +3,13 @@
   const r = []; const ok = (n, c) => r.push((c ? 'PASS ' : 'FAIL ') + n);
   const wait = ms => new Promise(x => setTimeout(x, ms));
   const h1 = document.querySelector('h1');
-  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Месяц практики и поддержки: чему учиться и куда двигаться');
+  ok('h1 = короткий заголовок', h1 && h1.textContent.trim() === 'Школа практики и поддержки: чему учиться и куда двигаться');
   const w = document.querySelector('.nav .brand');
   ok('логотип 3/4 School — SVG', w && !!w.querySelector('svg.logo'));
-  const lead = document.querySelector('.hero .lead');
+  const lead = document.querySelector('.hero .lead--2');
   const faces = lead && lead.querySelectorAll('.facepile a[href="#team"]');
   ok('3 аватарки в лиде ведут к команде', faces && faces.length === 3);
-  ok('аватарки стоят после «Мы втроём»', lead && /Мы втроём\s*$/.test(lead.innerHTML.split('<span class="facepile')[0].replace(/<[^>]+>/g, '')));
+  ok('аватарки стоят после «Три эксперта»', lead && /Три эксперта\s*$/.test(lead.innerHTML.split('<span class="facepile')[0].replace(/<[^>]+>/g, '')));
   ok('у аватарок есть подписи', faces && [...faces].every(a => a.getAttribute('aria-label')));
   const blur = document.querySelector('.scroll-blur');
   ok('полоса размытия сверху', blur && getComputedStyle(blur).position === 'fixed');

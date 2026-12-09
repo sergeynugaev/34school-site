@@ -399,3 +399,10 @@ i,em,cite,address{font-style:normal}
 .wchip{display:inline;padding:.08em .42em;border:1px solid rgba(22,22,26,.28);border-radius:.45em;line-height:inherit;color:var(--ink);white-space:nowrap;background:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .wchip-i{font-size:.9em;margin-right:.05em;font-variant-emoji:text}
 @media (max-width:720px){.hero{padding-top:96px;padding-bottom:56px}.hero .chips--2{margin-bottom:22px}}
+
+/* Чип «Для подростков»: плоский перелив медь — титан, без объёма */
+.chips li.chip-metal{color:#2A2320;background-color:#D9C4B8;
+  background-image:linear-gradient(115deg,#E2B79A 0%,#E8C6AE 18%,#D8C2C4 34%,#C3C8D4 50%,#B9CBCF 66%,#CBCED3 82%,#E2B79A 100%);
+  background-size:200% 100%;animation:petrol 12s ease-in-out infinite alternate;box-shadow:none}
+@keyframes petrol{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.chips li.chip-metal{animation:none}}
