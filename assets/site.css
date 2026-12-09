@@ -544,3 +544,7 @@ a.creator-link::after{content:"";position:absolute;inset:-.5px;border-radius:inh
   background:conic-gradient(from -75deg,rgba(0,0,0,.22),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 94%,rgba(0,0,0,.22)),linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 a.creator-link:hover::before,a.creator-link:hover::after,a.creator-link:focus-visible::before,a.creator-link:focus-visible::after{opacity:1}
+.creator-desc{max-width:none}
+.creator-desc .nw{white-space:nowrap}
+@media (min-width:1000px){.creator-link{padding:18px 10px}}
+@media (max-width:720px){.creators-list{grid-template-columns:1fr;gap:2px}.creator-link{padding:12px 8px;gap:8px}.creator-mark{height:48px}}

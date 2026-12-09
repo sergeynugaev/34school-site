@@ -21,6 +21,9 @@
   const hov = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules]; } catch (e) { return []; } }).filter(q => q.selectorText && /creator-link:hover::(before|after)/.test(q.selectorText));
   ok('ховер проектов — liquid glass: стеклянный ободок появляется при наведении', /conic-gradient/.test(getComputedStyle(ln, '::after').backgroundImage) && getComputedStyle(ln, '::after').opacity === '0' && hov.some(q => q.style.opacity === '1'));
   ok('в клиентах Harbour.Space Institute', cl_names().includes('Harbour.Space Institute') && !cl_names().includes('Harbour.Space University'));
+  const ds = cr.map(x => x.querySelector('.creator-desc'));
+  ok('подписи не длиннее двух строк', ds.every(d => d.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(d).lineHeight) + 1));
+  ok('«IT-профессию» не разрывается', (() => { const rg = document.createRange(), n = [...ds[3].querySelectorAll('*'), ds[3]].find(e => /IT-профессию/.test(e.textContent) && e.children.length === 0); return n && n.getClientRects().length === 1; })());
   const lab = document.querySelector('#creators .creators-label');
   ok('заголовок по центру', getComputedStyle(lab).textAlign === 'center' && Math.abs((lab.getBoundingClientRect().left + lab.getBoundingClientRect().right) / 2 - innerWidth / 2) < 2);
   const bc = getComputedStyle(document.querySelector('#creators')).borderTopColor.match(/[\d.]+/g).map(Number);
