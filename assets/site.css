@@ -1024,3 +1024,7 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .rules.is-pick li:focus-visible b{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:1000px){.rules.is-pick{columns:2}}
 @media (max-width:640px){.rules.is-pick{columns:2;column-gap:20px;font-size:14px}.rules.is-pick li{padding:7px 0}.rules-sign{margin-bottom:32px}}
+/* Правила, список: выбранное или наведённое начало — как чип в тексте: без фона, с обводкой цвета текста */
+.rules.is-pick li b{display:inline;padding:.08em .42em;margin-left:-.42em;border:1px solid transparent;border-radius:.45em;transition:border-color .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rules.is-pick li.is-on b{box-shadow:none;border-color:currentColor}
+.rules.is-pick li:focus-visible b{outline:none;border-color:currentColor}

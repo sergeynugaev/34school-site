@@ -252,12 +252,14 @@
     cuts.forEach(function (e) { out.push(words.slice(s, e)); s = e; });
     return out;
   }
-  var panels = items.map(function (li) {
+  // цвета знаков — те же, что у форматов проектов, вперемешку, соседние не повторяются
+  var TONES = ['ochre', 'sky', 'rose', 'olive', 'grey'], TONE_ORDER = [0, 2, 1, 4, 3, 0, 1, 2, 3, 0, 4, 2, 1, 3, 0, 2];
+  var panels = items.map(function (li, idx) {
     var b = li.querySelector('b').textContent.trim(), more = li.querySelector('.rule-more');
     var text = b + (more && more.textContent.trim() !== '☻' ? ' ' + more.textContent.trim() : '');
     var glyph = more && more.textContent.trim() === '☻';
     var p = document.createElement('div'); p.className = 'pick-panel';
-    var s = document.createElement('div'); s.className = 'stack stack--ochre';
+    var s = document.createElement('div'); s.className = 'stack stack--' + TONES[TONE_ORDER[idx % TONE_ORDER.length]];
     lines(text.split(/\s+/)).forEach(function (ws) {
       var row = document.createElement('span'); row.dataset.words = ws.join(' ');
       var i = document.createElement('i'); i.textContent = ws.join(' '); row.appendChild(i);
