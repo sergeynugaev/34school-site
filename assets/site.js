@@ -605,3 +605,23 @@
   }
   requestAnimationFrame(tick);
 })();
+
+// Стопки слов в «Что получится»: на телефоне каждая растягивается до краёв колонки (подгоняем размер шрифта, вся вёрстка стопки в em).
+(function () {
+  var stage = document.querySelector('.pick-stage');
+  var stacks = [].slice.call(document.querySelectorAll('.stack'));
+  if (!stage || !stacks.length) return;
+  var mq = window.matchMedia('(max-width:640px)');
+  function fit() {
+    stacks.forEach(function (s) { s.style.fontSize = ''; });
+    if (!mq.matches) return;
+    var avail = stage.clientWidth;
+    stacks.forEach(function (s) {
+      var w = s.getBoundingClientRect().width, fs = parseFloat(getComputedStyle(s).fontSize);
+      if (w) s.style.fontSize = Math.min(fs * avail / w, 22).toFixed(2) + 'px';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
