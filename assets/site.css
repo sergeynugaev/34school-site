@@ -846,3 +846,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .prog::after{display:none}
   #program{padding-bottom:20px}
 }
+/* Аватарки «Мы» на сенсорных экранах: касание показывает имя, а не уводит к ведущим */
+.face.is-tip{transform:translateY(-4px) scale(1.08);z-index:2}
+.face.is-tip::after{opacity:1;transform:translate(-50%,0)}

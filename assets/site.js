@@ -533,3 +533,22 @@
   box.classList.add('is-js');
   requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-ready'); }); });
 })();
+
+// Аватарки «Мы»: на сенсорных экранах касание только показывает имя (без перехода к секции ведущих).
+(function () {
+  var faces = [].slice.call(document.querySelectorAll('.facepile .face'));
+  if (!faces.length) return;
+  var touch = window.matchMedia('(hover: none)');
+  function hide() { faces.forEach(function (f) { f.classList.remove('is-tip'); }); }
+  faces.forEach(function (f) {
+    f.addEventListener('click', function (e) {
+      if (!touch.matches) return;
+      e.preventDefault();
+      var on = f.classList.contains('is-tip');
+      hide();
+      if (!on) f.classList.add('is-tip');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.facepile')) hide(); });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
