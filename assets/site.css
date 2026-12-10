@@ -849,3 +849,13 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Аватарки «Мы» на сенсорных экранах: касание показывает имя, а не уводит к ведущим */
 .face.is-tip{transform:translateY(-4px) scale(1.08);z-index:2}
 .face.is-tip::after{opacity:1;transform:translate(-50%,0)}
+/* «От создателей» на телефоне: лента с боковым скроллом — две карточки и краешек третьей, текст в 3–4 строки */
+@media (max-width:720px){
+  .creators-inner{align-items:stretch}
+  .creators-list{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    gap:10px;margin:0 -12px;padding:2px 12px 4px;scroll-padding:0 12px;width:auto}
+  .creators-list::-webkit-scrollbar{display:none}
+  .creators-list .creator{flex:0 0 36%;scroll-snap-align:start}
+  .creator-link{padding:16px 12px;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px}
+}
+@media (min-width:641px) and (max-width:720px){.creators-list{margin:0 -24px;padding-left:24px;padding-right:24px;scroll-padding:0 24px}}
