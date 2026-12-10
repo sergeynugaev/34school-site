@@ -917,3 +917,21 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Шапка уходит вверх, когда к ней подъезжает логотип футера — чтобы не закрывала небо */
 .nav-wrap{transition:transform .35s ease,opacity .35s ease}
 .nav-wrap.is-away{transform:translateY(-120%);opacity:0;pointer-events:none}
+/* Десктоп: картинка целиком в рамке по центру футера, вокруг фон страницы; логотип в небе; низ — обычным тёмным текстом */
+@media (min-width:861px){
+  .footer{background:var(--bg);color:var(--ink-2);padding:80px 0 44px;border-top:1px solid var(--line)}
+  .foot-scene{width:min(860px,calc(100% - 48px));height:auto;max-height:none;min-height:0;aspect-ratio:1080/675;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(22,22,40,.14),0 30px 60px -34px rgba(22,22,40,.45)}
+  .foot-bg{object-position:50% 50%}
+  .footer .foot-bar{position:relative;left:auto;right:auto;bottom:auto;padding-top:48px;padding-bottom:0;color:var(--ink-3)}
+  .footer .foot-bar::before{display:none}
+  .foot-contact a{color:var(--ink);border-bottom-color:rgba(22,22,26,.3)}
+  .foot-contact a:hover{border-color:var(--ink)}
+  .footer .news-title{color:var(--ink)}
+  .footer .news-row .field input{background:var(--paper);border-color:var(--line)}
+  .footer .news .btn{background:var(--ink);color:#fff}
+  .footer .news .btn:hover{background:#000}
+  .news-note{color:var(--ink-3)}
+  .footer .form-note,.footer .form-done h3{color:var(--ink)}
+  .footer .form-done p{color:var(--ink-3)}
+}
