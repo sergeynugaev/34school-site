@@ -942,3 +942,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 }
 /* Поле email в футере чуть уже, кнопка с текстом «Подписаться на новости» */
 @media (min-width:861px){.footer .news-row .field{flex:0 1 220px;min-width:0}.footer .news-row{justify-content:center}.footer .news .btn{white-space:nowrap;flex:none}}
+/* Десктоп: футер на весь экран, маленькая картинка ровно посередине, строка с почтой и подпиской у низа */
+@media (min-width:861px){
+  .footer{min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:center;justify-content:center}
+  .foot-scene{flex:none}
+}
