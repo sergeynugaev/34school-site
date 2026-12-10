@@ -591,7 +591,15 @@
   }
   window.addEventListener('resize', remeasure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure); // шрифт догрузился — ширины чипов поменялись
+  // Едет только пока видна: постоянная анимация вне экрана заставляет Safari пересобирать слои, и соседние блоки (пилюли) дёргаются
+  var seen = true, raf = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting;
+    if (seen && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+  }).observe(box);
   function tick(t) {
+    raf = 0;
+    if (!seen) return;
     var dt = last ? Math.min(t - last, 50) / 1000 : 0; last = t;
     if (user && t > hold) {  // рука отпустила и инерция кончилась: вернуть позицию в середину ленты
       user = false; var s = box.scrollLeft, w = inRange(s); if (w !== s) box.scrollLeft = w;
@@ -601,9 +609,9 @@
       if (box.scrollLeft + shift >= set * 2) shift -= set;
       draw();
     }
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  raf = requestAnimationFrame(tick);
 })();
 
 // Стопки слов в «Что получится»: на телефоне каждая растягивается до краёв колонки (подгоняем размер шрифта, вся вёрстка стопки в em).

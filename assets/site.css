@@ -997,3 +997,7 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .btn:not(.btn--ghost)::before{animation-direction:alternate-reverse}
 /* Чипы в тексте — плоские: тонкий контур цвета текста, без теней и объёма */
 .wchip{border:1px solid currentColor;background:transparent;box-shadow:none}
+/* Перелив чёрной кнопки крутится только под курсором — постоянная анимация на всех кнопках заставляла Safari пересобирать слои */
+.btn:not(.btn--ghost)::before{animation:none}
+.btn:not(.btn--ghost):hover::before{animation:petrol 12s ease-in-out infinite alternate-reverse}
+@media (prefers-reduced-motion:reduce){.btn:not(.btn--ghost):hover::before{animation:none}}
