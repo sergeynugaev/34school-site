@@ -862,9 +862,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (max-width:640px){.section:not(.hero):not(.section--rules){padding-top:75px}}
 /* Десктоп: от нижнего края программы до «Цены и заявки» обычный отступ секции */
 @media (min-width:641px){#program{padding-bottom:0}#price{padding-top:112px}}
-/* Клиенты: бегущая строка из стеклянных чипов, зациклена; лента скроллится и пальцем */
+/* Клиенты: бегущая строка простым текстом без разделителей, зациклена; лента скроллится и пальцем */
 .clients-marquee{width:min(100vw,1280px);margin:36px 0 44px calc(50% - min(50vw,640px));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .clients-marquee::-webkit-scrollbar{display:none}
-.clients-marquee .clients-list{flex-wrap:nowrap;gap:10px;margin:0;padding:4px 0 6px;width:max-content;will-change:transform}
-@media (max-width:640px){.clients-marquee{margin-top:32px;margin-bottom:36px}}
+.clients-marquee .clients-list{flex-wrap:nowrap;gap:36px;margin:0;padding:4px 0 6px;width:max-content;will-change:transform;font-size:17px;color:var(--ink-2)}
+.clients-marquee .client{padding:0;border:0;border-radius:0;box-shadow:none;background:none;line-height:1.5}
+@media (max-width:640px){.clients-marquee{margin-top:32px;margin-bottom:36px}.clients-marquee .clients-list{font-size:16px;gap:28px}}
