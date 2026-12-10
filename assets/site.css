@@ -920,8 +920,7 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Десктоп: картинка целиком в рамке по центру футера, вокруг фон страницы; логотип в небе; низ — обычным тёмным текстом */
 @media (min-width:861px){
   .footer{background:var(--bg);color:var(--ink-2);padding:80px 0 44px;border-top:1px solid var(--line)}
-  .foot-scene{width:min(860px,calc(100% - 48px));height:auto;max-height:none;min-height:0;aspect-ratio:1080/675;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;
-    box-shadow:0 0 0 .5px rgba(22,22,40,.14),0 30px 60px -34px rgba(22,22,40,.45)}
+  .foot-scene{width:min(860px,calc(100% - 48px));height:auto;max-height:none;min-height:0;aspect-ratio:1080/675;margin:0 auto;border-radius:0;overflow:hidden;box-shadow:none}
   .foot-bg{object-position:50% 50%}
   .footer .foot-bar{position:relative;left:auto;right:auto;bottom:auto;padding-top:48px;padding-bottom:0;color:var(--ink-3)}
   .footer .foot-bar::before{display:none}
