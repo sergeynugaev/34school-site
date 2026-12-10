@@ -834,13 +834,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Пресса: блок превью по высоте текущей карточки, а не самой длинной — неактивные карточки вынуты из потока */
 .press.is-js .press-stage{position:relative}
 .press.is-js .press-panel:not(.is-on){position:absolute;top:0;left:0;right:0}
-/* Телефон: боковые отступы вдвое меньше (24 → 12px, у шапки 16 → 8px); полосы «во всю ширину» подтянуты к новому краю */
-@media (max-width:640px){
-  .container{padding:0 12px}
-  .nav-wrap{padding-left:8px;padding-right:8px}
-  .team{margin-left:-12px;margin-right:-12px;padding:0 12px 8px;scroll-padding:0 12px}
-  .poster-panel{margin-inline:-12px;padding-inline:20px}
-}
 /* Телефон: под программой не рисуем подложку с тенью (читалась как лишняя полоса) и подтягиваем цену ближе */
 @media (max-width:640px){
   .prog::after{display:none}
@@ -853,9 +846,15 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (max-width:720px){
   .creators-inner{align-items:stretch}
   .creators-list{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    gap:10px;margin:0 -12px;padding:2px 12px 4px;scroll-padding:0 12px;width:auto}
+    gap:10px;margin:0 -24px;padding:2px 24px 4px;scroll-padding:0 24px;width:auto}
   .creators-list::-webkit-scrollbar{display:none}
   .creators-list .creator{flex:0 0 36%;scroll-snap-align:start}
   .creator-link{padding:16px 12px;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px}
 }
-@media (min-width:641px) and (max-width:720px){.creators-list{margin:0 -24px;padding-left:24px;padding-right:24px;scroll-padding:0 24px}}
+/* Над ценой на всех экранах: без подложки с тенью под программой (читалась как полоса) и без двойного отступа */
+.prog::after{display:none}
+.prog{margin-bottom:0}
+#program{padding-bottom:40px}
+@media (max-width:640px){#program{padding-bottom:20px}}
+/* Последняя свёрнутая строка программы: край не обрезан, а растворяется (раньше его закрывала подложка) */
+.prog .band:last-child:not(.is-open) .band-fold > div{-webkit-mask-image:linear-gradient(#000 10%,transparent);mask-image:linear-gradient(#000 10%,transparent)}
