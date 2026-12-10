@@ -1042,3 +1042,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .rules-sign .stack-g{color:var(--bg)}
 /* Закреплённый пункт всегда чёрный, наведение его не перекрашивает */
 .rules.is-pick li.is-on,.rules.is-pick li.is-on.is-hover{color:var(--ink)}
+/* Фото ведущих — чёрно-белые (и в карточках, и в аватарках в начале); смайлик про мемы — снова чёрный */
+.person img,.face img{filter:grayscale(1)}
+.rules-sign .stack-g{color:var(--ink)}
