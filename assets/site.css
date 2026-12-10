@@ -993,3 +993,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Чёрная кнопка, ховер: загорается тем же переливом, что чип «Для подростков 13–17 лет» */
 .btn:not(.btn--ghost):hover{color:#F4ECE0}
 @media (prefers-reduced-motion:reduce){.btn:not(.btn--ghost)::before{animation:none}}
+/* Чёрная кнопка, ховер: свой перелив — синего меньше, бронза шире; движется навстречу чипу и быстрее, с лёгким «дыханием» */
+.btn:not(.btn--ghost)::before{
+  background-image:linear-gradient(115deg,#3B2612 0%,#57400F 26%,#4A2E14 48%,#2348B0 66%,#2B5FD6 71%,#4A3A12 84%,#3B2612 100%);
+  background-size:260% 100%;background-position:100% 50%;animation:btn-flow 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes btn-flow{0%{background-position:100% 50%}50%{background-position:15% 50%}100%{background-position:100% 50%}}
