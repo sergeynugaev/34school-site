@@ -215,155 +215,36 @@
   });
 })();
 
-// Правила: список сначала свёрнут, пояснение каждого пункта скрыто спойлером: открывается при наведении на пункт, по клику или тапу остаётся открытым.
+// Правила — плашки-ступеньки, как знаки форматов: на плашке начало фразы, продолжение появляется под знаком
+// при наведении, фокусе или тапе. Плашки выстроены от коротких к длинным, поэтому знак расширяется книзу.
 (function () {
   'use strict';
-  var section = document.querySelector('.section--rules');
-  if (!section) return;
-  section.classList.add('has-spoilers');
-
-
-  // Спойлер как в Telegram: облако мелких частиц, каждая летит в свою сторону, вспыхивает и гаснет.
-  // При открытии облако плавно гаснет на месте, текст проявляется.
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DENSITY = 0.09; // частиц на квадратный пиксель текста
-  var items = [];
-  var raf = 0, last = 0;
-
-  function spawn(it, p, fresh) {
-    var r = it.rects[0], k = Math.random() * it.area, i;
-    for (i = 0; i < it.rects.length; i++) { r = it.rects[i]; k -= r.w * r.h; if (k <= 0) break; }
-    var a = Math.random() * 6.2832, v = 2 + Math.random() * 4; // пыльца держится у самой строки
-    p.x = r.x + Math.random() * r.w; p.y = r.y + Math.random() * r.h;
-    p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v;
-    p.px = 0; p.py = 0;
-    p.max = 0.7 + Math.random() * 1.3;
-    p.t = fresh ? Math.random() * p.max : 0;
-    p.s = Math.random() < 0.3 ? 1.5 : 1;
-    p.a = Math.random() < 0.35 ? 0.9 : Math.random() < 0.5 ? 0.6 : 0.35;
-    return p;
+  var list = document.querySelector('.section--rules .rules');
+  var note = document.querySelector('.section--rules .rules-note');
+  if (!list || !note) return;
+  var items = [].slice.call(list.children);
+  items.sort(function (a, b) { return a.querySelector('b').textContent.length - b.querySelector('b').textContent.length; })
+    .forEach(function (li) { list.appendChild(li); });
+  list.classList.add('is-tiles');
+  note.hidden = false;
+  var cur = null;
+  function show(li) {
+    if (cur === li) return;
+    if (cur) cur.classList.remove('is-on');
+    cur = li; li.classList.add('is-on');
+    var more = li.querySelector('.rule-more');
+    note.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = li.querySelector('b').textContent;
+    note.appendChild(b);
+    if (more) note.appendChild(document.createTextNode(' ' + more.textContent));
   }
-
-  function measure(it) {
-    var box = it.li.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    it.w = box.width; it.h = box.height; it.dpr = dpr;
-    it.ink = getComputedStyle(it.li.querySelector('b') || it.li).color; // частицы цвета текста
-    it.cv.width = Math.round(box.width * dpr); it.cv.height = Math.round(box.height * dpr);
-    it.rects = []; it.area = 0;
-    var list = it.sp.getClientRects();
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i];
-      if (r.width < 2) continue;
-      it.rects.push({ x: r.left - box.left, y: r.top - box.top + 2, w: r.width, h: r.height - 4 });
-      it.area += r.width * (r.height - 4);
-    }
-    var n = it.rects.length ? Math.round(it.area * DENSITY) : 0;
-    it.ps.length = Math.min(it.ps.length, n);
-    for (var j = 0; j < it.ps.length; j++) spawn(it, it.ps[j], true);
-    while (it.ps.length < n) it.ps.push(spawn(it, {}, true));
-    it.dirty = true;
-  }
-
-  function draw(it, dt) {
-    var c = it.ctx, ps = it.ps, vis = 1 - it.r;
-    c.setTransform(it.dpr, 0, 0, it.dpr, 0, 0);
-    c.clearRect(0, 0, it.w, it.h);
-    if (vis <= 0.01) return;
-    c.fillStyle = it.ink;
-    for (var i = 0; i < ps.length; i++) {
-      var p = ps[i];
-      p.t += dt;
-      if (p.t >= p.max) { if (it.open) continue; spawn(it, p, false); }
-      p.x += (p.vx + p.px) * dt; p.y += (p.vy + p.py) * dt;
-      p.px *= 0.9; p.py *= 0.9;
-      c.globalAlpha = p.a * vis * Math.sin(3.1416 * p.t / p.max);
-      c.fillRect(p.x, p.y, p.s, p.s);
-    }
-    c.globalAlpha = 1;
-  }
-
-  function frame(now) {
-    raf = 0;
-    var dt = Math.min((now - last) / 1000, 0.05); last = now;
-    var busy = false;
-    items.forEach(function (it) {
-      if (!it.seen) return;
-      var goal = it.open ? 1 : 0;
-      if (it.r !== goal) {
-        it.r += (goal > it.r ? 1 : -1) * dt / 0.5;
-        it.r = Math.max(0, Math.min(1, it.r));
-        it.dirty = true;
-      }
-      if (still) { if (it.dirty) { draw(it, 0); it.dirty = false; } return; }
-      if (it.r < 1 || it.dirty) { draw(it, dt); it.dirty = false; busy = busy || it.r < 1 || it.r !== goal; }
-    });
-    if (busy) kick();
-  }
-  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-
-  function setOpen(it, e) {
-    var open = it.hover || it.pinned;
-    if (open === it.open) return;
-    it.open = open;
-    it.li.classList.toggle('is-open', open);
-    if (open) {
-      // Без разлёта: облако спокойно гаснет на месте, пока проявляется текст
-      it.ps.forEach(function (p) { p.max = Math.max(p.max, p.t + 0.6); });
-    } else {
-      it.ps.forEach(function (p) { spawn(it, p, true); });
-    }
-    kick();
-  }
-
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (en) { en.target._sp.seen = en.isIntersecting; });
-    kick();
-  }, { rootMargin: '100px' }) : null;
-  var ro = 'ResizeObserver' in window ? new ResizeObserver(function (es) {
-    es.forEach(function (en) { measure(en.target._sp); });
-    kick();
-  }) : null;
-
-  section.querySelectorAll('.rules li').forEach(function (li) {
-    var sp = li.querySelector('.spoiler');
-    if (!sp) return;
-    var cv = document.createElement('canvas');
-    cv.className = 'spoiler-fx'; cv.setAttribute('aria-hidden', 'true');
-    li.appendChild(cv);
-    var it = li._sp = { li: li, sp: sp, cv: cv, ctx: cv.getContext('2d'), ps: [], rects: [], area: 0, r: 0, open: false, hover: false, pinned: false, seen: !io, dirty: true };
-    items.push(it);
-    measure(it);
-    if (io) io.observe(li);
-    if (ro) ro.observe(li);
-    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { it.hover = true; setOpen(it, e); } });
-    li.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { it.hover = false; setOpen(it, e); } });
-    li.addEventListener('click', function (e) { it.pinned = !it.pinned; setOpen(it, e); });
+  items.forEach(function (li) {
+    li.tabIndex = 0;
+    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(li); });
+    li.addEventListener('focus', function () { show(li); });
+    li.addEventListener('click', function () { show(li); });
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(measure); kick(); });
-  kick();
-
-  var fold = section.querySelector('.rules-fold');
-  var btn = section.querySelector('.rules-more');
-  if (!fold || !btn) return;
-  fold.classList.add('is-collapsed');
-  btn.hidden = false;
-  btn.addEventListener('click', function () {
-    var open = fold.classList.contains('is-collapsed');
-    var from = fold.offsetHeight;
-    fold.classList.toggle('is-collapsed', !open);
-    fold.style.maxHeight = '';
-    var to = open ? fold.scrollHeight : fold.offsetHeight;
-    fold.classList.add('is-moving');
-    fold.style.maxHeight = from + 'px';
-    void fold.offsetHeight; // запуск перехода
-    fold.style.maxHeight = to + 'px';
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Свернуть' : 'Показать все правила';
-    clearTimeout(fold._t);
-    fold._t = setTimeout(function () { fold.style.maxHeight = ''; fold.classList.remove('is-moving'); }, 650);
-    if (!open) section.scrollIntoView({ block: 'start' });
-  });
+  show(list.children[0]);
 })();
 
 // Переключатель-«пилюли»: .pills > .pill + .pills-ind. Панели (role=tabpanel из aria-controls) переключает сам,
