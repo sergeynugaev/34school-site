@@ -995,3 +995,5 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (prefers-reduced-motion:reduce){.btn:not(.btn--ghost)::before{animation:none}}
 /* Чёрная кнопка, ховер: тот же перелив, что у чипа, но движется в обратную сторону */
 .btn:not(.btn--ghost)::before{animation-direction:alternate-reverse}
+/* Чипы в тексте — плоские: тонкий контур цвета текста, без теней и объёма */
+.wchip{border:1px solid currentColor;background:transparent;box-shadow:none}
