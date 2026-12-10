@@ -1003,3 +1003,9 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (prefers-reduced-motion:reduce){.btn:not(.btn--ghost):hover::before{animation:none}}
 /* Широкая ячейка («Презентация») на телефоне и планшете тоже на две колонки */
 @media (max-width:899px){.band-cell--wide{grid-column:span 2}}
+/* Чипы над ценой на телефоне: порядок, при котором они ложатся в три строки, а не в четыре */
+@media (max-width:640px){
+  .buy-chips li:nth-child(1){order:1}.buy-chips li:nth-child(3){order:2}
+  .buy-chips li:nth-child(2){order:3}.buy-chips li:nth-child(4){order:4}
+  .buy-chips li:nth-child(5){order:5}
+}
