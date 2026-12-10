@@ -937,6 +937,12 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Десктоп: картинка опущена к низу страницы (108px до края), строка с подпиской лежит слоем поверх неё у самого низа */
 @media (min-width:861px){
   .footer{padding:80px 0 108px}
-  .footer .foot-bar{position:absolute;left:0;right:0;bottom:28px;z-index:2;padding-top:0;align-items:center}
+  .footer .foot-bar{position:absolute;left:0;right:0;bottom:44px;z-index:2;padding-top:0;align-items:center}
   .footer .news-title{font-weight:400;color:var(--ink-2)}
+}
+/* Подпись под полем подписки — тем же шрифтом, что «© est. 2026»; на десктопе не влияет на выравнивание: поле стоит по центру строки с почтой и ИП */
+.news-caption{margin:0;font-size:14px;line-height:1.5;color:inherit}
+@media (min-width:861px){
+  .footer .news{position:relative}
+  .footer .news-caption{position:absolute;top:100%;left:0;right:0;margin-top:4px}
 }
