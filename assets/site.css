@@ -834,3 +834,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Пресса: блок превью по высоте текущей карточки, а не самой длинной — неактивные карточки вынуты из потока */
 .press.is-js .press-stage{position:relative}
 .press.is-js .press-panel:not(.is-on){position:absolute;top:0;left:0;right:0}
+/* Телефон: боковые отступы вдвое меньше (24 → 12px, у шапки 16 → 8px); полосы «во всю ширину» подтянуты к новому краю */
+@media (max-width:640px){
+  .container{padding:0 12px}
+  .nav-wrap{padding-left:8px;padding-right:8px}
+  .team{margin-left:-12px;margin-right:-12px;padding:0 12px 8px;scroll-padding:0 12px}
+  .poster-panel{margin-inline:-12px;padding-inline:20px}
+}
