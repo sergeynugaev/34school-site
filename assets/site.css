@@ -1052,3 +1052,5 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   html.is-bottom{background:#22230f}
   .footer{padding-bottom:env(safe-area-inset-bottom)}
 }
+/* Пункт правил при переносе обводится целиком, одной рамкой на обе строки */
+.rules.is-pick li b{display:inline-block;max-width:100%;box-sizing:border-box}

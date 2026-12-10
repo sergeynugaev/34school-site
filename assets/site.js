@@ -301,7 +301,8 @@
       rows[0].appendChild(g);
     }
     var avail = sign.clientWidth, w = s.getBoundingClientRect().width;
-    if (w > avail) s.style.fontSize = (fs * avail / w).toFixed(2) + 'px';
+    // знак не шире колонки; на телефоне растягиваем до краёв (как знаки форматов), но не крупнее 22px
+    if (avail && (w > avail || matchMedia('(max-width:640px)').matches)) s.style.fontSize = Math.min(fs * avail / w, 22).toFixed(2) + 'px';
   }
   function layout() { panels.forEach(shape); }
 
@@ -333,6 +334,11 @@
   });
   layout(); pin(0);
   window.addEventListener('resize', layout);
+  // вкладка с правилами при загрузке скрыта — знаки собираем заново, когда блок получает ширину (иначе первый знак уезжает)
+  if ('ResizeObserver' in window) {
+    var lastW = 0;
+    new ResizeObserver(function () { var w = sign.clientWidth; if (w && w !== lastW) { lastW = w; layout(); } }).observe(sign);
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
 
