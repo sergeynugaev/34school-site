@@ -872,3 +872,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* «От создателей»: ровные переносы без одиноких слов; на телефоне больше воздуха сверху и снизу */
 .creator-desc{text-wrap:pretty}
 @media (max-width:720px){.creators-inner{padding-top:48px;padding-bottom:52px;gap:22px}}
+/* Форма заявки на телефоне: во всю ширину экрана, без скруглений, края видны тонкими линиями сверху и снизу */
+@media (max-width:640px){
+  .apply-wrap{margin-left:-24px;margin-right:-24px}
+  #apply,.older-pop{border-radius:0;border-width:1px 0;border-color:rgba(22,22,26,.14);padding:32px 24px}
+}
