@@ -934,3 +934,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .footer .form-note,.footer .form-done h3{color:var(--ink)}
   .footer .form-done p{color:var(--ink-3)}
 }
+/* Десктоп: сначала подписка, контакт и реквизиты, картинка — под ними, у самого низа страницы */
+@media (min-width:861px){
+  .footer{display:flex;flex-direction:column;padding:56px 0 108px}
+  .footer .foot-bar{order:0;padding-top:0;align-items:center;width:100%;box-sizing:border-box}
+  .foot-scene{order:1;margin-top:48px}
+  .footer .news-title{font-weight:400;color:var(--ink-2)}
+}
