@@ -625,3 +625,19 @@
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// Шапка уходит вверх, когда логотип в футере доезжает до неё (иначе она закрывает небо с логотипом).
+(function () {
+  var nav = document.querySelector('.nav-wrap'), logo = document.querySelector('.footer .foot-logo');
+  if (!nav || !logo) return;
+  var ticking = false;
+  function check() {
+    ticking = false;
+    var away = logo.getBoundingClientRect().top < nav.offsetHeight + 12;
+    if (nav.contains(document.activeElement)) away = false; // не прячем, пока в шапке фокус
+    nav.classList.toggle('is-away', away);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();

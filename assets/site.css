@@ -820,8 +820,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (prefers-reduced-motion:reduce){.press-panel,.press-shot img,.press-card{transition:none!important}}
 
 /* Картинка над футером, просто так: три четверти экрана во всю ширину */
-.outro{height:75vh;height:75svh;min-height:380px;overflow:hidden}
-.outro img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 
 /* Телефон: десктопные 112px между секциями превращались в пустые экраны. Нижние отступы ужимаем,
    стык двух светлых секций остаётся 28px сверху, секция вопросов начинается ближе */
@@ -884,3 +882,38 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 #press{padding-bottom:56px}
 .section--rules{padding-top:56px}
 @media (max-width:640px){#press{padding-bottom:40px}.section--rules{padding-top:40px}}
+/* Футер на фоне холмов: небо с белым логотипом, трое людей, снизу контакт, подписка и реквизиты.
+   Картинка не кадрируется по бокам, чтобы на любом экране было видно всех троих: сцена держит пропорции кадра. */
+.footer{position:relative;padding:0;border-top:0;color:#fff;background:#22230f;overflow:hidden}
+.foot-scene{position:relative;width:100%;height:62.5vw;max-height:100vh;max-height:100svh;min-height:200px}
+.foot-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.footer .foot-logo{position:absolute;left:50%;top:11%;transform:translate(-50%,-50%);width:auto;color:#fff;filter:drop-shadow(0 2px 14px rgba(20,40,90,.25))}
+.footer .foot-logo .logo{display:block;height:30px;width:auto} /* как логотип в шапке */
+.footer .foot-bar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr minmax(0,400px) 1fr;gap:32px;align-items:end;padding-top:120px;padding-bottom:36px;font-size:14px;color:rgba(255,255,255,.86)}
+.footer .foot-bar::before{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);top:0;bottom:0;z-index:-1;background:linear-gradient(rgba(16,18,6,0),rgba(16,18,6,.72) 70%);pointer-events:none}
+.footer .foot-bar{z-index:1;max-width:1180px;margin:0 auto}
+.foot-contact,.foot-legal{margin:0;line-height:1.5}
+.foot-contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.foot-contact a:hover{border-color:#fff}
+.foot-legal{justify-self:end;text-align:right}
+.footer .news{text-align:center}
+.footer .news-title{color:#fff}
+.footer .news-row .field input{background:rgba(255,255,255,.94);border-color:transparent;color:var(--ink)}
+.footer .news .btn{background:#fff;color:var(--ink)}
+.footer .news .btn:hover{background:#f1f1ec}
+.news-note{margin:0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.66);text-wrap:pretty}
+.footer .form-note{color:#fff}
+.footer .form-done h3,.footer .form-done p{color:#fff}
+.footer .form-done{background:none;border:0}
+/* Узкие экраны: кадр целиком сверху, текст ниже на цвете травы, картинка в него плавно уходит */
+@media (max-width:860px){
+   .footer .foot-bar{position:relative;grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px;padding-top:28px;padding-bottom:40px;margin-top:-1px}
+   .footer .foot-bar::before{background:#22230f}
+  .foot-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(rgba(34,35,15,0),#22230f)}
+  .foot-legal{justify-self:center;text-align:center}
+  .foot-contact{order:2}.foot-legal{order:3}
+  .footer .news{width:100%;max-width:420px}
+}
+/* Шапка уходит вверх, когда к ней подъезжает логотип футера — чтобы не закрывала небо */
+.nav-wrap{transition:transform .35s ease,opacity .35s ease}
+.nav-wrap.is-away{transform:translateY(-120%);opacity:0;pointer-events:none}
