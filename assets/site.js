@@ -642,14 +642,3 @@
   check();
 })();
 
-/* Чёрные кнопки: свечение идёт за курсором */
-(function(){
-  if (!matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.btn:not(.btn--ghost)').forEach(function(b){
-    b.addEventListener('pointermove', function(e){
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      b.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-})();
