@@ -554,7 +554,8 @@
 })();
 
 // Клиенты: бегущая строка справа налево. Список повторён трижды, позиция переносится на ширину одной копии — лента бесконечная в обе стороны.
-// Пальцем или колесом можно прокрутить и разогнать; после этого автодвижение продолжается.
+// Самодвижение идёт через transform (субпиксельно и плавно), а не через scrollLeft, который округляется до пикселя и дёргается.
+// Когда трогают пальцем или колесом, сдвиг переносится в scrollLeft, и лента крутится нативно, с инерцией; потом снова едет сама.
 (function () {
   var list = document.querySelector('.clients-list');
   if (!list) return;
@@ -567,26 +568,39 @@
     var k = li.cloneNode(true); k.setAttribute('aria-hidden', 'true'); list.appendChild(k);
   });
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var speed = 40; // px в секунду
-  var set = 0, pos = 0, last = 0, mine = -1, hold = 0, touching = false;
-  function measure() { set = list.scrollWidth / 3; }
-  function wrap(p) { if (!set) return p; while (p >= set * 2) p -= set; while (p < set) p += set; return p; }
-  function put(p) { pos = p; box.scrollLeft = p; mine = box.scrollLeft; }
-  measure(); put(set);
+  var speed = 36;            // px в секунду
+  var set = 0, shift = 0, last = 0, user = false, touching = false, hold = 0;
+  function measure() { set = list.children[items.length].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left; } // ширина копии вместе с промежутком
+  function inRange(p) { if (!set) return p; while (p >= set * 2) p -= set; while (p < set) p += set; return p; }
+  function draw() { list.style.transform = shift ? 'translate3d(' + (-shift) + 'px,0,0)' : ''; }
+  function fold() {          // перенести сдвиг в нативный скролл перед ручной прокруткой
+    if (shift) { box.scrollLeft = inRange(box.scrollLeft + shift); shift = 0; draw(); }
+  }
+  function grab(until) { fold(); user = true; hold = until; }
+  measure(); box.scrollLeft = set;
+  box.addEventListener('touchstart', function () { touching = true; grab(Infinity); }, { passive: true });
+  function release() { touching = false; hold = performance.now() + 1200; }
+  box.addEventListener('touchend', release, { passive: true });
+  box.addEventListener('touchcancel', release, { passive: true });
+  box.addEventListener('wheel', function () { grab(performance.now() + 1200); }, { passive: true });
   box.addEventListener('scroll', function () {
-    if (Math.abs(box.scrollLeft - mine) < 1.5) return; // наш собственный сдвиг
-    hold = performance.now() + 900;               // пользователь крутит — автодвижение ждёт
-    pos = box.scrollLeft; mine = pos;
-    if (!touching && (pos < set * 0.5 || pos > set * 2.5)) put(wrap(pos));
+    if (user && !touching) hold = Math.max(hold, performance.now() + 900); // инерция ещё крутит
   }, { passive: true });
-  box.addEventListener('touchstart', function () { touching = true; hold = Infinity; }, { passive: true });
-  box.addEventListener('touchend', function () { touching = false; hold = performance.now() + 900; }, { passive: true });
-  box.addEventListener('touchcancel', function () { touching = false; hold = performance.now() + 900; }, { passive: true });
-  window.addEventListener('resize', function () { var f = set ? pos / set : 1; measure(); put(wrap(f * set)); });
+  function remeasure() {
+    var f = set ? (box.scrollLeft + shift) / set : 1; measure(); shift = 0; draw(); box.scrollLeft = inRange(f * set);
+  }
+  window.addEventListener('resize', remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure); // шрифт догрузился — ширины чипов поменялись
   function tick(t) {
-    var dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
-    if (!still && t > hold && !document.hidden) put(wrap(pos + speed * dt));
-    else if (t > hold && (pos < set || pos >= set * 2)) put(wrap(pos));
+    var dt = last ? Math.min(t - last, 50) / 1000 : 0; last = t;
+    if (user && t > hold) {  // рука отпустила и инерция кончилась: вернуть позицию в середину ленты
+      user = false; var s = box.scrollLeft, w = inRange(s); if (w !== s) box.scrollLeft = w;
+    }
+    if (!user && !still && !document.hidden) {
+      shift += speed * dt;
+      if (box.scrollLeft + shift >= set * 2) shift -= set;
+      draw();
+    }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
