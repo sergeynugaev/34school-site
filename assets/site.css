@@ -822,3 +822,15 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Картинка над футером, просто так: три четверти экрана во всю ширину */
 .outro{height:75vh;height:75svh;min-height:380px;overflow:hidden}
 .outro img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+
+/* Телефон: десктопные 112px между секциями превращались в пустые экраны. Нижние отступы ужимаем,
+   стык двух светлых секций остаётся 28px сверху, секция вопросов начинается ближе */
+@media (max-width:640px){
+  .section,.section--buy{padding-bottom:56px}
+  .section--rules{padding-top:48px;padding-bottom:64px}
+  .band-body{padding-bottom:24px}
+  .prog{margin-bottom:0}
+}
+/* Пресса: блок превью по высоте текущей карточки, а не самой длинной — неактивные карточки вынуты из потока */
+.press.is-js .press-stage{position:relative}
+.press.is-js .press-panel:not(.is-on){position:absolute;top:0;left:0;right:0}
