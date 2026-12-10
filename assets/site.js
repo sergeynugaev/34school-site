@@ -215,36 +215,107 @@
   });
 })();
 
-// Правила — плашки-ступеньки, как знаки форматов: на плашке начало фразы, продолжение появляется под знаком
-// при наведении, фокусе или тапе. Плашки выстроены от коротких к длинным, поэтому знак расширяется книзу.
+// Правила: сверху выбранное правило целиком — знак-ступенька, как знаки форматов; снизу начала правил в три колонки.
+// Знаки собираются сами: фраза бьётся на строки, растущие книзу, строки поджимаются слева и справа ступеньками.
 (function () {
   'use strict';
   var list = document.querySelector('.section--rules .rules');
-  var note = document.querySelector('.section--rules .rules-note');
-  if (!list || !note) return;
+  if (!list) return;
   var items = [].slice.call(list.children);
-  items.sort(function (a, b) { return a.querySelector('b').textContent.length - b.querySelector('b').textContent.length; })
-    .forEach(function (li) { list.appendChild(li); });
-  list.classList.add('is-tiles');
-  note.hidden = false;
-  var cur = null;
-  function show(li) {
-    if (cur === li) return;
-    if (cur) cur.classList.remove('is-on');
-    cur = li; li.classList.add('is-on');
-    var more = li.querySelector('.rule-more');
-    note.innerHTML = '';
-    var b = document.createElement('b'); b.textContent = li.querySelector('b').textContent;
-    note.appendChild(b);
-    if (more) note.appendChild(document.createTextNode(' ' + more.textContent));
+  var sign = document.createElement('div');
+  sign.className = 'rules-sign'; sign.setAttribute('aria-live', 'polite');
+  list.parentNode.insertBefore(sign, list);
+  list.classList.add('is-pick');
+
+  function lines(words) {                 // строки, растущие книзу (цели по длине 3:4:5:…): лучшее разбиение перебором; обрыв на знаке препинания — в плюс
+    var total = words.join(' ').length, n = Math.max(2, Math.min(5, Math.round(total / 18))), m = words.length;
+    n = Math.min(n, m);
+    var wts = [], sum = 0, i, a, b, j;
+    for (i = 0; i < n; i++) { wts.push(i + 3); sum += i + 3; }
+    function len(a, b) { return words.slice(a, b).join(' ').length; }
+    function cost(a, b, k) {
+      var T = total * wts[k] / sum, d = len(a, b) - T, c = d * d / T;
+      if (k < n - 1 && /[.:,;!?]$/.test(words[b - 1])) c -= 4;            // строка кончается на знаке — хорошо
+      if (k < n - 1 && words[b - 1].length <= 2) c += 6;                  // не оставляем предлог в конце строки
+      return c;
+    }
+    var best = [], from = [];                                             // best[k][b]: лучшая цена k+1 строк на первых b словах
+    for (j = 0; j < n; j++) { best.push([]); from.push([]); }
+    for (b = 1; b <= m; b++) best[0][b] = cost(0, b, 0);
+    for (j = 1; j < n; j++) for (b = j + 1; b <= m; b++) {
+      best[j][b] = Infinity;
+      for (a = j; a < b; a++) { var c = best[j - 1][a] + cost(a, b, j); if (c < best[j][b]) { best[j][b] = c; from[j][b] = a; } }
+    }
+    var cuts = [m]; b = m;
+    for (j = n - 1; j > 0; j--) { b = from[j][b]; cuts.unshift(b); }
+    var out = [], s = 0;
+    cuts.forEach(function (e) { out.push(words.slice(s, e)); s = e; });
+    return out;
   }
-  items.forEach(function (li) {
-    li.tabIndex = 0;
-    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(li); });
-    li.addEventListener('focus', function () { show(li); });
-    li.addEventListener('click', function () { show(li); });
+  var panels = items.map(function (li) {
+    var b = li.querySelector('b').textContent.trim(), more = li.querySelector('.rule-more');
+    var text = b + (more && more.textContent.trim() !== '☻' ? ' ' + more.textContent.trim() : '');
+    var glyph = more && more.textContent.trim() === '☻';
+    var p = document.createElement('div'); p.className = 'pick-panel';
+    var s = document.createElement('div'); s.className = 'stack stack--ochre';
+    lines(text.split(/\s+/)).forEach(function (ws) {
+      var row = document.createElement('span'); row.dataset.words = ws.join(' ');
+      var i = document.createElement('i'); i.textContent = ws.join(' '); row.appendChild(i);
+      s.appendChild(row);
+    });
+    if (glyph) p.dataset.glyph = '☻';
+    p.appendChild(s); sign.appendChild(p);
+    return p;
   });
-  show(list.children[0]);
+
+  function shape(p, idx) {                // ступеньки: каждая строка уже нижней, сдвиги слева и справа только растут кверху
+    var s = p.firstChild, rows = [].slice.call(s.children);
+    rows.forEach(function (r) { r.style.removeProperty('--ml'); r.style.removeProperty('--mr'); r.innerHTML = ''; var i = document.createElement('i'); i.textContent = r.dataset.words; r.appendChild(i); });
+    s.style.fontSize = '';
+    var fs = parseFloat(getComputedStyle(s).fontSize), step = 2.4;
+    var nat = rows.map(function (r) { return r.firstChild.getBoundingClientRect().width / fs + 1; }); // +1em: поля строки
+    var slot = [];
+    nat.forEach(function (w, i) { slot[i] = i ? Math.max(w, slot[i - 1] + step) : w; });
+    var W = slot[slot.length - 1], ml = [], mr = [], fr = [0.35, 0.7, 0.2, 0.6, 0.45];
+    for (var i = rows.length - 1; i >= 0; i--) {
+      var dd = W - slot[i], lo = i < rows.length - 1 ? ml[i + 1] : 0, hi = dd - (i < rows.length - 1 ? mr[i + 1] : 0);
+      ml[i] = i === rows.length - 1 ? 0 : lo + (hi - lo) * fr[(i + idx) % fr.length];
+      mr[i] = dd - ml[i];
+    }
+    rows.forEach(function (r, i) {
+      r.style.setProperty('--ml', ml[i].toFixed(2) + 'em'); r.style.setProperty('--mr', mr[i].toFixed(2) + 'em');
+      var ws = r.dataset.words.split(' ');
+      if (slot[i] - nat[i] > 2.5 && ws.length > 1 && ws[ws.length - 2].length > 2) {   // свободное место — разводим последнее слово к краю, как в знаках форматов
+        r.innerHTML = '';
+        var a = document.createElement('i'); a.textContent = ws.slice(0, -1).join(' ');
+        var z = document.createElement('i'); z.textContent = ws[ws.length - 1];
+        r.appendChild(a); r.appendChild(z);
+      }
+    });
+    if (p.dataset.glyph) {             // значок (☻) живёт в первой строке, у правого края
+      var g = document.createElement('i'); g.className = 'stack-g'; g.setAttribute('aria-hidden', 'true'); g.textContent = p.dataset.glyph;
+      rows[0].appendChild(g);
+    }
+    var avail = sign.clientWidth, w = s.getBoundingClientRect().width;
+    if (w > avail) s.style.fontSize = (fs * avail / w).toFixed(2) + 'px';
+  }
+  function layout() { panels.forEach(shape); }
+
+  var cur = -1;
+  function show(i) {
+    if (i === cur) return;
+    if (cur > -1) { panels[cur].classList.remove('is-on'); items[cur].classList.remove('is-on'); items[cur].setAttribute('aria-selected', 'false'); }
+    cur = i; panels[i].classList.add('is-on'); items[i].classList.add('is-on'); items[i].setAttribute('aria-selected', 'true');
+  }
+  items.forEach(function (li, i) {
+    li.tabIndex = 0;
+    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(i); });
+    li.addEventListener('focus', function () { show(i); });
+    li.addEventListener('click', function () { show(i); });
+  });
+  layout(); show(0);
+  window.addEventListener('resize', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
 
 // Переключатель-«пилюли»: .pills > .pill + .pills-ind. Панели (role=tabpanel из aria-controls) переключает сам,
