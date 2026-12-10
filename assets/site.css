@@ -528,9 +528,6 @@ i,em,cite,address{font-style:normal}
   transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .4s ease}
 .brand-school .logo{width:var(--sw);height:30px;overflow:visible}
 .nav-wrap.scrolled .brand-school{opacity:1;transform:none;transition-delay:.12s}
-@media (max-width:860px){
-  .brand{transform:translate(0,-50%)}
-}
 @media (max-width:720px){
   .nav{--lw:126px;--lg:6px;--q:25.96px;--sw:53px}
   .brand-lead{height:24px}
