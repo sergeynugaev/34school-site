@@ -841,3 +841,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .team{margin-left:-12px;margin-right:-12px;padding:0 12px 8px;scroll-padding:0 12px}
   .poster-panel{margin-inline:-12px;padding-inline:20px}
 }
+/* Телефон: под программой не рисуем подложку с тенью (читалась как лишняя полоса) и подтягиваем цену ближе */
+@media (max-width:640px){
+  .prog::after{display:none}
+  #program{padding-bottom:20px}
+}
