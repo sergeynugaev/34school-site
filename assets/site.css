@@ -869,3 +869,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .clients-marquee .clients-list{flex-wrap:nowrap;gap:36px;margin:0;padding:4px 0 6px;width:max-content;will-change:transform;font-size:17px;color:var(--ink-2)}
 .clients-marquee .client{padding:0;border:0;border-radius:0;box-shadow:none;background:none;line-height:1.5}
 @media (max-width:640px){.clients-marquee{margin-top:32px;margin-bottom:36px}.clients-marquee .clients-list{font-size:16px;gap:28px}}
+/* «От создателей»: ровные переносы без одиноких слов; на телефоне больше воздуха сверху и снизу */
+.creator-desc{text-wrap:pretty}
+@media (max-width:720px){.creators-inner{padding-top:48px;padding-bottom:52px;gap:22px}}
