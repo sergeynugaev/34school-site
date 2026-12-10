@@ -1028,3 +1028,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .rules.is-pick li b{display:inline;padding:.08em .42em;margin-left:-.42em;border:1px solid transparent;border-radius:.45em;transition:border-color .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rules.is-pick li.is-on b{box-shadow:none;border-color:currentColor}
 .rules.is-pick li:focus-visible b{outline:none;border-color:currentColor}
+/* Белый круг и шум в «Вопросах» не выходят за секцию — иначе их обрезают соседние секции: высота по секции, края растворяются внутри */
+.section--rules::before{aspect-ratio:auto;height:min(760px,calc(100% - 200px))}
+.section--rules::after{aspect-ratio:auto;height:min(1060px,100%)}

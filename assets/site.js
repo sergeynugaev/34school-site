@@ -226,6 +226,7 @@
   sign.className = 'rules-sign'; sign.setAttribute('aria-live', 'polite');
   list.parentNode.insertBefore(sign, list);
   list.classList.add('is-pick');
+  items.forEach(function (li) { var b = li.querySelector('b'); li.dataset.full = b.textContent.trim(); b.textContent = b.textContent.replace(/\.\s*$/, ''); }); // в списке без точек
 
   function lines(words) {                 // строки, растущие книзу (цели по длине 3:4:5:…): лучшее разбиение перебором; обрыв на знаке препинания — в плюс
     var total = words.join(' ').length, n = Math.max(2, Math.min(5, Math.round(total / 18))), m = words.length;
@@ -255,7 +256,7 @@
   // цвета знаков — те же, что у форматов проектов, вперемешку, соседние не повторяются
   var TONES = ['ochre', 'sky', 'rose', 'olive', 'grey'], TONE_ORDER = [0, 2, 1, 4, 3, 0, 1, 2, 3, 0, 4, 2, 1, 3, 0, 2];
   var panels = items.map(function (li, idx) {
-    var b = li.querySelector('b').textContent.trim(), more = li.querySelector('.rule-more');
+    var b = li.dataset.full, more = li.querySelector('.rule-more');
     var text = b + (more && more.textContent.trim() !== '☻' ? ' ' + more.textContent.trim() : '');
     var glyph = more && more.textContent.trim() === '☻';
     var p = document.createElement('div'); p.className = 'pick-panel';
