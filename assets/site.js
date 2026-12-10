@@ -552,3 +552,42 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.facepile')) hide(); });
   window.addEventListener('scroll', hide, { passive: true });
 })();
+
+// Клиенты: бегущая строка справа налево. Список повторён трижды, позиция переносится на ширину одной копии — лента бесконечная в обе стороны.
+// Пальцем или колесом можно прокрутить и разогнать; после этого автодвижение продолжается.
+(function () {
+  var list = document.querySelector('.clients-list');
+  if (!list) return;
+  var box = document.createElement('div');
+  box.className = 'clients-marquee';
+  list.parentNode.insertBefore(box, list);
+  box.appendChild(list);
+  var items = [].slice.call(list.children);
+  for (var c = 0; c < 2; c++) items.forEach(function (li) {
+    var k = li.cloneNode(true); k.setAttribute('aria-hidden', 'true'); list.appendChild(k);
+  });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var speed = 40; // px в секунду
+  var set = 0, pos = 0, last = 0, mine = -1, hold = 0, touching = false;
+  function measure() { set = list.scrollWidth / 3; }
+  function wrap(p) { if (!set) return p; while (p >= set * 2) p -= set; while (p < set) p += set; return p; }
+  function put(p) { pos = p; box.scrollLeft = p; mine = box.scrollLeft; }
+  measure(); put(set);
+  box.addEventListener('scroll', function () {
+    if (Math.abs(box.scrollLeft - mine) < 1.5) return; // наш собственный сдвиг
+    hold = performance.now() + 900;               // пользователь крутит — автодвижение ждёт
+    pos = box.scrollLeft; mine = pos;
+    if (!touching && (pos < set * 0.5 || pos > set * 2.5)) put(wrap(pos));
+  }, { passive: true });
+  box.addEventListener('touchstart', function () { touching = true; hold = Infinity; }, { passive: true });
+  box.addEventListener('touchend', function () { touching = false; hold = performance.now() + 900; }, { passive: true });
+  box.addEventListener('touchcancel', function () { touching = false; hold = performance.now() + 900; }, { passive: true });
+  window.addEventListener('resize', function () { var f = set ? pos / set : 1; measure(); put(wrap(f * set)); });
+  function tick(t) {
+    var dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
+    if (!still && t > hold && !document.hidden) put(wrap(pos + speed * dt));
+    else if (t > hold && (pos < set || pos >= set * 2)) put(wrap(pos));
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
