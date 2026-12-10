@@ -877,3 +877,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .apply-wrap{margin-left:-24px;margin-right:-24px}
   #apply,.older-pop{border-radius:0;border-width:1px 0;border-color:rgba(22,22,26,.14);padding:32px 24px}
 }
+/* Согласие: галочка и текст по общему центру */
+.consent{align-items:center}
+.consent input{margin:0;flex:none}
+/* Перед вопросами не складываем два отступа: нижний у «Прессы» и верхний у FAQ */
+#press{padding-bottom:56px}
+.section--rules{padding-top:56px}
+@media (max-width:640px){#press{padding-bottom:40px}.section--rules{padding-top:40px}}
