@@ -1054,3 +1054,7 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 }
 /* Пункт правил при переносе обводится целиком, одной рамкой на обе строки */
 .rules.is-pick li b{display:inline-block;max-width:100%;box-sizing:border-box}
+/* Знаки правил на телефоне — один кегль у всех */
+@media (max-width:640px){.rules-sign .stack{font-size:16px}}
+/* Знак правил стоит посередине отведённого места по высоте */
+.rules-sign{align-items:center}

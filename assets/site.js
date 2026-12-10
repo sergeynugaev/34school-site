@@ -228,14 +228,17 @@
   list.classList.add('is-pick');
   items.forEach(function (li) { var b = li.querySelector('b'); li.dataset.full = b.textContent.trim(); b.textContent = b.textContent.replace(/\.\s*$/, ''); }); // в списке без точек
 
-  function lines(words) {                 // строки, растущие книзу (цели по длине 3:4:5:…): лучшее разбиение перебором; обрыв на знаке препинания — в плюс
-    var total = words.join(' ').length, n = Math.max(2, Math.min(5, Math.round(total / 18))), m = words.length;
-    n = Math.min(n, m);
+  function lines(words, maxChars) {                 // строки, растущие книзу (цели по длине 3:4:5:…): лучшее разбиение перебором; обрыв на знаке препинания — в плюс
+    var total = words.join(' ').length, m = words.length, n0 = Math.min(m, Math.max(2, Math.min(5, Math.round(total / 18))));
+    // строк столько, чтобы нижняя (самая длинная, вес n+2 из 3:4:…:n+2) влезала в колонку — тогда сохраняются ступеньки
+    while (n0 < m && total * 2 * (n0 + 2) / (n0 * (n0 + 5)) > maxChars) n0++;
+    for (var n = n0; ; n++) {
     var wts = [], sum = 0, i, a, b, j;
     for (i = 0; i < n; i++) { wts.push(i + 3); sum += i + 3; }
     function len(a, b) { return words.slice(a, b).join(' ').length; }
     function cost(a, b, k) {
-      var T = total * wts[k] / sum, d = len(a, b) - T, c = d * d / T;
+      var L = len(a, b), T = total * wts[k] / sum, d = L - T, c = d * d / T;
+      if (L > maxChars && b - a > 1) c += 1e6;                          // строка не шире колонки
       if (k < n - 1 && /[.:,;!?]$/.test(words[b - 1])) c -= 4;            // строка кончается на знаке — хорошо
       if (k < n - 1 && words[b - 1].length <= 2) c += 6;                  // не оставляем предлог в конце строки
       return c;
@@ -249,6 +252,8 @@
     }
     var cuts = [m]; b = m;
     for (j = n - 1; j > 0; j--) { b = from[j][b]; cuts.unshift(b); }
+    if (best[n - 1][m] < 1e5 || n >= m) break;
+    }
     var out = [], s = 0;
     cuts.forEach(function (e) { out.push(words.slice(s, e)); s = e; });
     return out;
@@ -262,24 +267,26 @@
     var glyph = more && more.textContent.trim() === '☻';
     var p = document.createElement('div'); p.className = 'pick-panel';
     var s = document.createElement('div'); s.className = 'stack stack--' + TONES[TONE_ORDER[idx % TONE_ORDER.length]];
-    lines(text.split(/\s+/)).forEach(function (ws) {
-      var row = document.createElement('span'); row.dataset.words = ws.join(' ');
-      var i = document.createElement('i'); i.textContent = ws.join(' '); row.appendChild(i);
-      s.appendChild(row);
-    });
+    p.dataset.text = text;
     if (glyph) p.dataset.glyph = '☻';
     p.appendChild(s); sign.appendChild(p);
     return p;
   });
 
+  function build(p, maxChars) {          // строки знака из фразы
+    var s = p.firstChild; s.innerHTML = '';
+    lines(p.dataset.text.split(/\s+/), maxChars).forEach(function (ws) {
+      var row = document.createElement('span'); row.dataset.words = ws.join(' '); s.appendChild(row);
+    });
+  }
   function shape(p, idx) {                // ступеньки: каждая строка уже нижней, сдвиги слева и справа только растут кверху
     var s = p.firstChild, rows = [].slice.call(s.children);
     rows.forEach(function (r) { r.style.removeProperty('--ml'); r.style.removeProperty('--mr'); r.innerHTML = ''; var i = document.createElement('i'); i.textContent = r.dataset.words; r.appendChild(i); });
-    s.style.fontSize = '';
     var fs = parseFloat(getComputedStyle(s).fontSize), step = 2.4;
     var nat = rows.map(function (r) { return r.firstChild.getBoundingClientRect().width / fs + 1; }); // +1em: поля строки
-    var slot = [];
-    nat.forEach(function (w, i) { slot[i] = i ? Math.max(w, slot[i - 1] + step) : w; });
+    // ширина знака — по самой длинной строке; ступеньки не шире 2.4em и не раздувают знак: строки, упёршиеся в край, идут вровень
+    var slot = [], Wmax = Math.max.apply(null, nat);
+    nat.forEach(function (w, i) { slot[i] = i ? Math.min(Wmax, Math.max(w, slot[i - 1] + step)) : w; });
     var W = slot[slot.length - 1], ml = [], mr = [], fr = [0.35, 0.7, 0.2, 0.6, 0.45];
     for (var i = rows.length - 1; i >= 0; i--) {
       var dd = W - slot[i], lo = i < rows.length - 1 ? ml[i + 1] : 0, hi = dd - (i < rows.length - 1 ? mr[i + 1] : 0);
@@ -300,11 +307,21 @@
       var g = document.createElement('i'); g.className = 'stack-g'; g.setAttribute('aria-hidden', 'true'); g.textContent = p.dataset.glyph;
       rows[0].appendChild(g);
     }
-    var avail = sign.clientWidth, w = s.getBoundingClientRect().width;
-    // знак не шире колонки; на телефоне растягиваем до краёв (как знаки форматов), но не крупнее 22px
-    if (avail && (w > avail || matchMedia('(max-width:640px)').matches)) s.style.fontSize = Math.min(fs * avail / w, 22).toFixed(2) + 'px';
   }
-  function layout() { panels.forEach(shape); }
+  // Кегль у всех знаков один; если знак шире колонки, строки делаем короче (их становится больше), а не уменьшаем шрифт
+  function layout() {
+    var avail = sign.clientWidth;
+    panels.forEach(function (p, idx) {
+      var maxChars = Infinity;
+      for (var t = 0; t < 6; t++) {
+        build(p, maxChars); shape(p, idx);
+        var w = p.firstChild.getBoundingClientRect().width;
+        if (!avail || w <= avail) break;
+        var longest = Math.max.apply(null, [].map.call(p.firstChild.children, function (r) { return r.dataset.words.length; }));
+        maxChars = Math.max(8, Math.floor(longest * avail / w) - 1);
+      }
+    });
+  }
 
   // Клик (тап, фокус) закрепляет пункт — он обведён. Наведение только показывает знак: пункт под курсором окрашен в цвет своей плашки,
   // а когда курсор уходит из списка, возвращается закреплённый
