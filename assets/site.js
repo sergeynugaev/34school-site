@@ -254,6 +254,7 @@
     return out;
   }
   // цвета знаков — те же, что у форматов проектов, вперемешку, соседние не повторяются
+  var TONE_HEX = { ochre: '#D6B98F', sky: '#8CAECB', rose: '#EFB5A6', olive: '#8B8D7B', grey: '#DCE0E1' };
   var TONES = ['ochre', 'sky', 'rose', 'olive', 'grey'], TONE_ORDER = [0, 2, 1, 4, 3, 0, 1, 2, 3, 0, 4, 2, 1, 3, 0, 2];
   var panels = items.map(function (li, idx) {
     var b = li.dataset.full, more = li.querySelector('.rule-more');
@@ -304,19 +305,33 @@
   }
   function layout() { panels.forEach(shape); }
 
-  var cur = -1;
+  // Клик (тап, фокус) закрепляет пункт — он обведён. Наведение только показывает знак: пункт под курсором окрашен в цвет своей плашки,
+  // а когда курсор уходит из списка, возвращается закреплённый
+  var cur = -1, pinned = 0, hovered = -1;
   function show(i) {
     if (i === cur) return;
-    if (cur > -1) { panels[cur].classList.remove('is-on'); items[cur].classList.remove('is-on'); items[cur].setAttribute('aria-selected', 'false'); }
-    cur = i; panels[i].classList.add('is-on'); items[i].classList.add('is-on'); items[i].setAttribute('aria-selected', 'true');
+    if (cur > -1) panels[cur].classList.remove('is-on');
+    cur = i; panels[i].classList.add('is-on');
+  }
+  function pin(i) {
+    items[pinned].classList.remove('is-on'); items[pinned].setAttribute('aria-selected', 'false');
+    pinned = i; items[i].classList.add('is-on'); items[i].setAttribute('aria-selected', 'true');
+    show(i);
+  }
+  function hover(i) {
+    if (hovered > -1) items[hovered].classList.remove('is-hover');
+    hovered = i;
+    if (i > -1) { items[i].classList.add('is-hover'); show(i); } else show(pinned);
   }
   items.forEach(function (li, i) {
     li.tabIndex = 0;
-    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(i); });
-    li.addEventListener('focus', function () { show(i); });
-    li.addEventListener('click', function () { show(i); });
+    li.style.setProperty('--tone', TONE_HEX[TONES[TONE_ORDER[i % TONE_ORDER.length]]]);
+    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover(i); });
+    li.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(-1); });
+    li.addEventListener('focus', function () { pin(i); });
+    li.addEventListener('click', function () { pin(i); });
   });
-  layout(); show(0);
+  layout(); pin(0);
   window.addEventListener('resize', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();

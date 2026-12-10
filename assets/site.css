@@ -1035,3 +1035,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .section--rules{padding-bottom:0}
 /* «Вопросы»: без белого пятна и шума на фоне */
 .section--rules::before,.section--rules::after{content:none}
+/* Правила: закреплённый пункт обведён; пункт под курсором — цвета своей плашки; смайлик на плашке — цвета фона страницы */
+.rules.is-pick li:hover{color:var(--ink-3)}
+.rules.is-pick li.is-on{color:var(--ink)}
+.rules.is-pick li.is-hover{color:var(--tone)}
+.rules-sign .stack-g{color:var(--bg)}
