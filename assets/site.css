@@ -1058,3 +1058,6 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (max-width:640px){.rules-sign .stack{font-size:16px}}
 /* Знак правил стоит посередине отведённого места по высоте */
 .rules-sign{align-items:center}
+/* Создатели на телефоне: лента не шире экрана (иначе она растягивалась по содержимому и последнюю карточку нельзя было докрутить) */
+/* причина: у колонки стоял перенос (flex-wrap), и строка колонки бралась по ширине содержимого ленты, а не экрана */
+@media (max-width:720px){.creators-inner{flex-wrap:nowrap}.creators-list{min-width:0}.creators-list .creator{flex:0 0 200px}}
