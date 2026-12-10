@@ -620,3 +620,16 @@
   check();
 })();
 
+
+// Телефон: когда страница прокручена ко второй половине, фон под ней (за нижней панелью браузера) — тёмный, как футер
+(function () {
+  var root = document.documentElement, on = null, ticking = false;
+  function check() {
+    ticking = false;
+    var v = scrollY + innerHeight > root.scrollHeight / 2;
+    if (v !== on) { on = v; root.classList.toggle('is-bottom', v); }
+  }
+  check();
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  addEventListener('resize', check);
+})();

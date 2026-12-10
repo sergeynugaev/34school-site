@@ -1045,3 +1045,10 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Фото ведущих — чёрно-белые (и в карточках, и в аватарках в начале); смайлик про мемы — снова чёрный */
 .person img,.face img{filter:grayscale(1)}
 .rules-sign .stack-g{color:var(--ink)}
+/* Телефон: у «Вопросов» снова нижний отступ перед футером; под футером (за нижней панелью Safari и при оттягивании) — тёмный цвет футера, а не светлый фон.
+   Фон холста становится тёмным, только когда страница прокручена к низу, — сверху оттягивание остаётся светлым */
+@media (max-width:860px){
+  .section--rules{padding-bottom:64px}
+  html.is-bottom{background:#22230f}
+  .footer{padding-bottom:env(safe-area-inset-bottom)}
+}
