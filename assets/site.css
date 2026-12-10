@@ -1033,3 +1033,5 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .section--rules::after{aspect-ratio:auto;height:min(1060px,100%)}
 /* «Вопросы»: снизу без отступа — дальше сразу футер */
 .section--rules{padding-bottom:0}
+/* «Вопросы»: без белого пятна и шума на фоне */
+.section--rules::before,.section--rules::after{content:none}
