@@ -893,8 +893,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .footer .foot-bar::before{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);top:0;bottom:0;z-index:-1;background:linear-gradient(rgba(16,18,6,0),rgba(16,18,6,.72) 70%);pointer-events:none}
 .footer .foot-bar{z-index:1;max-width:1180px;margin:0 auto}
 .foot-contact,.foot-legal{margin:0;line-height:1.5}
-.foot-contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-.foot-contact a:hover{border-color:#fff}
+.foot-contact a,.foot-legal a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.foot-contact a:hover,.foot-legal a:hover{border-color:#fff}
 .foot-legal{justify-self:end;text-align:right}
 .footer .news{text-align:center}
 .footer .news-title{color:#fff}
@@ -924,8 +924,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .foot-bg{object-position:50% 50%}
   .footer .foot-bar{position:relative;left:auto;right:auto;bottom:auto;padding-top:24px;padding-bottom:0;color:var(--ink-3)}
   .footer .foot-bar::before{display:none}
-  .foot-contact a{color:var(--ink);border-bottom-color:rgba(22,22,26,.3)}
-  .foot-contact a:hover{border-color:var(--ink)}
+  .foot-contact a,.foot-legal a{color:var(--ink);border-bottom-color:rgba(22,22,26,.3)}
+  .foot-contact a:hover,.foot-legal a:hover{border-color:var(--ink)}
   .footer .news-title{color:var(--ink)}
   .footer .news-row .field input{background:var(--paper);border-color:var(--line)}
   .footer .news .btn{background:var(--ink);color:#fff}
@@ -1061,3 +1061,9 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 /* Создатели на телефоне: лента не шире экрана (иначе она растягивалась по содержимому и последнюю карточку нельзя было докрутить) */
 /* причина: у колонки стоял перенос (flex-wrap), и строка колонки бралась по ширине содержимого ленты, а не экрана */
 @media (max-width:720px){.creators-inner{flex-wrap:nowrap}.creators-list{min-width:0}.creators-list .creator{flex:0 0 200px}}
+/* Ссылки в согласии под формами — как текст, с тонким подчёркиванием */
+.consent a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.consent a:hover{color:var(--ink)}
+/* Реквизиты ИП в футере: ссылки на документы не оставляют одно слово на строке; на десктопе почта стоит на уровне последней строки */
+@media (max-width:860px){.foot-sep{display:block;height:0;overflow:hidden}}
+@media (min-width:861px){.foot-contact{align-self:end}}
