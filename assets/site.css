@@ -747,7 +747,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 .older-close:hover{background:#F1F1EE;color:var(--ink)}
 .apply-wrap.is-js .older-close{display:grid}
 .older-close{display:none}
-.apply-wrap.is-js .older-pop{position:absolute;inset:0;margin:0;z-index:2;overflow:auto;
+.apply-wrap.is-js #apply{grid-area:1/1;align-self:start}
+.apply-wrap.is-js .older-pop{position:relative;grid-area:1/1;align-self:stretch;margin:0;z-index:2;
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
 .apply-wrap.is-js.is-older .older-pop{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
 .apply-wrap.is-js.is-older #apply{visibility:hidden}
