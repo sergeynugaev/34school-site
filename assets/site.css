@@ -273,6 +273,7 @@ p{margin:0}
   .face{transition:none}
 }
 .nowrap{white-space:nowrap}
+.foot-legal a{white-space:nowrap}
 .h1,.h2,.lead,.sub{text-wrap:balance}
 
 /* Бургер и меню */
@@ -955,7 +956,7 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
 @media (min-width:861px){
   .foot-mid{position:relative;z-index:1}
   .footer .news{width:400px;max-width:calc(100vw - 48px);margin-top:32px;gap:12px}
-  .footer .foot-bar{grid-template-columns:1fr 1fr}
+  .footer .foot-bar{grid-template-columns:auto 1fr}
   /* Засвет снизу — зеркально тому, что сверху в начале сайта */
   .footer{isolation:isolate}
   .footer::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-610px;width:720px;height:720px;border-radius:50%;pointer-events:none;
@@ -965,6 +966,8 @@ h1,h2,h3,h4,.h1,.h2,.h3{line-height:1!important}
   .footer .news{width:100%;max-width:420px;padding:28px 24px 0;box-sizing:border-box;gap:12px}
   .footer .news-caption{color:rgba(255,255,255,.7)}
 }
+/* Подпись под подпиской чуть шире поля, чтобы встала в две строки */
+@media (min-width:440px) and (max-width:860px){.footer .news-caption{margin-inline:-12px}}
 /* Картинка остаётся ровно в центре экрана, подписка висит под ней и не сдвигает её */
 @media (min-width:861px){
   .footer .news{position:absolute;top:100%;left:50%;transform:translateX(-50%)}
