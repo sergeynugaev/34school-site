@@ -403,11 +403,7 @@ i,em,cite,address{font-style:normal}
 @media (min-width:900px){
   .hero .leads{margin:36px auto 0;text-align:center}
   .hero .leads .lead{margin:0 auto;max-width:720px;text-wrap:balance}
-}
-/* Программа: описание в две колонки на десктопе */
-@media (min-width:900px){
-  .sub-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1040px}
-  .sub-cols .sub{max-width:none;text-wrap:pretty}
+  .hero .leads .lead + .lead{margin-top:16px}
 }
 @media (min-width:900px){.hero .leads + .hero-cta,.hero .leads ~ .hero-cta{margin-top:48px}}
 /* Бургер — только на телефоне; на десктопе есть ссылки в шапке */
