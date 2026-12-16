@@ -34,7 +34,7 @@
   ok('honeypot: no request', calls === 1);
   // 5. Сеть упала → ошибка, поля на месте
   window.fetch = () => Promise.reject(new TypeError('offline'));
-  const p = document.querySelector('form[data-form="pdf"]');
+  const p = document.querySelector('form[data-form="digest"]');
   p.email.value='a@b.co'; p.consent.checked=true;
   p.requestSubmit(); await new Promise(r=>setTimeout(r,100));
   ok('offline: error note', /не получилось/i.test(p.querySelector('.form-note').textContent));
