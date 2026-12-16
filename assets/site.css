@@ -398,11 +398,16 @@ i,em,cite,address{font-style:normal}
 /* Блок про нас: список, для кого делали программы */
 .clients-list{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 44px;font-size:15px;color:var(--ink-3)}
 
-/* Первый экран: заголовок в две строки, подзаголовок в два столбца на десктопе */
+/* Первый экран: заголовок в две строки, подзаголовок одним абзацем по центру */
 @media (max-width:899px){.br-d{display:none}}
 @media (min-width:900px){
-  .hero .leads{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:36px auto 0;text-align:left}
-  .hero .leads .lead{margin:0;max-width:none;text-wrap:pretty}
+  .hero .leads{margin:36px auto 0;text-align:center}
+  .hero .leads .lead{margin:0 auto;max-width:720px;text-wrap:balance}
+}
+/* Программа: описание в две колонки на десктопе */
+@media (min-width:900px){
+  .sub-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1040px}
+  .sub-cols .sub{max-width:none;text-wrap:pretty}
 }
 @media (min-width:900px){.hero .leads + .hero-cta,.hero .leads ~ .hero-cta{margin-top:48px}}
 /* Бургер — только на телефоне; на десктопе есть ссылки в шапке */
@@ -421,7 +426,7 @@ i,em,cite,address{font-style:normal}
 
 /* Первый экран: крупнее текст колонок, шире поля, колонки ближе к заголовку, кнопки дальше */
 @media (min-width:900px){
-  .hero .leads{max-width:880px;gap:48px;margin-top:30px}
+  .hero .leads{margin-top:30px}
   .hero .leads ~ .hero-cta{margin-top:68px}
 }
 
