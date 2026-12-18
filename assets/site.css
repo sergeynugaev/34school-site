@@ -354,11 +354,9 @@ i,em,cite,address{font-style:normal}
 .chips li{padding:5px 10px;border-radius:7px;background:rgba(22,22,26,.055);color:var(--ink-2);
   font:500 13px/1.2 var(--ui);letter-spacing:0;cursor:default;user-select:text}
 
-/* Чип-ссылка «Вам больше 18?»: открывает форму для старших студентов */
+/* Чип-ссылка «Вам больше 18?»: стекло как у кнопки «Как устроена программа» (.btn--ghost), углы как у чипов; открывает форму 18+ */
 .chips li.chip-link{padding:0;background:none}
-.chips li.chip-link a{display:block;padding:4px 9px;border-radius:7px;border:1px solid rgba(22,22,26,.16);
-  color:var(--ink);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s}
-.chips li.chip-link a:hover{background:rgba(22,22,26,.055);border-color:rgba(22,22,26,.28)}
+.chips li.chip-link a{display:block;padding:5px 10px;border-radius:7px;color:var(--ink);text-decoration:none;cursor:pointer}
 .chips li.chip-link a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* Liquid glass — только на том, что лежит поверх контента: шапка, меню, плашки на фото команды */
